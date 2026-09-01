@@ -10,6 +10,7 @@ import {
   Sprout,
 } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
 import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
@@ -120,8 +121,9 @@ export function SustainabilityPage() {
 
     <div className="environment-divider" aria-hidden="true"><span /><Sprout /><span /></div>
 
-    <section className="purpose-section py-24 md:py-32">
-      <div className="home-shell">
+    <section className="purpose-section relative overflow-hidden py-24 md:py-32">
+      <AmbientDecor variant="b" />
+      <div className="home-shell relative z-10">
         <Reveal className="mx-auto max-w-4xl text-center">
           <p className="section-kicker">{lang === "ca" ? "Principi d'actuació" : "Principio de actuación"}</p>
           <h2 className="section-title mt-7">{lang === "ca" ? "El nostre propòsit ambiental" : "Nuestro propósito ambiental"}</h2>
@@ -133,10 +135,11 @@ export function SustainabilityPage() {
       </div>
     </section>
 
-    <section className="environment-actions py-24 md:py-32">
-      <div className="home-shell">
+    <section className="environment-actions relative overflow-hidden py-24 md:py-32">
+      <AmbientDecor variant="c" />
+      <div className="home-shell relative z-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
-          <Reveal className="md:col-span-7"><p className="section-kicker">{lang === "ca" ? "Els nostres impactes ambientals" : "Nuestros impactos ambientales"}</p><h2 className="section-title mt-7">{lang === "ca" ? "Com ho fem possible" : "Cómo lo hacemos posible"}</h2></Reveal>
+          <Reveal className="md:col-span-7"><p className="section-kicker">{lang === "ca" ? "Els nostres impactes ambientals" : "Nuestros impactos ambientales"}</p><DrawLine className="max-w-[16rem]" /><h2 className="section-title mt-4">{lang === "ca" ? "Com ho fem possible" : "Cómo lo hacemos posible"}</h2></Reveal>
           <Reveal delay={100} className="md:col-span-4 md:col-start-9"><div className="action-intro"><Route aria-hidden="true"/><p>{lang === "ca" ? "Mesurem, controlem i millorem cada decisió operativa." : "Medimos, controlamos y mejoramos cada decisión operativa."}</p></div></Reveal>
         </div>
 
