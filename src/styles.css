@@ -66,6 +66,8 @@
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
   --color-surface: var(--surface);
+  --color-environment: var(--environment);
+  --color-environment-soft: var(--environment-soft);
 }
 
 :root {
@@ -92,6 +94,8 @@
   --brand-deep: oklch(0.43 0.15 292);
   --brand-soft: oklch(0.963 0.018 302);
   --surface: oklch(0.975 0.008 292);
+  --environment: oklch(0.51 0.068 154);
+  --environment-soft: oklch(0.975 0.018 148);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,6 +144,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --environment: oklch(0.72 0.08 154);
+  --environment-soft: oklch(0.245 0.026 154);
 }
 
 @layer base {
@@ -268,6 +274,43 @@
 .vision-copy-block p { color: var(--muted-foreground); font-size: .98rem; line-height: 1.75; }
 .vision-copy-block strong { color: var(--primary); font-weight: 650; }
 
+.sustainability-hero { position: relative; overflow: hidden; background: var(--background); }
+.sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--environment) 18%, transparent); border-radius: 50%; pointer-events: none; }
+.sustainability-hero .home-shell { position: relative; z-index: 1; }
+.sustainability-symbols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; width: min(100%, 19rem); margin-inline: auto; }
+.sustainability-symbol { display: flex; aspect-ratio: 1; align-items: center; justify-content: center; border: 1px solid var(--border); color: var(--primary); transition: border-color 300ms, background-color 300ms, color 300ms, transform 350ms cubic-bezier(.22,.68,.24,1); }
+.sustainability-symbol:nth-child(2), .sustainability-symbol:nth-child(3) { color: var(--environment); }
+.sustainability-symbol-main { background: var(--environment-soft); color: var(--environment); }
+.sustainability-symbol svg { width: 1.65rem; height: 1.65rem; stroke-width: 1.35; }
+.sustainability-symbol:hover { border-color: var(--environment); background: var(--environment-soft); color: var(--environment); transform: translateY(-4px); }
+.iso-panel { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); border: 1px solid color-mix(in oklab, var(--environment) 25%, var(--border)); background: var(--environment-soft); padding: clamp(2rem, 5vw, 5rem); }
+.iso-seal { display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; border: 1px solid color-mix(in oklab, var(--environment) 42%, var(--border)); border-radius: 50%; color: var(--environment); }
+.iso-seal svg { width: 1.5rem; height: 1.5rem; margin-bottom: .6rem; stroke-width: 1.4; }
+.iso-seal span, .iso-seal small { font-size: .65rem; font-weight: 700; text-transform: uppercase; }
+.iso-seal strong { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.15; }
+.iso-copy h2 { margin-top: 1rem; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 560; line-height: 1.08; }
+.iso-copy > p:last-child { max-width: 48rem; margin-top: 1.75rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.75; }
+.environment-divider { display: grid; grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr); align-items: center; gap: 1.5rem; width: min(calc(100% - 2.5rem), 88rem); margin-inline: auto; color: var(--environment); }
+.environment-divider span { height: 1px; background: var(--border); }
+.environment-divider svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.4; }
+.purpose-section { background: var(--background); }
+.purpose-copy { color: var(--muted-foreground); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.7; }
+.environment-actions { background: var(--surface); }
+.action-intro { display: grid; grid-template-columns: 2rem 1fr; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.action-intro svg { color: var(--environment); stroke-width: 1.4; }
+.action-intro p { color: var(--muted-foreground); line-height: 1.65; }
+.environment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.environment-item { min-height: 25rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: clamp(1.75rem, 3vw, 3rem); transition: background-color 350ms, transform 350ms, box-shadow 350ms; }
+.environment-item:nth-child(even) { background: color-mix(in oklab, var(--surface) 78%, var(--background)); }
+.environment-item-5 { grid-column: 1 / -1; min-height: 21rem; }
+.environment-item:hover { z-index: 1; background: var(--environment-soft); transform: translateY(-3px); box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 7%, transparent); }
+.environment-item-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.environment-icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border: 1px solid color-mix(in oklab, var(--environment) 30%, var(--border)); color: var(--environment); }
+.environment-icon svg { width: 1.35rem; height: 1.35rem; stroke-width: 1.4; }
+.environment-index { color: var(--muted-foreground); font-size: .7rem; font-weight: 700; }
+.environment-item h3 { max-width: 27rem; margin-top: 4rem; font-family: var(--font-display); font-size: clamp(1.55rem, 2.2vw, 2.1rem); font-weight: 570; line-height: 1.15; }
+.environment-item p { max-width: 37rem; margin-top: 1.5rem; color: var(--muted-foreground); line-height: 1.75; }
+
 .impact-strip { background: var(--primary); color: var(--primary-foreground); }
 .impact-strip-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .impact-strip-cell-wrap { display: flex; }
@@ -307,6 +350,12 @@
   .vision-pillars, .vision-copy { grid-template-columns: 1fr; }
   .vision-pillar { min-height: 12rem; }
   .vision-copy-block { padding: 2rem 1.5rem; }
+  .sustainability-symbols { width: min(100%, 17rem); }
+  .iso-panel { grid-template-columns: 1fr; }
+  .iso-seal { width: 10rem; }
+  .environment-grid { grid-template-columns: 1fr; }
+  .environment-item, .environment-item-5 { grid-column: auto; min-height: 0; }
+  .environment-item h3 { margin-top: 2.75rem; }
 }
 
 
@@ -316,6 +365,7 @@
   .home-shell { width: calc(100% - 5rem); }
   .team-grid, .vision-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .history-entry { grid-template-columns: 6rem minmax(12rem, .8fr) minmax(18rem, 1.2fr); gap: 2rem; }
+  .iso-panel { grid-template-columns: 10rem minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
