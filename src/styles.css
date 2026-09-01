@@ -274,6 +274,9 @@
 .vision-copy-block p { color: var(--muted-foreground); font-size: .98rem; line-height: 1.75; }
 .vision-copy-block strong { color: var(--primary); font-weight: 650; }
 
+.page-cta { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding-block: 3rem; }
+.page-cta h2 { font-family: var(--font-display); }
+
 .sustainability-hero { position: relative; overflow: hidden; background: var(--background); }
 .sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--environment) 18%, transparent); border-radius: 50%; pointer-events: none; }
 .sustainability-hero .home-shell { position: relative; z-index: 1; }
