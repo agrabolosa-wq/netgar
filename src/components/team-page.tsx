@@ -1,6 +1,5 @@
-import { ArrowUpRight, ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
-import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import { ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import history1996 from "@/assets/netgar-history-1996.jpg.asset.json";
