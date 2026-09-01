@@ -23,8 +23,8 @@
  */
 
 @theme inline {
-  --font-sans: "Work Sans Variable", sans-serif;
-  --font-display: "Instrument Serif", serif;
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --font-display: "Manrope Variable", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -208,13 +208,13 @@
 .editorial-cta:hover::after { transform: scaleX(1); }
 .hero-scroll { animation: scroll-cue 2.6s ease-in-out 1.2s infinite; }
 
-.impact-story { background: var(--brand-soft); color: var(--foreground); }
+.impact-story { background: var(--brand-soft); color: var(--foreground); font-family: "Work Sans Variable", sans-serif; }
 .impact-inner { padding-block: clamp(6rem, 12vw, 11rem); }
 .impact-visit { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: clamp(7rem, 14vw, 12rem); }
 .impact-visit-line { width: 1px; height: 5rem; margin-bottom: 3rem; background: color-mix(in oklab, var(--foreground) 18%, transparent); }
 .impact-visit-link { display: flex; flex-direction: column; align-items: center; color: var(--foreground); }
 .impact-visit-link > span { margin-bottom: 1.2rem; color: var(--muted-foreground); font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .28em; }
-.impact-visit-link > strong { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 400; font-style: italic; line-height: 1; }
+.impact-visit-link > strong { font-family: "Instrument Serif", serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 400; font-style: italic; line-height: 1; }
 .impact-visit-link > i { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-top: 2rem; border: 1px solid var(--border); border-radius: 999px; transition: color 450ms, background-color 450ms, border-color 450ms, transform 450ms; }
 .impact-visit-link > i svg { width: 1.1rem; }
 .impact-visit-link:hover > i { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); transform: translateY(.3rem); }
@@ -224,12 +224,12 @@
 .impact-metric-heading { display: flex; align-items: center; gap: 1rem; color: var(--muted-foreground); font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
 .impact-metric-heading i { height: 1px; flex: 1; background: color-mix(in oklab, var(--foreground) 12%, transparent); transform-origin: left; transition: transform 700ms cubic-bezier(.22,.68,.24,1); }
 .impact-metric:hover .impact-metric-heading i { transform: scaleX(.45); }
-.impact-number { margin-top: auto; color: var(--primary); font-family: var(--font-display); font-size: clamp(6.5rem, 11vw, 10.5rem); font-weight: 400; line-height: .78; font-variant-numeric: lining-nums; }
+.impact-number { margin-top: auto; color: var(--primary); font-family: "Instrument Serif", serif; font-size: clamp(6.5rem, 11vw, 10.5rem); font-weight: 400; line-height: .78; font-variant-numeric: lining-nums; }
 .impact-metric p { max-width: 16rem; margin-top: 2rem; color: var(--muted-foreground); font-size: .95rem; line-height: 1.6; }
 .impact-certification { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; margin-top: clamp(7rem, 12vw, 11rem); padding-block: 2rem; border-block: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
 .impact-certification div { display: flex; flex-direction: column; gap: .8rem; }
 .impact-certification span { color: var(--muted-foreground); font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
-.impact-certification strong { color: var(--primary); font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 400; line-height: 1; }
+.impact-certification strong { color: var(--primary); font-family: "Instrument Serif", serif; font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 400; line-height: 1; }
 .impact-certification p { max-width: 24rem; color: var(--muted-foreground); line-height: 1.7; }
 
 @media (max-width: 767px) {
