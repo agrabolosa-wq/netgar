@@ -87,6 +87,11 @@ const SERVICES = [
   { icon: FlaskConical, title: "Assessorament en productes", text: "T'assessorem en la selecció dels productes de neteja més adequats segons la normativa i les necessitats de la teva activitat." },
 ];
 
+const SERVICE_ITEMS = [
+  { icon: Sparkles, title: "Assessorament integral", text: "Acompanyem la teva empresa en tot el procés: des del diagnòstic inicial fins a la implementació de les millores necessàries, amb un seguiment continu adaptat als teus objectius.", featured: true },
+  ...SERVICES.map((s) => ({ ...s, featured: false })),
+];
+
 const FRAMEWORKS = ["ISO 9001", "ISO 14001", "APPCC", "IFS", "BRC", "Licitacions públiques", "Inspeccions sanitàries", "Seguretat laboral"];
 
 const FAQS = [
