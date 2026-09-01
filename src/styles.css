@@ -297,7 +297,7 @@
 .iso-panel-violet .section-kicker, .iso-panel-violet .iso-copy p:not(.section-kicker) { color: color-mix(in oklab, #fff 88%, transparent); }
 .iso-panel-violet .iso-seal { overflow: hidden; border-color: color-mix(in oklab, #fff 55%, transparent); background: #fff; padding: 0; transition: transform 320ms ease; }
 .iso-panel-violet:hover .iso-seal { transform: scale(1.03); }
-.iso-panel-violet .iso-seal img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 47% 40%; }
+.iso-panel-violet .iso-seal img { display: block; width: 92%; height: 92%; object-fit: contain; object-position: center; }
 
 .iso-download { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; border-radius: 9999px; background: var(--primary-foreground); padding: .8rem 1.4rem; color: var(--primary); font-size: .9rem; font-weight: 650; transition: opacity 200ms ease, transform 200ms ease; }
 .iso-download:hover { opacity: .88; transform: translateY(-1px); }
