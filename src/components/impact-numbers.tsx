@@ -44,7 +44,12 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
     let frame = 0;
     const update = () => {
       const section = sectionRef.current;
-      if (!section || window.innerWidth < 1024 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!section) return;
+      if (window.innerWidth < 1024 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setSeen([true, true, true, true]);
+        setThirdFill(1);
+        return;
+      }
       const rect = section.getBoundingClientRect();
       const range = Math.max(section.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / range, 0), 1);
@@ -77,26 +82,26 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
     <section ref={sectionRef} className={`impact-story impact-story-state-${active}`} aria-label={ca ? "Netgar en xifres" : "Netgar en cifras"}>
       <div className="impact-stage">
         <div className="impact-grid home-shell">
-          <div className="impact-scenes" aria-live="polite">
-            <article className={`impact-scene ${active === 0 ? "is-active" : active > 0 ? "is-past" : ""}`} aria-hidden={active !== 0}>
+          <div className="impact-scenes">
+            <article className={`impact-scene ${active === 0 ? "is-active" : active > 0 ? "is-past" : ""}`}>
               <p className="impact-kicker">01 · {stateLabels[0]}</p>
               <div className="impact-number font-display">+{companies}</div>
               <p className="impact-copy">{descriptions[0]}</p>
             </article>
 
-            <article className={`impact-scene ${active === 1 ? "is-active" : active > 1 ? "is-past" : ""}`} aria-hidden={active !== 1}>
+            <article className={`impact-scene ${active === 1 ? "is-active" : active > 1 ? "is-past" : ""}`}>
               <p className="impact-kicker">02 · {stateLabels[1]}</p>
               <div className="impact-number font-display">+{people}</div>
               <p className="impact-copy">{descriptions[1]}</p>
             </article>
 
-            <article className={`impact-scene ${active === 2 ? "is-active" : active > 2 ? "is-past" : ""}`} aria-hidden={active !== 2}>
+            <article className={`impact-scene ${active === 2 ? "is-active" : active > 2 ? "is-past" : ""}`}>
               <p className="impact-kicker">03 · {stateLabels[2]}</p>
               <div className="impact-number impact-number-outline font-display" style={fillStyle} data-number="30">30</div>
               <p className="impact-copy">{descriptions[2]}</p>
             </article>
 
-            <article className={`impact-scene impact-certifications ${active === 3 ? "is-active" : ""}`} aria-hidden={active !== 3}>
+            <article className={`impact-scene impact-certifications ${active === 3 ? "is-active" : ""}`}>
               <p className="impact-kicker">04 · {stateLabels[3]}</p>
               <h2 className="impact-cert-title font-display">
                 <span>{ca ? "Qualitat que es pot" : "Calidad que se puede"}</span>
