@@ -85,13 +85,13 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
           <div className="impact-scenes">
             <article className={`impact-scene ${active === 0 ? "is-active" : active > 0 ? "is-past" : ""}`}>
               <p className="impact-kicker">01 · {stateLabels[0]}</p>
-              <div className="impact-number font-display">+{companies}</div>
+              <div className="impact-number font-display"><span className="impact-count-desktop">+{companies}</span><span className="impact-count-mobile">+200</span></div>
               <p className="impact-copy">{descriptions[0]}</p>
             </article>
 
             <article className={`impact-scene ${active === 1 ? "is-active" : active > 1 ? "is-past" : ""}`}>
               <p className="impact-kicker">02 · {stateLabels[1]}</p>
-              <div className="impact-number font-display">+{people}</div>
+              <div className="impact-number font-display"><span className="impact-count-desktop">+{people}</span><span className="impact-count-mobile">+110</span></div>
               <p className="impact-copy">{descriptions[1]}</p>
             </article>
 
