@@ -13,4 +13,4 @@
 - [x] Verificación visual y funcional desktop/mobile
 
 - [x] Nueva página editorial L’equip: historia, equipo y visión
-- [ ] Verificación responsive y bilingüe de L’equip
+- [x] Verificación responsive y bilingüe de L’equip
