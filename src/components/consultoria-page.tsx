@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -84,6 +85,11 @@ const SERVICES = [
   { icon: RouteIcon, title: "Rutes de treball", text: "Optimitzem les rutes i els temps de neteja per millorar l'eficiència sense comprometre la qualitat del servei." },
   { icon: Users, title: "Formació del personal", text: "Formem el teu equip, intern o extern, en tècniques, protocols i bones pràctiques de neteja." },
   { icon: FlaskConical, title: "Assessorament en productes", text: "T'assessorem en la selecció dels productes de neteja més adequats segons la normativa i les necessitats de la teva activitat." },
+];
+
+const SERVICE_ITEMS = [
+  { icon: Sparkles, title: "Assessorament integral", text: "Acompanyem la teva empresa en tot el procés: des del diagnòstic inicial fins a la implementació de les millores necessàries, amb un seguiment continu adaptat als teus objectius.", featured: true },
+  ...SERVICES.map((s) => ({ ...s, featured: false })),
 ];
 
 const FRAMEWORKS = ["ISO 9001", "ISO 14001", "APPCC", "IFS", "BRC", "Licitacions públiques", "Inspeccions sanitàries", "Seguretat laboral"];
@@ -243,17 +249,9 @@ export function ConsultoriaPage() {
           <h2 className="section-title">Els nostres serveis de consultoria</h2>
         </Reveal>
 
-        <Reveal delay={80} className="consultoria-featured mt-14 md:mt-20">
-          <span className="consultoria-featured-icon"><Sparkles aria-hidden="true" /></span>
-          <div>
-            <h3 className="text-2xl font-medium md:text-3xl">Assessorament integral</h3>
-            <p className="mt-5 max-w-3xl leading-8 text-muted-foreground">Acompanyem la teva empresa en tot el procés: des del diagnòstic inicial fins a la implementació de les millores necessàries, amb un seguiment continu adaptat als teus objectius.</p>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 70} className="consultoria-card">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_ITEMS.map(({ icon: Icon, title, text, featured }, index) => (
+            <Reveal key={title} delay={index * 70} className={cn("consultoria-service-card", featured && "consultoria-service-card--featured")}>
               <span className="consultoria-card-icon"><Icon aria-hidden="true" /></span>
               <h3 className="mt-6 text-xl font-medium">{title}</h3>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p>

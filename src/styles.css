@@ -478,29 +478,27 @@
 /* ============ Consultoria page ============ */
 .consultoria-hero { background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 3%, var(--background)), var(--background)); }
 .consultoria-media { overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4 / 3; background: var(--muted); }
-.consultoria-featured {
-  display: grid;
-  gap: 2rem;
-  padding: 2.5rem;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
-  background: color-mix(in srgb, var(--primary) 6%, var(--background));
-  transition: transform .4s ease, box-shadow .4s ease;
-}
-.consultoria-featured:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--primary) 45%, transparent); }
-.consultoria-featured-icon { display: inline-flex; color: var(--primary); }
-.consultoria-featured-icon svg { width: 3rem; height: 3rem; stroke-width: 1.2; }
-@media (min-width: 768px) { .consultoria-featured { grid-template-columns: auto 1fr; align-items: start; padding: 3.5rem; gap: 3rem; } }
-
-.consultoria-card {
+.consultoria-service-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   padding: 2rem;
   border: 1px solid var(--border);
   background: var(--background);
   transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
 }
-.consultoria-card:hover {
+.consultoria-service-card:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--primary) 30%, transparent);
   box-shadow: 0 20px 40px -28px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.consultoria-service-card--featured {
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  background: color-mix(in srgb, var(--primary) 8%, var(--background));
+}
+.consultoria-service-card--featured:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  box-shadow: 0 20px 40px -28px color-mix(in srgb, var(--primary) 50%, transparent);
 }
 .consultoria-card-icon { display: inline-flex; color: var(--primary); }
 .consultoria-card-icon svg { width: 1.75rem; height: 1.75rem; stroke-width: 1.3; }
@@ -510,8 +508,8 @@
 .consultoria-final-cta:hover { background: color-mix(in srgb, var(--primary-foreground) 88%, var(--primary)); color: var(--primary); }
 
 @media (prefers-reduced-motion: reduce) {
-  .consultoria-featured, .consultoria-card { transition: none; }
-  .consultoria-featured:hover, .consultoria-card:hover { transform: none; }
+  .consultoria-service-card { transition: none; }
+  .consultoria-service-card:hover { transform: none; }
 }
 
 /* ---- Consultoria: contingut ampliat ---- */
