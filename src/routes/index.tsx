@@ -39,7 +39,7 @@ function Index() {
       <h2 className="mt-8 max-w-4xl text-4xl font-medium leading-[1.05] md:text-6xl lg:text-7xl">{ca?"Cada espai té una solució. Nosaltres la trobem.":"Cada espacio tiene una solución. Nosotros la encontramos."}</h2>
     </div>
     <div className="md:col-span-4 md:col-start-9 md:flex md:justify-end">
-      <Button asChild variant="editorial" size="lg" className="group"><Link to="/contacte">{ca?"Parlem-ne":"Hablemos"}<ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></Link></Button>
+      <Button asChild variant="editorial" size="lg" className="group"><Link to="/contacte">{ca?"Sol·licita una visita":"Solicita una visita"}<ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></Link></Button>
     </div>
   </div>
 </section>
