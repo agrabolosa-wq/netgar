@@ -14,3 +14,6 @@
 
 - [x] Nueva página editorial L’equip: historia, equipo y visión
 - [x] Verificación responsive y bilingüe de L’equip
+
+- [ ] Desplegable jerárquico de Soluciones con sectores y servicios técnicos
+- [ ] Verificación desktop/mobile del nuevo menú de Soluciones
