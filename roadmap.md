@@ -11,3 +11,9 @@
 - [x] Transición Muji de cifras y acceso directo a solicitud de visita
 - [x] Rediseño visual integral premium de todas las páginas
 - [x] Verificación visual y funcional desktop/mobile
+
+- [x] Nueva página editorial L’equip: historia, equipo y visión
+- [x] Verificación responsive y bilingüe de L’equip
+
+- [x] Desplegable jerárquico de Soluciones con sectores y servicios técnicos
+- [x] Verificación desktop/mobile del nuevo menú de Soluciones
