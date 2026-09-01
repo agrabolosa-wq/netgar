@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider } from "../lib/i18n";
 import { Header, Footer } from "../components/site-shell";
 import { CustomCursor } from "../components/custom-cursor";
+import { CookieConsent } from "../components/cookie-consent";
 
 function NotFoundComponent() {
   return (
@@ -90,9 +91,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
@@ -120,6 +118,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
-    <QueryClientProvider client={queryClient}><LanguageProvider><CustomCursor/><Header/><main><Outlet /></main><Footer/></LanguageProvider></QueryClientProvider>
+    <QueryClientProvider client={queryClient}><LanguageProvider><CustomCursor/><Header/><main><Outlet /></main><Footer/><CookieConsent/></LanguageProvider></QueryClientProvider>
   );
 }
