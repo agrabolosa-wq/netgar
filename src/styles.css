@@ -513,3 +513,64 @@
   .consultoria-featured, .consultoria-card { transition: none; }
   .consultoria-featured:hover, .consultoria-card:hover { transform: none; }
 }
+
+/* ---- Consultoria: contingut ampliat ---- */
+.consultoria-hero-tag { font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--primary) 78%, var(--foreground)); }
+.consultoria-value { border-top: 1px solid var(--border); padding-top: 1.75rem; }
+
+.consultoria-tabs { display: flex; flex-wrap: wrap; gap: .75rem; }
+.consultoria-tab {
+  display: inline-flex; align-items: center; gap: .625rem;
+  padding: .75rem 1.25rem; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--background); color: var(--foreground);
+  font-size: .9375rem; cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.consultoria-tab svg { width: 1.05rem; height: 1.05rem; stroke-width: 1.4; }
+.consultoria-tab:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); transform: translateY(-2px); }
+.consultoria-tab[data-active] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.consultoria-panel {
+  padding: 2.25rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  animation: consultoria-panel-in .45s ease both;
+}
+@media (min-width: 768px) { .consultoria-panel { padding: 3rem; } }
+@keyframes consultoria-panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.consultoria-check { width: 1.1rem; height: 1.1rem; flex: none; margin-top: .45rem; color: var(--primary); stroke-width: 1.6; }
+.consultoria-deliverable {
+  font-size: .875rem; line-height: 1.7;
+  padding: .875rem 1.125rem;
+  border-left: 2px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+  color: color-mix(in srgb, var(--primary) 80%, var(--foreground));
+}
+
+.consultoria-phase { position: relative; border-top: 1px solid var(--border); padding-top: 1.75rem; }
+.consultoria-phase-step { font-size: .8125rem; letter-spacing: .16em; color: var(--primary); }
+
+.consultoria-chip {
+  padding: .5rem 1rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  background: color-mix(in srgb, var(--primary) 5%, var(--background));
+  font-size: .875rem; color: color-mix(in srgb, var(--primary) 82%, var(--foreground));
+  transition: background .3s ease, transform .3s ease;
+}
+.consultoria-chip:hover { background: color-mix(in srgb, var(--primary) 12%, var(--background)); transform: translateY(-2px); }
+
+.consultoria-faq { border-bottom: 1px solid var(--border); }
+.consultoria-faq-trigger {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.5rem 0; background: none; border: 0; cursor: pointer; color: inherit; text-align: left;
+  transition: color .3s ease;
+}
+.consultoria-faq-trigger:hover { color: var(--primary); }
+.consultoria-faq-trigger svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--primary); stroke-width: 1.4; }
+.consultoria-faq-panel { overflow: hidden; max-height: 0; opacity: 0; transition: max-height .45s ease, opacity .35s ease; }
+.consultoria-faq-panel[data-open] { max-height: 22rem; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .consultoria-tab, .consultoria-chip, .consultoria-faq-panel { transition: none; }
+  .consultoria-tab:hover, .consultoria-chip:hover { transform: none; }
+  .consultoria-panel { animation: none; }
+}
