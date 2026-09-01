@@ -211,7 +211,7 @@
 .section-kicker { color: var(--primary); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
 .section-title { font-family: var(--font-display); font-size: clamp(2.75rem, 4.7vw, 4.7rem); font-weight: 560; line-height: 1.04; }
 .page-title { max-width: 64rem; font-family: var(--font-display); font-size: clamp(3.5rem, 6vw, 6.3rem); font-weight: 600; line-height: .98; }
-.hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 98%, transparent) 0%, color-mix(in oklab, var(--background) 92%, transparent) 39%, color-mix(in oklab, var(--background) 30%, transparent) 68%, transparent 100%); }
+.hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 100%, transparent) 0%, color-mix(in oklab, var(--background) 82%, transparent) 40%, color-mix(in oklab, var(--background) 30%, transparent) 62%, transparent 100%); }
 .home-solutions { background: var(--background); }
 .solution-band img { min-height: 26rem; }
 .content-hero { background: var(--background); }
@@ -259,7 +259,7 @@
 
 
 @media (max-width: 767px) {
-  .hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 97%, transparent) 0%, color-mix(in oklab, var(--background) 84%, transparent) 68%, color-mix(in oklab, var(--background) 55%, transparent) 100%); }
+  .hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 100%, transparent) 0%, color-mix(in oklab, var(--background) 80%, transparent) 55%, color-mix(in oklab, var(--background) 30%, transparent) 82%, transparent 100%); }
   .solution-band img { min-height: 19rem; }
   .content-hero-media { height: 28rem; }
   .impact-inner { padding-block: 4rem 5rem; }
