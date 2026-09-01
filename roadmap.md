@@ -20,3 +20,6 @@
 
 - [x] Rediseño editorial de Sostenibilitat con contenido ambiental completo
 - [x] Verificación bilingüe y responsive de Sostenibilitat
+
+- [ ] Nueva página central Mètode Netgar: calidad, supervisión y continuidad
+- [ ] Verificación bilingüe, interactiva y responsive de Mètode Netgar
