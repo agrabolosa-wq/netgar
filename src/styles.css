@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -19,7 +21,8 @@
  */
 
 @theme inline {
-  --font-sans: "Manrope", sans-serif;
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --font-display: "Manrope Variable", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -167,11 +170,45 @@
   100% { opacity: 1; }
 }
 
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll-cue {
+  0%, 70%, 100% { transform: translateY(0); }
+  82% { transform: translateY(6px); }
+}
+
 @utility section-shell { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+@utility home-shell { width: min(calc(100% - 2.5rem), 90rem); margin-inline: auto; }
+@utility font-display { font-family: var(--font-display); }
 @utility reveal-ready { opacity: 0; transform: translateY(24px); }
 @utility reveal-visible { animation: reveal-up 700ms cubic-bezier(.2,.7,.2,1) both; }
 @utility photo-reveal { opacity: .62; filter: saturate(.4); transition: opacity 600ms, filter 600ms, transform 800ms; }
 @utility photo-reveal-active { opacity: 1; filter: saturate(1); transform: scale(1.025); }
+
+.nav-line { position: relative; }
+.nav-line::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform 300ms ease; }
+.nav-line:hover::after { transform: scaleX(1); transform-origin: left; }
+.hero-label { opacity: 0; animation: hero-fade 650ms cubic-bezier(.22,.68,.24,1) 80ms forwards; }
+.hero-line { overflow: hidden; padding-bottom: .07em; margin-bottom: -.07em; }
+.hero-line > span { display: block; opacity: 0; animation: hero-reveal 760ms cubic-bezier(.22,.68,.24,1) 180ms forwards; }
+.hero-line-second > span { animation-delay: 310ms; }
+.hero-support { opacity: 0; animation: hero-fade 700ms cubic-bezier(.22,.68,.24,1) 470ms forwards; }
+.editorial-cta { position: relative; }
+.editorial-cta::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--primary); transform: scaleX(.22); transform-origin: left; transition: transform 350ms cubic-bezier(.22,.68,.24,1); }
+.editorial-cta:hover::after { transform: scaleX(1); }
+.hero-scroll { animation: scroll-cue 2.6s ease-in-out 1.2s infinite; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-shell { width: calc(100% - 5rem); }
+}
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   body, a, button, [role="button"] { cursor: auto; }
@@ -180,4 +217,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hero-label, .hero-line > span, .hero-support { opacity: 1; transform: none; }
 }
