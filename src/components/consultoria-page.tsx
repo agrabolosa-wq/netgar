@@ -96,9 +96,9 @@ const FAQS = [
 ];
 
 export function ConsultoriaPage() {
-  const [activeTab, setActiveTab] = useState(DEEP_DIVE[0].id);
+  const [activeTab, setActiveTab] = useState<string>("plans");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const active = DEEP_DIVE.find((item) => item.id === activeTab) ?? DEEP_DIVE[0];
+  const active = DEEP_DIVE.find((item) => item.id === activeTab) ?? DEEP_DIVE[0]!;
 
   return <>
     <section className="consultoria-hero relative overflow-hidden">
