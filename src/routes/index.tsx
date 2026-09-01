@@ -1,24 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/reveal";
+import { useLanguage } from "@/lib/i18n";
+import food from "@/assets/netgar-food.jpg.asset.json";
+import lab from "@/assets/netgar-lab.jpg.asset.json";
+import green from "@/assets/netgar-sustainability.jpg.asset.json";
 
 // No head() here: the home route inherits title/description/og/twitter from
 // __root.tsx, and ships no og:image so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Netgar | Neteja professional a Olot" }, { name: "description", content: "Neteja professional B2B amb qualitat ISO, control d’incidències i gestió ambiental certificada a Girona." }, { property: "og:title", content: "Netgar | Neteja professional sota control" }, { property: "og:description", content: "Solucions de neteja professional per a empreses exigents." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/" }] }),
   component: Index,
 });
 
 // IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { lang } = useLanguage(); const ca = lang === "ca";
+  const seeds = [
+    { n:"01", to:"/qui-som" as const, title:ca?"Qui som":"Quiénes somos", text:ca?"Una empresa familiar, un equip estable i una manera rigorosa de fer.":"Una empresa familiar, un equipo estable y una forma rigurosa de hacer.", image:lab.url },
+    { n:"02", to:"/solucions" as const, title:ca?"Solucions":"Soluciones", text:ca?"Respostes específiques per a espais on la neteja és crítica.":"Respuestas específicas para espacios donde la limpieza es crítica.", image:food.url },
+    { n:"03", to:"/sostenibilitat" as const, title:ca?"Sostenibilitat":"Sostenibilidad", text:ca?"Gestió ambiental mesurable, certificada i sense gestos buits.":"Gestión ambiental medible, certificada y sin gestos vacíos.", image:green.url },
+  ];
+  const steps = ca ? ["Analitzem","Planifiquem","Executem","Supervisem","Millorem"] : ["Analizamos","Planificamos","Ejecutamos","Supervisamos","Mejoramos"];
+  return <>
+    <section className="relative flex min-h-[calc(100vh-5rem)] items-end overflow-hidden pb-16 pt-28 md:pb-24"><div className="section-shell relative z-10"><Reveal><p className="mb-8 text-xs font-semibold uppercase tracking-[.18em] text-primary">{ca?"Neteja professional · Olot":"Limpieza profesional · Olot"}</p><h1 className="max-w-6xl text-[clamp(3.6rem,8vw,7.5rem)] font-light leading-[.96] tracking-normal">{ca?"No només netegem.":"No solo limpiamos."}<br/><span className="text-primary">{ca?"Resolem.":"Resolvemos."}</span></h1><div className="mt-12 flex flex-col items-start justify-between gap-8 border-t border-border pt-8 md:flex-row md:items-end"><p className="max-w-xl text-lg leading-8 text-muted-foreground">{ca?"Menys incidències, més traçabilitat i la tranquil·litat de tenir cada espai sota control.":"Menos incidencias, más trazabilidad y la tranquilidad de tener cada espacio bajo control."}</p><Button asChild variant="editorial" size="lg"><Link to="/contacte">{ca?"Parlem de la teva incidència":"Hablemos de tu incidencia"}<ArrowUpRight/></Link></Button></div></Reveal><ArrowDown className="mt-14 text-primary"/></div></section>
+    <section className="border-y border-border bg-surface py-10"><div className="section-shell grid grid-cols-2 gap-8 md:grid-cols-4">{[["ISO 9001","Qualitat"],["ISO 14001",ca?"Medi ambient":"Medio ambiente"],["24 h",ca?"Resposta àgil":"Respuesta ágil"],["Olot",ca?"Proximitat":"Proximidad"]].map(([a,b])=><div key={a}><p className="text-2xl font-light text-primary">{a}</p><p className="mt-1 text-xs text-muted-foreground">{b}</p></div>)}</div></section>
+    <section className="section-shell py-24 md:py-36"><div className="mb-16 grid gap-8 md:grid-cols-2"><p className="text-xs uppercase tracking-[.18em] text-primary">{ca?"Solucions que comencen escoltant":"Soluciones que empiezan escuchando"}</p><h2 className="text-4xl font-light leading-tight md:text-5xl">{ca?"Cada entorn té una exigència. Cada incidència, una resposta.":"Cada entorno tiene una exigencia. Cada incidencia, una respuesta."}</h2></div><div className="space-y-24">{seeds.map((s,i)=><Reveal key={s.to}><Link to={s.to} className="group grid gap-8 md:grid-cols-2 md:items-end"><div className={i%2?"md:order-2":""}><span className="text-sm text-primary">{s.n}</span><h3 className="mt-8 text-4xl font-light">{s.title}</h3><p className="mt-5 max-w-md leading-7 text-muted-foreground">{s.text}</p><span className="mt-8 inline-flex items-center gap-2 text-sm text-primary">{ca?"Conèixer més":"Conocer más"}<ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"/></span></div><div className="aspect-[16/10] overflow-hidden bg-muted"><img src={s.image} alt="" width={1600} height={1056} loading="lazy" className="photo-reveal h-full w-full object-cover group-hover:photo-reveal-active"/></div></Link></Reveal>)}</div></section>
+    <section className="bg-brand-soft py-24 md:py-36"><div className="section-shell grid gap-16 lg:grid-cols-[.8fr_1.2fr]"><div className="lg:sticky lg:top-32 lg:self-start"><p className="text-xs uppercase tracking-[.18em] text-primary">04 · {ca?"Mètode Netgar":"Método Netgar"}</p><h2 className="mt-8 text-5xl font-light leading-tight">{ca?"El control no és un resultat. És el":"El control no es un resultado. Es el"} <span className="text-primary">{ca?"mètode.":"método."}</span></h2><p className="mt-7 max-w-md leading-7 text-muted-foreground">{ca?"Un sistema de treball auditable que transforma cada necessitat en un pla clar.":"Un sistema de trabajo auditable que transforma cada necesidad en un plan claro."}</p></div><div className="divide-y divide-primary/20 border-y border-primary/20">{steps.map((step,i)=><Reveal key={step} delay={i*80} className="flex min-h-32 items-center gap-8"><span className="text-sm text-primary">{String(i+1).padStart(2,"0")}</span><p className="text-3xl font-light">{step}</p></Reveal>)}</div></div></section>
+    <section className="section-shell py-24 md:py-32"><Reveal><Link to="/actualitat" className="group grid border-y border-border py-12 md:grid-cols-[1fr_2fr_auto] md:items-center"><span className="text-sm text-primary">05</span><div><p className="text-xs uppercase tracking-[.18em] text-muted-foreground">{ca?"Actualitat":"Actualidad"}</p><h2 className="mt-4 text-3xl font-light">{ca?"Coneixement que millora el servei":"Conocimiento que mejora el servicio"}</h2></div><ArrowUpRight className="mt-6 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 md:mt-0"/></Link></Reveal></section>
+    <section className="bg-primary py-20 text-primary-foreground"><div className="section-shell flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"><h2 className="max-w-3xl text-4xl font-light md:text-5xl">{ca?"Tens una incidència que no pot esperar?":"¿Tienes una incidencia que no puede esperar?"}</h2><Button asChild variant="secondary" size="lg"><Link to="/contacte">{ca?"Parlem-ne":"Hablemos"}<ArrowUpRight/></Link></Button></div></section>
+  </>;
 }
