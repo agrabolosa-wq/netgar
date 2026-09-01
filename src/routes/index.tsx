@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { lang } = useLanguage(); const ca = lang === "ca";
   const seeds = [
-    { n:"01", to:"/qui-som" as const, title:ca?"Qui som":"Quiénes somos", text:ca?"Una empresa familiar, un equip estable i una manera rigorosa de fer.":"Una empresa familiar, un equipo estable y una forma rigurosa de hacer.", image:lab.url },
+    { n:"01", to:"/qui-som" as const, title:ca?"L'equip":"El equipo", text:ca?"Una empresa familiar, un equip estable i una manera rigorosa de fer.":"Una empresa familiar, un equipo estable y una forma rigurosa de hacer.", image:lab.url },
     { n:"02", to:"/solucions" as const, title:ca?"Solucions":"Soluciones", text:ca?"Respostes específiques per a espais on la neteja és crítica.":"Respuestas específicas para espacios donde la limpieza es crítica.", image:food.url },
     { n:"03", to:"/sostenibilitat" as const, title:ca?"Sostenibilitat":"Sostenibilidad", text:ca?"Gestió ambiental mesurable, certificada i sense gestos buits.":"Gestión ambiental medible, certificada y sin gestos vacíos.", image:green.url },
   ];
