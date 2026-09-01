@@ -14,6 +14,7 @@ import { Route as ActualitatRouteImport } from './routes/actualitat'
 import { Route as AvisLegalRouteImport } from './routes/avis-legal'
 import { Route as ContacteRouteImport } from './routes/contacte'
 import { Route as MetodeNetgarRouteImport } from './routes/metode-netgar'
+import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PrivacitatRouteImport } from './routes/privacitat'
 import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SolucionsRouteImport } from './routes/solucions'
@@ -44,6 +45,11 @@ const MetodeNetgarRoute = MetodeNetgarRouteImport.update({
   path: '/metode-netgar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliticaCookiesRoute = PoliticaCookiesRouteImport.update({
+  id: '/politica-cookies',
+  path: '/politica-cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacitatRoute = PrivacitatRouteImport.update({
   id: '/privacitat',
   path: '/privacitat',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/avis-legal': typeof AvisLegalRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/avis-legal': typeof AvisLegalRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/avis-legal': typeof AvisLegalRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/contacte'
     | '/metode-netgar'
+    | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
     | '/solucions'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/contacte'
     | '/metode-netgar'
+    | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
     | '/solucions'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/contacte'
     | '/metode-netgar'
+    | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
     | '/solucions'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   AvisLegalRoute: typeof AvisLegalRoute
   ContacteRoute: typeof ContacteRoute
   MetodeNetgarRoute: typeof MetodeNetgarRoute
+  PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PrivacitatRoute: typeof PrivacitatRoute
   QuiSomRoute: typeof QuiSomRoute
   SolucionsRoute: typeof SolucionsRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MetodeNetgarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/politica-cookies': {
+      id: '/politica-cookies'
+      path: '/politica-cookies'
+      fullPath: '/politica-cookies'
+      preLoaderRoute: typeof PoliticaCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacitat': {
       id: '/privacitat'
       path: '/privacitat'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   AvisLegalRoute: AvisLegalRoute,
   ContacteRoute: ContacteRoute,
   MetodeNetgarRoute: MetodeNetgarRoute,
+  PoliticaCookiesRoute: PoliticaCookiesRoute,
   PrivacitatRoute: PrivacitatRoute,
   QuiSomRoute: QuiSomRoute,
   SolucionsRoute: SolucionsRoute,
