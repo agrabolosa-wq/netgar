@@ -280,12 +280,11 @@
 .sustainability-hero { position: relative; overflow: hidden; background: var(--background); }
 .sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--environment) 18%, transparent); border-radius: 50%; pointer-events: none; }
 .sustainability-hero .home-shell { position: relative; z-index: 1; }
-.sustainability-symbols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; width: min(100%, 19rem); margin-inline: auto; }
-.sustainability-symbol { display: flex; aspect-ratio: 1; align-items: center; justify-content: center; border: 1px solid var(--border); color: var(--primary); transition: border-color 300ms, background-color 300ms, color 300ms, transform 350ms cubic-bezier(.22,.68,.24,1); }
-.sustainability-symbol:nth-child(2), .sustainability-symbol:nth-child(3) { color: var(--environment); }
-.sustainability-symbol-main { background: var(--environment-soft); color: var(--environment); }
-.sustainability-symbol svg { width: 1.65rem; height: 1.65rem; stroke-width: 1.35; }
-.sustainability-symbol:hover { border-color: var(--environment); background: var(--environment-soft); color: var(--environment); transform: translateY(-4px); }
+.sustainability-hero-image { position: relative; width: min(100%, 19rem); aspect-ratio: 4 / 5; margin-inline: auto; overflow: hidden; border-radius: 48% 48% .25rem .25rem; box-shadow: 0 22px 48px color-mix(in oklab, var(--foreground) 10%, transparent); }
+.sustainability-hero-image img, .purpose-media img { height: 100%; width: 100%; object-fit: cover; opacity: .84; filter: contrast(.9) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
+.sustainability-hero-image:hover img, .purpose-media:hover img { opacity: 1; filter: contrast(1.03) saturate(.9); transform: scale(1.02); }
+.sustainability-hero-image span { position: absolute; right: 1rem; bottom: 1rem; display: grid; width: 2.75rem; aspect-ratio: 1; place-items: center; border-radius: 50%; background: color-mix(in oklab, var(--background) 90%, transparent); color: var(--environment); backdrop-filter: blur(8px); }
+.sustainability-hero-image svg { width: 1.1rem; height: 1.1rem; stroke-width: 1.4; }
 .iso-panel { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); border: 1px solid color-mix(in oklab, var(--environment) 25%, var(--border)); background: var(--environment-soft); padding: clamp(2rem, 5vw, 5rem); }
 .iso-seal { display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; border: 1px solid color-mix(in oklab, var(--environment) 42%, var(--border)); border-radius: 50%; color: var(--environment); }
 .iso-seal svg { width: 1.5rem; height: 1.5rem; margin-bottom: .6rem; stroke-width: 1.4; }
@@ -298,6 +297,7 @@
 .environment-divider svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.4; }
 .purpose-section { background: var(--background); }
 .purpose-copy { color: var(--muted-foreground); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.7; }
+.purpose-media { width: min(100%, 68rem); aspect-ratio: 2 / 1; margin: clamp(3rem, 6vw, 5rem) auto 0; overflow: hidden; border-radius: .25rem; box-shadow: 0 24px 52px color-mix(in oklab, var(--foreground) 8%, transparent); }
 .environment-actions { background: var(--surface); }
 .action-intro { display: grid; grid-template-columns: 2rem 1fr; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
 .action-intro svg { color: var(--environment); stroke-width: 1.4; }
@@ -353,7 +353,8 @@
   .vision-pillars, .vision-copy { grid-template-columns: 1fr; }
   .vision-pillar { min-height: 12rem; }
   .vision-copy-block { padding: 2rem 1.5rem; }
-  .sustainability-symbols { width: min(100%, 17rem); }
+  .sustainability-hero-image { width: min(78vw, 18rem); aspect-ratio: 4 / 5; }
+  .purpose-media { aspect-ratio: 4 / 3; }
   .iso-panel { grid-template-columns: 1fr; }
   .iso-seal { width: 10rem; }
   .environment-grid { grid-template-columns: 1fr; }

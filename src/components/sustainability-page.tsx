@@ -3,7 +3,6 @@ import {
   BarChart3,
   FlaskConical,
   Droplets,
-  Earth,
   Leaf,
   Recycle,
   Route,
@@ -12,6 +11,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
+import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
+import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -81,12 +82,10 @@ export function SustainabilityPage() {
           <p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">{lang === "ca" ? "A Netgar, la sostenibilitat forma part de la manera com entenem la neteja professional." : "En Netgar, la sostenibilidad forma parte de nuestra manera de entender la limpieza profesional."}</p>
         </Reveal>
         <Reveal delay={120} className="md:col-span-4 lg:col-span-3 lg:col-start-10">
-          <div className="sustainability-symbols" aria-hidden="true">
-            <span className="sustainability-symbol sustainability-symbol-main"><Leaf /></span>
-            <span className="sustainability-symbol"><Droplets /></span>
-            <span className="sustainability-symbol"><Recycle /></span>
-            <span className="sustainability-symbol"><Earth /></span>
-          </div>
+          <figure className="sustainability-hero-image">
+            <img src={heroImage.url} alt={lang === "ca" ? "Espai professional net amb productes de neteja reutilitzables i vegetació" : "Espacio profesional limpio con productos de limpieza reutilizables y vegetación"} width={1024} height={1024} fetchPriority="high" />
+            <span aria-hidden="true"><Leaf /></span>
+          </figure>
         </Reveal>
       </div>
     </section>
@@ -108,6 +107,9 @@ export function SustainabilityPage() {
           <p className="section-kicker">{lang === "ca" ? "Principi d'actuació" : "Principio de actuación"}</p>
           <h2 className="section-title mt-7">{lang === "ca" ? "El nostre propòsit ambiental" : "Nuestro propósito ambiental"}</h2>
           <p className="purpose-copy mt-10">{copy(purpose)}</p>
+        </Reveal>
+        <Reveal delay={100} className="purpose-media">
+          <img src={purposeImage.url} alt={lang === "ca" ? "Espai lluminós i cuidat que integra neteja professional i entorn natural" : "Espacio luminoso y cuidado que integra limpieza profesional y entorno natural"} width={1536} height={768} loading="lazy" />
         </Reveal>
       </div>
     </section>
