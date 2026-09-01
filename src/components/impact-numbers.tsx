@@ -67,12 +67,15 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
                 <strong className="impact-number">{metric.number}</strong>
                 <p className="impact-label">{metric.label}</p>
                 <div className="impact-metric-reveal">
-                  <p>{metric.description}</p>
-                  <span className="impact-metric-cta">
-                    {metric.cta}
-                    <ArrowUpRight aria-hidden="true" />
-                  </span>
+                  <div>
+                    <p>{metric.description}</p>
+                    <span className="impact-metric-cta">
+                      {metric.cta}
+                      <ArrowUpRight aria-hidden="true" />
+                    </span>
+                  </div>
                 </div>
+
               </Link>
             </Reveal>
           ))}
