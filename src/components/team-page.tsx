@@ -167,6 +167,6 @@ export function TeamPage() {
       </div>
     </section>
 
-    <section className="bg-primary py-20 text-primary-foreground md:py-24"><div className="home-shell flex flex-col items-start justify-between gap-10 md:flex-row md:items-end"><div><p className="text-xs uppercase opacity-70">Netgar · Olot</p><h2 className="mt-6 max-w-3xl text-4xl font-medium leading-tight md:text-6xl">{lang === "ca" ? "Posem la teva incidència sota control." : "Ponemos tu incidencia bajo control."}</h2></div><Button asChild variant="secondary" size="lg"><Link to="/contacte">{lang === "ca" ? "Sol·licita una visita" : "Solicita una visita"}<ArrowUpRight/></Link></Button></div></section>
+    <PageCta />
   </>;
 }
