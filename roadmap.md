@@ -16,4 +16,4 @@
 - [x] Verificación responsive y bilingüe de L’equip
 
 - [x] Desplegable jerárquico de Soluciones con sectores y servicios técnicos
-- [ ] Verificación desktop/mobile del nuevo menú de Soluciones
+- [x] Verificación desktop/mobile del nuevo menú de Soluciones
