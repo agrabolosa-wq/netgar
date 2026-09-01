@@ -33,7 +33,7 @@ export function DrawLine({ shape = "line", className }: { shape?: "line" | "curv
   return (
     <div ref={ref} aria-hidden="true" className={cn("draw-line", drawn && "draw-line-active", className)}>
       <svg viewBox="0 0 400 32" preserveAspectRatio="none" fill="none">
-        <path d={d} stroke="currentColor" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+        <path d={d} stroke="currentColor" strokeWidth="1.25" pathLength={1} vectorEffect="non-scaling-stroke" />
       </svg>
     </div>
   );
