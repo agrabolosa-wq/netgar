@@ -464,7 +464,7 @@
 .draw-line path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  pathLength: 1;
+  
   transition: stroke-dashoffset 1.6s cubic-bezier(.22, 1, .36, 1);
 }
 .draw-line-active path { stroke-dashoffset: 0; }
