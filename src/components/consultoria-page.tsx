@@ -249,17 +249,9 @@ export function ConsultoriaPage() {
           <h2 className="section-title">Els nostres serveis de consultoria</h2>
         </Reveal>
 
-        <Reveal delay={80} className="consultoria-featured mt-14 md:mt-20">
-          <span className="consultoria-featured-icon"><Sparkles aria-hidden="true" /></span>
-          <div>
-            <h3 className="text-2xl font-medium md:text-3xl">Assessorament integral</h3>
-            <p className="mt-5 max-w-3xl leading-8 text-muted-foreground">Acompanyem la teva empresa en tot el procés: des del diagnòstic inicial fins a la implementació de les millores necessàries, amb un seguiment continu adaptat als teus objectius.</p>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 70} className="consultoria-card">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_ITEMS.map(({ icon: Icon, title, text, featured }, index) => (
+            <Reveal key={title} delay={index * 70} className={cn("consultoria-service-card", featured && "consultoria-service-card--featured")}>
               <span className="consultoria-card-icon"><Icon aria-hidden="true" /></span>
               <h3 className="mt-6 text-xl font-medium">{title}</h3>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p>
