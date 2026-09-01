@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActualitatRouteImport } from './routes/actualitat'
+import { Route as MetodeNetgarRouteImport } from './routes/metode-netgar'
+import { Route as QuiSomRouteImport } from './routes/qui-som'
+import { Route as SolucionsRouteImport } from './routes/solucions'
+import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitatRoute = ActualitatRouteImport.update({
+  id: '/actualitat',
+  path: '/actualitat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetodeNetgarRoute = MetodeNetgarRouteImport.update({
+  id: '/metode-netgar',
+  path: '/metode-netgar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuiSomRoute = QuiSomRouteImport.update({
+  id: '/qui-som',
+  path: '/qui-som',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucionsRoute = SolucionsRouteImport.update({
+  id: '/solucions',
+  path: '/solucions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SostenibilitatRoute = SostenibilitatRouteImport.update({
+  id: '/sostenibilitat',
+  path: '/sostenibilitat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actualitat': typeof ActualitatRoute
+  '/metode-netgar': typeof MetodeNetgarRoute
+  '/qui-som': typeof QuiSomRoute
+  '/solucions': typeof SolucionsRoute
+  '/sostenibilitat': typeof SostenibilitatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actualitat': typeof ActualitatRoute
+  '/metode-netgar': typeof MetodeNetgarRoute
+  '/qui-som': typeof QuiSomRoute
+  '/solucions': typeof SolucionsRoute
+  '/sostenibilitat': typeof SostenibilitatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actualitat': typeof ActualitatRoute
+  '/metode-netgar': typeof MetodeNetgarRoute
+  '/qui-som': typeof QuiSomRoute
+  '/solucions': typeof SolucionsRoute
+  '/sostenibilitat': typeof SostenibilitatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/actualitat'
+    | '/metode-netgar'
+    | '/qui-som'
+    | '/solucions'
+    | '/sostenibilitat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/actualitat'
+    | '/metode-netgar'
+    | '/qui-som'
+    | '/solucions'
+    | '/sostenibilitat'
+  id:
+    | '__root__'
+    | '/'
+    | '/actualitat'
+    | '/metode-netgar'
+    | '/qui-som'
+    | '/solucions'
+    | '/sostenibilitat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActualitatRoute: typeof ActualitatRoute
+  MetodeNetgarRoute: typeof MetodeNetgarRoute
+  QuiSomRoute: typeof QuiSomRoute
+  SolucionsRoute: typeof SolucionsRoute
+  SostenibilitatRoute: typeof SostenibilitatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualitat': {
+      id: '/actualitat'
+      path: '/actualitat'
+      fullPath: '/actualitat'
+      preLoaderRoute: typeof ActualitatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metode-netgar': {
+      id: '/metode-netgar'
+      path: '/metode-netgar'
+      fullPath: '/metode-netgar'
+      preLoaderRoute: typeof MetodeNetgarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qui-som': {
+      id: '/qui-som'
+      path: '/qui-som'
+      fullPath: '/qui-som'
+      preLoaderRoute: typeof QuiSomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucions': {
+      id: '/solucions'
+      path: '/solucions'
+      fullPath: '/solucions'
+      preLoaderRoute: typeof SolucionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sostenibilitat': {
+      id: '/sostenibilitat'
+      path: '/sostenibilitat'
+      fullPath: '/sostenibilitat'
+      preLoaderRoute: typeof SostenibilitatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActualitatRoute: ActualitatRoute,
+  MetodeNetgarRoute: MetodeNetgarRoute,
+  QuiSomRoute: QuiSomRoute,
+  SolucionsRoute: SolucionsRoute,
+  SostenibilitatRoute: SostenibilitatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
