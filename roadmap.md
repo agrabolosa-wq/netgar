@@ -26,3 +26,4 @@
 
 - [ ] Mejorar el bloque de estándares e integrar el sello y certificados ISO 9001 bilingües
 - [ ] Verificar descarga por idioma, responsive y accesibilidad del bloque ISO 9001
+- [ ] Rediseñar los bloques de requisitos de otros sistemas con mayor claridad y valor técnico
