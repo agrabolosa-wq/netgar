@@ -6,3 +6,4 @@
 - [x] Comprehensive privacy and legal notice
 - [x] Cookie policy and granular consent manager
 - [x] Legal UX and consent verification
+- [x] Redesign editorial del header y hero de la home
