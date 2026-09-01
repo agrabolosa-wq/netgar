@@ -12,5 +12,5 @@
 - [x] Rediseño visual integral premium de todas las páginas
 - [x] Verificación visual y funcional desktop/mobile
 
-- [ ] Nueva página editorial L’equip: historia, equipo y visión
+- [x] Nueva página editorial L’equip: historia, equipo y visión
 - [ ] Verificación responsive y bilingüe de L’equip
