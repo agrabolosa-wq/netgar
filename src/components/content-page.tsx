@@ -42,7 +42,7 @@ export function ContentPage({ data, expandable = false }: { data: PageData; expa
             className="group flex w-full items-start gap-6 py-8 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 md:items-center md:gap-10 md:py-10"
           >
             <span className="w-10 pt-1 text-sm font-semibold text-primary md:w-12 md:pt-0">{String(i+1).padStart(2,"0")}</span>
-            <span role="heading" aria-level="2" className="flex-1 text-2xl font-medium leading-tight transition-colors duration-300 group-hover:text-primary md:text-4xl">{title}</span>
+            <span role="heading" aria-level={2} className="flex-1 text-2xl font-medium leading-tight transition-colors duration-300 group-hover:text-primary md:text-4xl">{title}</span>
             <span className="flex-none pt-1 text-primary transition-transform duration-300 group-hover:scale-110 md:pt-0" aria-hidden="true">{isOpen ? <Minus size={22} strokeWidth={1.5}/> : <Plus size={22} strokeWidth={1.5}/>}</span>
           </button>
           <div className="accordion-panel" data-open={isOpen}><div><p className="pb-8 pl-16 pr-12 text-base leading-7 text-muted-foreground md:pl-[5.5rem] md:text-lg md:leading-8">{text}</p></div></div>
