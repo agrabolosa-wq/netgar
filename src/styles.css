@@ -216,8 +216,8 @@
 .solution-band img { min-height: 26rem; }
 .content-hero { background: var(--background); }
 .content-hero-media { height: clamp(25rem, 48vw, 43rem); overflow: hidden; }
-.content-hero-media img { filter: saturate(.76); transition: transform 900ms cubic-bezier(.22,.68,.24,1), filter 600ms; }
-.content-hero-media:hover img { filter: saturate(.95); transform: scale(1.025); }
+.content-hero-media img { opacity: .78; filter: contrast(.88) saturate(.76); transition: opacity 650ms, filter 650ms, transform 700ms cubic-bezier(.22,.68,.24,1); }
+.content-hero-media:hover img { opacity: 1; filter: contrast(1.08) saturate(.98); transform: scale(1.02); }
 .content-row { transition: background-color 350ms; }
 .content-row:hover { background: color-mix(in oklab, var(--background) 55%, var(--brand-soft)); }
 .form-field { margin-top: .65rem; width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding-block: .8rem; color: var(--foreground); outline: none; transition: border-color 250ms; }
