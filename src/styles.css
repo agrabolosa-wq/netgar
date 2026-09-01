@@ -228,6 +228,44 @@
 .form-field { margin-top: .65rem; width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding-block: .8rem; color: var(--foreground); outline: none; transition: border-color 250ms; }
 .form-field:focus { border-color: var(--primary); }
 
+.team-hero { background: var(--background); }
+.chapter-marker { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.chapter-marker span { color: var(--primary); font-family: var(--font-display); font-size: .75rem; font-weight: 700; }
+.chapter-marker p { font-size: .7rem; font-weight: 700; text-transform: uppercase; }
+.history-image-pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(16rem, .85fr); align-items: end; gap: 1.5rem; }
+.history-image { overflow: hidden; }
+.history-image-primary { aspect-ratio: 16 / 9; }
+.history-image-secondary { aspect-ratio: 4 / 5; }
+.history-image img, .vision-media img { height: 100%; width: 100%; object-fit: cover; opacity: .82; filter: contrast(.92) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
+.history-image:hover img, .vision-media:hover img { opacity: 1; filter: contrast(1.05) saturate(.92); transform: scale(1.015); }
+.history-timeline { border-top: 1px solid var(--border); }
+.history-entry { display: grid; grid-template-columns: 8rem minmax(14rem, .8fr) minmax(20rem, 1.2fr); gap: 3rem; border-bottom: 1px solid var(--border); padding-block: 4rem; }
+.history-date { color: var(--primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; }
+.history-entry h3 { max-width: 24rem; font-family: var(--font-display); font-size: clamp(1.65rem, 2.5vw, 2.4rem); font-weight: 560; line-height: 1.12; }
+.history-entry p { max-width: 42rem; color: var(--muted-foreground); font-size: 1rem; line-height: 1.75; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 4rem; }
+.team-photo-placeholder { display: flex; aspect-ratio: 4 / 5; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; background: var(--surface); color: var(--muted-foreground); transition: background-color 350ms, color 350ms; }
+.team-photo-placeholder svg { width: 1.4rem; height: 1.4rem; stroke-width: 1.35; }
+.team-photo-placeholder span { font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+.team-card:hover .team-photo-placeholder { background: var(--brand-soft); color: var(--primary); }
+.vision-section { position: relative; overflow: hidden; background: var(--surface); }
+.vision-section::before { content: ""; position: absolute; top: 0; right: 0; width: min(34vw, 32rem); height: min(34vw, 32rem); opacity: .35; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 2rem 2rem; mask-image: linear-gradient(135deg, transparent, black); pointer-events: none; }
+.vision-section .home-shell { position: relative; }
+.vision-lead { max-width: 48rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.25vw, 2rem); font-weight: 520; line-height: 1.4; }
+.vision-media { aspect-ratio: 16 / 7; overflow: hidden; }
+.vision-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.vision-pillar { position: relative; min-height: 15rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: 2rem; transition: background-color 350ms, transform 350ms, box-shadow 350ms; }
+.vision-pillar:hover { z-index: 1; background: var(--brand-soft); transform: translateY(-4px); box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 8%, transparent); }
+.vision-pillar > svg { width: 1.5rem; height: 1.5rem; color: var(--primary); stroke-width: 1.5; }
+.vision-pillar-index { position: absolute; top: 2rem; right: 2rem; color: var(--muted-foreground); font-size: .68rem; font-weight: 700; }
+.vision-pillar h3 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.vision-pillar p { margin-top: .75rem; max-width: 13rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.55; }
+.vision-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.vision-copy-block { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.5rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: 2.5rem; }
+.vision-copy-block > span { color: var(--primary); font-size: .7rem; font-weight: 700; }
+.vision-copy-block p { color: var(--muted-foreground); font-size: .98rem; line-height: 1.75; }
+.vision-copy-block strong { color: var(--primary); font-weight: 650; }
+
 .impact-strip { background: var(--primary); color: var(--primary-foreground); }
 .impact-strip-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .impact-strip-cell-wrap { display: flex; }
@@ -256,6 +294,16 @@
   .impact-strip-default { transform: none; opacity: 1; }
   .impact-strip-cell:hover .impact-strip-default { transform: none; opacity: 1; }
   .impact-strip-reveal { position: static; transform: none; opacity: 1; margin-top: .65rem; }
+  .history-image-pair { grid-template-columns: 1fr; }
+  .history-image-primary { aspect-ratio: 4 / 3; }
+  .history-image-secondary { aspect-ratio: 16 / 10; width: 82%; margin-left: auto; margin-top: -3rem; border: .5rem solid var(--surface); }
+  .history-entry { grid-template-columns: 3.5rem 1fr; gap: 1.25rem; padding-block: 3rem; }
+  .history-entry > :last-child { grid-column: 2; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; row-gap: 3rem; }
+  .vision-media { aspect-ratio: 4 / 3; }
+  .vision-pillars, .vision-copy { grid-template-columns: 1fr; }
+  .vision-pillar { min-height: 12rem; }
+  .vision-copy-block { padding: 2rem 1.5rem; }
 }
 
 
@@ -263,6 +311,8 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .home-shell { width: calc(100% - 5rem); }
+  .team-grid, .vision-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-entry { grid-template-columns: 6rem minmax(12rem, .8fr) minmax(18rem, 1.2fr); gap: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
