@@ -128,7 +128,7 @@ export function ConsultoriaPage() {
       <div className="home-shell grid items-center gap-12 md:grid-cols-12 md:gap-16">
         <Reveal className="md:col-span-6">
           <div className="consultoria-media">
-            <img src={auditImage.url} alt="Tècnica de Netgar revisant amb tauleta l'estat de neteja d'unes instal·lacions" width={1600} height={1200} loading="lazy" className="photo-reveal h-full w-full object-cover" />
+            <img src={auditImage.url} alt="Documentació d'auditoria sobre una taula amb lupa i tauleta en un espai net i lluminós" width={1536} height={1024} loading="lazy" className="photo-reveal h-full w-full object-cover" />
           </div>
         </Reveal>
         <Reveal delay={120} className="md:col-span-5 md:col-start-8">
