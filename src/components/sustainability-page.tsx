@@ -13,7 +13,7 @@ import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
 import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
-import isoSeal from "@/assets/iso-14001-seal.png.asset.json";
+import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
 import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
 
@@ -97,7 +97,7 @@ export function SustainabilityPage() {
       <div className="home-shell">
         <Reveal className="iso-panel iso-panel-violet">
           <div className="iso-seal">
-            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={493} height={420} loading="lazy" />
+            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={960} height={937} loading="lazy" />
           </div>
           <div className="iso-copy">
             <p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p>
