@@ -508,8 +508,8 @@
 .consultoria-final-cta:hover { background: color-mix(in srgb, var(--primary-foreground) 88%, var(--primary)); color: var(--primary); }
 
 @media (prefers-reduced-motion: reduce) {
-  .consultoria-featured, .consultoria-card { transition: none; }
-  .consultoria-featured:hover, .consultoria-card:hover { transform: none; }
+  .consultoria-service-card { transition: none; }
+  .consultoria-service-card:hover { transform: none; }
 }
 
 /* ---- Consultoria: contingut ampliat ---- */
