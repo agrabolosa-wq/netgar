@@ -192,8 +192,8 @@
 @utility font-display { font-family: var(--font-display); }
 @utility reveal-ready { opacity: 0; transform: translateY(24px); }
 @utility reveal-visible { animation: reveal-up 700ms cubic-bezier(.2,.7,.2,1) both; }
-@utility photo-reveal { opacity: .72; filter: contrast(.88) saturate(.72); transition: opacity 650ms, filter 650ms, transform 700ms cubic-bezier(.22,.68,.24,1); }
-@utility photo-reveal-active { opacity: 1; filter: contrast(1.06) saturate(1); transform: scale(1.02); }
+@utility photo-reveal { opacity: .82; filter: contrast(.92) saturate(.78); transition: opacity 650ms, filter 650ms, transform 700ms cubic-bezier(.22,.68,.24,1); }
+@utility photo-reveal-active { opacity: 1; filter: contrast(1.04) saturate(.98); transform: scale(1.02); }
 
 .nav-line { position: relative; }
 .nav-line::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform 300ms ease; }
