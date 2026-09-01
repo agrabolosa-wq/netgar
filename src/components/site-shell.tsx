@@ -6,7 +6,7 @@ import { useLanguage, t } from "@/lib/i18n";
 import logo from "@/assets/netgar-logo.png.asset.json";
 
 const links = [
-  ["/qui-som", { ca: "Qui som", es: "Quiénes somos" }], ["/solucions", { ca: "Solucions", es: "Soluciones" }],
+  ["/qui-som", { ca: "L'equip", es: "El equipo" }], ["/solucions", { ca: "Solucions", es: "Soluciones" }],
   ["/sostenibilitat", { ca: "Sostenibilitat", es: "Sostenibilidad" }], ["/metode-netgar", { ca: "Mètode Netgar", es: "Método Netgar" }],
   ["/actualitat", { ca: "Actualitat", es: "Actualidad" }],
 ] as const;
