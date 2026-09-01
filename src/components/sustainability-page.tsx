@@ -1,6 +1,6 @@
 import {
-  BadgeCheck,
   BarChart3,
+  Download,
   FlaskConical,
   Droplets,
   Leaf,
@@ -13,6 +13,9 @@ import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
 import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
+import isoSeal from "@/assets/iso-14001-seal.png.asset.json";
+import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
+import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
 
 type Bilingual = Record<Language, string>;
 
