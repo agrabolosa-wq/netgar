@@ -9,3 +9,5 @@
 - [x] Redesign editorial del header y hero de la home
 - [x] Scrollytelling editorial de cifras y certificaciones
 - [x] Transición Muji de cifras y acceso directo a solicitud de visita
+- [x] Rediseño visual integral premium de todas las páginas
+- [x] Verificación visual y funcional desktop/mobile

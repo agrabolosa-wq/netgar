@@ -3,16 +3,21 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, t, type Language } from "@/lib/i18n";
+import lab from "@/assets/netgar-lab.jpg.asset.json";
+import food from "@/assets/netgar-food.jpg.asset.json";
+import green from "@/assets/netgar-sustainability.jpg.asset.json";
 
 type B = Record<Language, string>;
 export type PageData = { eyebrow: B; title: B; intro: B; sections: { title: B; text: B }[]; note?: B };
 
 export function ContentPage({ data }: { data: PageData }) {
   const { lang } = useLanguage();
+  const eyebrow = t(data.eyebrow, lang);
+  const pageImage = eyebrow.includes("14001") ? green.url : eyebrow.includes("Veterin") ? food.url : lab.url;
   return <>
-    <section className="section-shell pb-20 pt-24 md:pb-28 md:pt-36"><Reveal><p className="mb-8 text-xs font-semibold uppercase tracking-[.18em] text-primary">{t(data.eyebrow,lang)}</p><h1 className="max-w-5xl text-5xl font-light leading-[1.06] tracking-normal md:text-7xl">{t(data.title,lang)}</h1><p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground">{t(data.intro,lang)}</p></Reveal></section>
-    <section className="border-y border-border bg-surface py-20 md:py-28"><div className="section-shell"><div className="grid gap-px border-l border-t border-border md:grid-cols-2">{data.sections.map((s,i)=><Reveal key={i} delay={i*90} className="border-b border-r border-border bg-background p-8 md:p-12"><span className="text-sm font-medium text-primary">{String(i+1).padStart(2,"0")}</span><h2 className="mt-10 text-2xl font-normal">{t(s.title,lang)}</h2><p className="mt-4 max-w-md leading-7 text-muted-foreground">{t(s.text,lang)}</p></Reveal>)}</div></div></section>
-    {data.note && <section className="section-shell py-20"><Reveal><div className="flex max-w-3xl gap-5"><Check className="mt-1 shrink-0 text-primary"/><p className="text-xl font-light leading-8">{t(data.note,lang)}</p></div></Reveal></section>}
-    <section className="bg-primary py-20 text-primary-foreground"><div className="section-shell flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"><div><p className="text-xs uppercase tracking-[.18em] opacity-70">Netgar · Olot</p><h2 className="mt-5 max-w-2xl text-4xl font-light md:text-5xl">{lang === "ca" ? "Posem la teva incidència sota control." : "Ponemos tu incidencia bajo control."}</h2></div><Button asChild variant="secondary" size="lg"><Link to="/contacte">{lang === "ca" ? "Parlem-ne" : "Hablemos"}<ArrowUpRight/></Link></Button></div></section>
+    <section className="content-hero"><div className="home-shell grid gap-12 py-20 md:grid-cols-12 md:py-28 lg:py-36"><Reveal className="md:col-span-7"><p className="section-kicker">{eyebrow}</p><h1 className="page-title mt-8">{t(data.title,lang)}</h1><p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">{t(data.intro,lang)}</p></Reveal><Reveal delay={120} className="md:col-span-5 md:pt-14"><div className="content-hero-media"><img src={pageImage} alt="" width={1600} height={1067} className="h-full w-full object-cover"/></div></Reveal></div></section>
+    <section className="border-y border-border bg-surface"><div className="home-shell divide-y divide-border">{data.sections.map((s,i)=><Reveal key={i} delay={i*70} className="content-row grid gap-8 py-14 md:grid-cols-12 md:items-start md:py-20"><span className="text-sm font-semibold text-primary md:col-span-2">{String(i+1).padStart(2,"0")}</span><h2 className="text-3xl font-medium leading-tight md:col-span-4 md:text-4xl">{t(s.title,lang)}</h2><p className="max-w-xl leading-7 text-muted-foreground md:col-span-5 md:col-start-8">{t(s.text,lang)}</p></Reveal>)}</div></section>
+    {data.note && <section className="home-shell py-24 md:py-32"><Reveal><div className="grid gap-8 border-t border-primary pt-8 md:grid-cols-12"><Check className="text-primary md:col-span-2"/><p className="max-w-4xl text-2xl font-medium leading-snug md:col-span-8 md:text-4xl">{t(data.note,lang)}</p></div></Reveal></section>}
+    <section className="bg-primary py-24 text-primary-foreground md:py-28"><div className="home-shell flex flex-col items-start justify-between gap-10 md:flex-row md:items-end"><div><p className="text-xs uppercase opacity-70">Netgar · Olot</p><h2 className="mt-6 max-w-3xl text-4xl font-medium leading-tight md:text-6xl">{lang === "ca" ? "Posem la teva incidència sota control." : "Ponemos tu incidencia bajo control."}</h2></div><Button asChild variant="secondary" size="lg"><Link to="/contacte">{lang === "ca" ? "Parlem-ne" : "Hablemos"}<ArrowUpRight/></Link></Button></div></section>
   </>;
 }

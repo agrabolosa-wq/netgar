@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider } from "../lib/i18n";
 import { Header, Footer } from "../components/site-shell";
-import { CustomCursor } from "../components/custom-cursor";
 import { CookieConsent } from "../components/cookie-consent";
 
 function NotFoundComponent() {
@@ -118,6 +117,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
-    <QueryClientProvider client={queryClient}><LanguageProvider><CustomCursor/><Header/><main><Outlet /></main><Footer/><CookieConsent/></LanguageProvider></QueryClientProvider>
+    <QueryClientProvider client={queryClient}><LanguageProvider><Header/><main><Outlet /></main><Footer/><CookieConsent/></LanguageProvider></QueryClientProvider>
   );
 }

@@ -1,4 +1,4 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
 
@@ -47,7 +47,7 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
             <span>{ca ? "Certificacions" : "Certificaciones"}</span>
             <strong>ISO 9001 · ISO 14001</strong>
           </div>
-          <p>{ca ? "Qualitat i gestió ambiental certificades." : "Calidad y gestión ambiental certificadas."}</p>
+          <p>{ca ? "Qualitat i gestió ambiental certificades." : "Calidad y gestión ambiental certificadas."} <ArrowUpRight aria-hidden="true" /></p>
         </Reveal>
       </div>
     </section>

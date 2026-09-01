@@ -28,7 +28,7 @@ export function CookieConsent() {
   }, []);
   const finish = (a: boolean, m: boolean) => { saveConsent(a,m); setVisible(false); setSettings(false); };
   return <>
-    {visible && !settings && <section role="region" aria-labelledby="cookie-title" className="fixed bottom-4 left-4 right-4 z-[90] mx-auto max-w-sm rounded-lg border border-border/70 bg-background/95 p-4 shadow-md backdrop-blur-md sm:left-6 sm:right-auto sm:bottom-6">
+    {visible && !settings && <section role="region" aria-labelledby="cookie-title" className="fixed bottom-4 left-4 right-4 z-[90] mx-auto max-w-sm rounded-[2px] border border-border bg-background p-5 sm:bottom-6 sm:left-6 sm:right-auto">
       <h2 id="cookie-title" className="text-sm font-medium">{ca?"Cookies":"Cookies"}</h2>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">{ca?"Només fem servir cookies necessàries. L’analítica i el màrqueting requereixen el teu permís.":"Solo usamos cookies necesarias. La analítica y el marketing requieren tu permiso."} <Link to="/politica-cookies" className="text-primary underline underline-offset-4">{ca?"Més informació":"Más información"}</Link></p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"><button onClick={()=>finish(true,true)} className="text-primary underline underline-offset-4">{ca?"Acceptar totes":"Aceptar todas"}</button><button onClick={()=>finish(false,false)} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">{ca?"Rebutjar":"Rechazar"}</button><button onClick={()=>setSettings(true)} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">{ca?"Configurar":"Configurar"}</button></div>
