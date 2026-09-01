@@ -198,6 +198,8 @@
 .nav-line { position: relative; }
 .nav-line::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform 300ms ease; }
 .nav-line:hover::after { transform: scaleX(1); transform-origin: left; }
+.solutions-submenu { visibility: hidden; opacity: 0; transform: translateX(-.5rem); transition: visibility 180ms, opacity 180ms, transform 220ms; }
+.solutions-menu-item:hover > .solutions-submenu, .solutions-menu-item:focus-within > .solutions-submenu { visibility: visible; opacity: 1; transform: translateX(0); }
 .hero-label { opacity: 0; animation: hero-fade 650ms cubic-bezier(.22,.68,.24,1) 80ms forwards; }
 .hero-line { overflow: hidden; padding-bottom: .07em; margin-bottom: -.07em; }
 .hero-line > span { display: block; opacity: 0; animation: hero-reveal 760ms cubic-bezier(.22,.68,.24,1) 180ms forwards; }
