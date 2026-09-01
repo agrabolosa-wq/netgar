@@ -1,6 +1,6 @@
 import {
-  BadgeCheck,
   BarChart3,
+  Download,
   FlaskConical,
   Droplets,
   Leaf,
@@ -13,6 +13,9 @@ import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
 import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
+import isoSeal from "@/assets/iso-14001-seal.png.asset.json";
+import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
+import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -92,9 +95,25 @@ export function SustainabilityPage() {
 
     <section className="pb-24 md:pb-32">
       <div className="home-shell">
-        <Reveal className="iso-panel">
-          <div className="iso-seal" aria-hidden="true"><BadgeCheck /><span>ISO</span><strong>14001</strong><small>2026</small></div>
-          <div className="iso-copy"><p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p><h2>{lang === "ca" ? "Certificació ISO 14001" : "Certificación ISO 14001"}</h2><p>{copy(certification)}</p></div>
+        <Reveal className="iso-panel iso-panel-violet">
+          <div className="iso-seal">
+            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={493} height={420} loading="lazy" />
+          </div>
+          <div className="iso-copy">
+            <p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p>
+            <h2>{lang === "ca" ? "Certificació ISO 14001" : "Certificación ISO 14001"}</h2>
+            <p>{copy(certification)}</p>
+            <a
+              className="iso-download"
+              href={lang === "ca" ? certificateCa.url : certificateEs.url}
+              download={lang === "ca" ? "Netgar-ISO-14001-CA.pdf" : "Netgar-ISO-14001-ES.pdf"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Download aria-hidden="true" />
+              {lang === "ca" ? "Descarrega el certificat (PDF)" : "Descarga el certificado (PDF)"}
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

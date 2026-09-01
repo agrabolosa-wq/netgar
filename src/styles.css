@@ -291,7 +291,15 @@
 .iso-seal span, .iso-seal small { font-size: .65rem; font-weight: 700; text-transform: uppercase; }
 .iso-seal strong { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.15; }
 .iso-copy h2 { margin-top: 1rem; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 560; line-height: 1.08; }
-.iso-copy > p:last-child { max-width: 48rem; margin-top: 1.75rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.75; }
+.iso-copy p:not(.section-kicker) { max-width: 48rem; margin-top: 1.75rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.75; }
+.iso-panel-violet { border-color: transparent; background: var(--primary); color: var(--primary-foreground); }
+.iso-panel-violet .section-kicker, .iso-panel-violet .iso-copy p:not(.section-kicker) { color: color-mix(in oklab, var(--primary-foreground) 82%, transparent); }
+.iso-panel-violet .iso-seal { border-color: color-mix(in oklab, var(--primary-foreground) 40%, transparent); background: #fff; padding: 1.25rem; }
+.iso-panel-violet .iso-seal img { width: 100%; height: auto; object-fit: contain; }
+.iso-download { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; border-radius: 9999px; background: var(--primary-foreground); padding: .8rem 1.4rem; color: var(--primary); font-size: .9rem; font-weight: 650; transition: opacity 200ms ease, transform 200ms ease; }
+.iso-download:hover { opacity: .88; transform: translateY(-1px); }
+.iso-download:focus-visible { outline: 2px solid var(--primary-foreground); outline-offset: 3px; }
+.iso-download svg { width: 1.05rem; height: 1.05rem; stroke-width: 1.7; }
 .environment-divider { display: grid; grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr); align-items: center; gap: 1.5rem; width: min(calc(100% - 2.5rem), 88rem); margin-inline: auto; color: var(--environment); }
 .environment-divider span { height: 1px; background: var(--border); }
 .environment-divider svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.4; }

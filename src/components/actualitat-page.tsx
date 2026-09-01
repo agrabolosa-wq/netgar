@@ -26,7 +26,7 @@ const categories = [
 export function ActualitatPage() {
   const { lang } = useLanguage();
   const copy = (value: Bilingual) => value[lang];
-  const [active, setActive] = useState(categories[0].id);
+  const [active, setActive] = useState<string>("todos");
 
   return (
     <>
