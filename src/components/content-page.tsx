@@ -50,6 +50,6 @@ export function ContentPage({ data, expandable = false }: { data: PageData; expa
       })}
     </div></section>
     {data.note && <section className="home-shell py-24 md:py-32"><Reveal><div className="grid gap-8 border-t border-primary pt-8 md:grid-cols-12"><Check className="text-primary md:col-span-2"/><p className="max-w-4xl text-2xl font-medium leading-snug md:col-span-8 md:text-4xl">{t(data.note,lang)}</p></div></Reveal></section>}
-    <section className="bg-primary py-24 text-primary-foreground md:py-28"><div className="home-shell flex flex-col items-start justify-between gap-10 md:flex-row md:items-end"><div><p className="text-xs uppercase opacity-70">Netgar · Olot</p><h2 className="mt-6 max-w-3xl text-4xl font-medium leading-tight md:text-6xl">{lang === "ca" ? "Posem la teva incidència sota control." : "Ponemos tu incidencia bajo control."}</h2></div><Button asChild variant="secondary" size="lg"><Link to="/contacte">{lang === "ca" ? "Sol·licita una visita" : "Solicita una visita"}<ArrowUpRight/></Link></Button></div></section>
+    <PageCta />
   </>;
 }
