@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
 
@@ -7,37 +7,73 @@ type ImpactNumbersProps = { ca: boolean };
 export function ImpactNumbers({ ca }: ImpactNumbersProps) {
   const metrics = ca
     ? [
-        { number: "+200", label: "Empreses confien en nosaltres." },
-        { number: "+110", label: "Professionals fan possible Netgar." },
-        { number: "30", label: "Anys d’experiència al territori." },
+        {
+          number: "+200",
+          label: "Empreses confien en nosaltres.",
+          description: "Més de 200 empreses de sectors clau confien en el nostre servei cada dia.",
+          cta: "Descobrir sectors",
+          to: "/solucions" as const,
+        },
+        {
+          number: "+110",
+          label: "Professionals fan possible Netgar.",
+          description: "Un equip estable, format i coordinat per garantir la qualitat de cada intervenció.",
+          cta: "Conèixer l’equip",
+          to: "/qui-som" as const,
+        },
+        {
+          number: "30",
+          label: "Anys d’experiència al territori.",
+          description: "30 anys oferint solucions de neteja professional. Coneix el nostre recorregut.",
+          cta: "Veure trajectòria",
+          to: "/qui-som" as const,
+        },
       ]
     : [
-        { number: "+200", label: "Empresas confían en nosotros." },
-        { number: "+110", label: "Profesionales hacen posible Netgar." },
-        { number: "30", label: "Años de experiencia en el territorio." },
+        {
+          number: "+200",
+          label: "Empresas confían en nosotros.",
+          description: "Más de 200 empresas de sectores clave confían en nuestro servicio cada día.",
+          cta: "Descubrir sectores",
+          to: "/solucions" as const,
+        },
+        {
+          number: "+110",
+          label: "Profesionales hacen posible Netgar.",
+          description: "Un equipo estable, formado y coordinado para garantizar la calidad de cada intervención.",
+          cta: "Conocer el equipo",
+          to: "/qui-som" as const,
+        },
+        {
+          number: "30",
+          label: "Años de experiencia en el territorio.",
+          description: "30 años ofreciendo soluciones de limpieza profesional. Conoce nuestro recorrido.",
+          cta: "Ver trayectoria",
+          to: "/qui-som" as const,
+        },
       ];
 
   return (
-    <section className="impact-story" aria-label={ca ? "Netgar en xifres" : "Netgar en cifras"}>
+    <section className="impact-story border-y border-border bg-background" aria-label={ca ? "Netgar en xifres" : "Netgar en cifras"}>
       <div className="impact-inner home-shell">
-        <Reveal className="impact-visit">
-          <span className="impact-visit-line" aria-hidden="true" />
-          <Link to="/contacte" hash="sollicitud-visita" className="impact-visit-link group">
-            <span>{ca ? "Accés directe" : "Acceso directo"}</span>
-            <strong>{ca ? "Sol·licita una visita" : "Solicita una visita"}</strong>
-            <i aria-hidden="true"><ArrowDown /></i>
-          </Link>
-        </Reveal>
-
         <div className="impact-metrics">
           {metrics.map((metric, index) => (
-            <Reveal key={metric.number} delay={index * 90} className="impact-metric">
-              <div className="impact-metric-heading">
-                <span>{ca ? "Dada" : "Dato"} 0{index + 1}</span>
-                <i aria-hidden="true" />
-              </div>
-              <strong className="impact-number">{metric.number}</strong>
-              <p>{metric.label}</p>
+            <Reveal key={metric.number} delay={index * 90}>
+              <Link to={metric.to} className="impact-metric group">
+                <div className="impact-metric-heading">
+                  <span>{ca ? "Dada" : "Dato"} 0{index + 1}</span>
+                  <i aria-hidden="true" />
+                </div>
+                <strong className="impact-number">{metric.number}</strong>
+                <p className="impact-label">{metric.label}</p>
+                <div className="impact-metric-reveal">
+                  <p>{metric.description}</p>
+                  <span className="impact-metric-cta">
+                    {metric.cta}
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>
