@@ -5,4 +5,4 @@
 - [x] Responsive interaction and visual verification
 - [x] Comprehensive privacy and legal notice
 - [x] Cookie policy and granular consent manager
-- [ ] Legal UX and consent verification
+- [x] Legal UX and consent verification
