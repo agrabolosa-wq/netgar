@@ -7,3 +7,4 @@
 - [x] Cookie policy and granular consent manager
 - [x] Legal UX and consent verification
 - [x] Redesign editorial del header y hero de la home
+- [x] Scrollytelling editorial de cifras y certificaciones
