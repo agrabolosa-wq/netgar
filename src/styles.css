@@ -265,6 +265,9 @@
   .impact-metric-reveal { grid-template-rows: 1fr; opacity: 1; margin-top: 1rem; }
   .impact-metric .impact-number { color: var(--primary); }
   .impact-certification { grid-template-columns: 1fr; align-items: start; }
+}
+
+
 
 
 @media (min-width: 768px) and (max-width: 1023px) {
