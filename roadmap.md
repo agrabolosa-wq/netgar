@@ -18,5 +18,5 @@
 - [x] Desplegable jerárquico de Soluciones con sectores y servicios técnicos
 - [x] Verificación desktop/mobile del nuevo menú de Soluciones
 
-- [ ] Rediseño editorial de Sostenibilitat con contenido ambiental completo
-- [ ] Verificación bilingüe y responsive de Sostenibilitat
+- [x] Rediseño editorial de Sostenibilitat con contenido ambiental completo
+- [x] Verificación bilingüe y responsive de Sostenibilitat
