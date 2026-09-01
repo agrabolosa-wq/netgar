@@ -92,9 +92,25 @@ export function SustainabilityPage() {
 
     <section className="pb-24 md:pb-32">
       <div className="home-shell">
-        <Reveal className="iso-panel">
-          <div className="iso-seal" aria-hidden="true"><BadgeCheck /><span>ISO</span><strong>14001</strong><small>2026</small></div>
-          <div className="iso-copy"><p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p><h2>{lang === "ca" ? "Certificació ISO 14001" : "Certificación ISO 14001"}</h2><p>{copy(certification)}</p></div>
+        <Reveal className="iso-panel iso-panel-violet">
+          <div className="iso-seal">
+            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={493} height={420} loading="lazy" />
+          </div>
+          <div className="iso-copy">
+            <p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p>
+            <h2>{lang === "ca" ? "Certificació ISO 14001" : "Certificación ISO 14001"}</h2>
+            <p>{copy(certification)}</p>
+            <a
+              className="iso-download"
+              href={lang === "ca" ? certificateCa.url : certificateEs.url}
+              download={lang === "ca" ? "Netgar-ISO-14001-CA.pdf" : "Netgar-ISO-14001-ES.pdf"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Download aria-hidden="true" />
+              {lang === "ca" ? "Descarrega el certificat (PDF)" : "Descarga el certificado (PDF)"}
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>
