@@ -1,7 +1,7 @@
 import {
   BadgeCheck,
   BarChart3,
-  BottleType,
+  FlaskConical,
   Droplets,
   Earth,
   Leaf,
@@ -27,7 +27,7 @@ const purpose: Bilingual = {
 
 const impacts: { icon: typeof Leaf; title: Bilingual; text: Bilingual }[] = [
   {
-    icon: BottleType,
+    icon: FlaskConical,
     title: { ca: "Selecció responsable de productes", es: "Selección responsable de productos" },
     text: {
       ca: "Seleccionem els nostres productes de neteja tenint en compte el seu impacte ambiental, mitjançant una anàlisi ambiental específica. Oferim solucions respectuoses amb el medi ambient i treballem amb proveïdors que ofereixen productes i materials biodegradables, reciclables i amb etiquetes ecològiques com l'Ecolabel.",
