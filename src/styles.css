@@ -259,7 +259,7 @@
 
 
 @media (max-width: 767px) {
-  .hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 97%, transparent) 0%, color-mix(in oklab, var(--background) 84%, transparent) 68%, color-mix(in oklab, var(--background) 55%, transparent) 100%); }
+  .hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 100%, transparent) 0%, color-mix(in oklab, var(--background) 80%, transparent) 55%, color-mix(in oklab, var(--background) 30%, transparent) 82%, transparent 100%); }
   .solution-band img { min-height: 19rem; }
   .content-hero-media { height: 28rem; }
   .impact-inner { padding-block: 4rem 5rem; }
