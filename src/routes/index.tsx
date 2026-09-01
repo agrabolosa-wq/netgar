@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/i18n";
 import food from "@/assets/netgar-food.jpg.asset.json";
 import lab from "@/assets/netgar-lab.jpg.asset.json";
 import green from "@/assets/netgar-sustainability.jpg.asset.json";
-import hero from "@/assets/netgar-hero-cleaning.jpg";
+import hero from "@/assets/netgar-hero-cleaning.jpg.asset.json";
 
 // No head() here: the home route inherits title/description/og/twitter from
 // __root.tsx, and ships no og:image so serve-time hosting can inject the
