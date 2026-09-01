@@ -93,7 +93,9 @@ export function MetodeNetgarPage() {
   const [activeStep, setActiveStep] = useState(0);
   const [openDetail, setOpenDetail] = useState(0);
   const tx = (copy: Copy) => copy[lang];
-  const step = STEPS[activeStep] ?? STEPS[0];
+  const step = STEPS[activeStep];
+
+  if (!step) return null;
 
   return <main className="overflow-hidden">
     <section className="method-hero relative">
