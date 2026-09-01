@@ -172,7 +172,8 @@ export function ConsultoriaPage() {
           <DrawLine className="mt-8 max-w-[18rem]" />
         </Reveal>
 
-        <Reveal delay={80} className="consultoria-tabs mt-12" role="tablist" aria-label="Àrees de consultoria">
+        <Reveal delay={80} className="mt-12">
+          <div className="consultoria-tabs" role="tablist" aria-label="Àrees de consultoria">
           {DEEP_DIVE.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -189,6 +190,7 @@ export function ConsultoriaPage() {
               {label}
             </button>
           ))}
+          </div>
         </Reveal>
 
         <div
@@ -223,15 +225,15 @@ export function ConsultoriaPage() {
           <p className="section-kicker">Metodologia</p>
           <h2 className="section-title mt-4">Com treballem, fase per fase</h2>
         </Reveal>
-        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {PHASES.map(({ step, title, text }, index) => (
-            <Reveal as="li" key={step} delay={index * 80} className="consultoria-phase">
+            <Reveal key={step} delay={index * 80} className="consultoria-phase">
               <span className="consultoria-phase-step">{step}</span>
               <h3 className="mt-5 text-lg font-medium">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
             </Reveal>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
 
