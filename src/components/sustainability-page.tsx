@@ -97,7 +97,7 @@ export function SustainabilityPage() {
       <div className="home-shell">
         <Reveal className="iso-panel iso-panel-violet">
           <div className="iso-seal">
-            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={493} height={420} loading="lazy" />
+            <img src={isoSeal.url} alt={lang === "ca" ? "Segell oficial ISO 14001 System Certification SGS" : "Sello oficial ISO 14001 System Certification SGS"} width={960} height={937} loading="lazy" />
           </div>
           <div className="iso-copy">
             <p className="section-kicker">{lang === "ca" ? "Gestió ambiental certificada" : "Gestión ambiental certificada"}</p>
