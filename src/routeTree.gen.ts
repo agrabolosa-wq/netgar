@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActualitatRouteImport } from './routes/actualitat'
 import { Route as AvisLegalRouteImport } from './routes/avis-legal'
+import { Route as ConsultoriaRouteImport } from './routes/consultoria'
 import { Route as ContacteRouteImport } from './routes/contacte'
 import { Route as MetodeNetgarRouteImport } from './routes/metode-netgar'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
@@ -33,6 +34,11 @@ const ActualitatRoute = ActualitatRouteImport.update({
 const AvisLegalRoute = AvisLegalRouteImport.update({
   id: '/avis-legal',
   path: '/avis-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultoriaRoute = ConsultoriaRouteImport.update({
+  id: '/consultoria',
+  path: '/consultoria',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContacteRoute = ContacteRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
   '/avis-legal': typeof AvisLegalRoute
+  '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
   '/avis-legal': typeof AvisLegalRoute
+  '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
   '/avis-legal': typeof AvisLegalRoute
+  '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/actualitat'
     | '/avis-legal'
+    | '/consultoria'
     | '/contacte'
     | '/metode-netgar'
     | '/politica-cookies'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/actualitat'
     | '/avis-legal'
+    | '/consultoria'
     | '/contacte'
     | '/metode-netgar'
     | '/politica-cookies'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/actualitat'
     | '/avis-legal'
+    | '/consultoria'
     | '/contacte'
     | '/metode-netgar'
     | '/politica-cookies'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActualitatRoute: typeof ActualitatRoute
   AvisLegalRoute: typeof AvisLegalRoute
+  ConsultoriaRoute: typeof ConsultoriaRoute
   ContacteRoute: typeof ContacteRoute
   MetodeNetgarRoute: typeof MetodeNetgarRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/avis-legal'
       fullPath: '/avis-legal'
       preLoaderRoute: typeof AvisLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultoria': {
+      id: '/consultoria'
+      path: '/consultoria'
+      fullPath: '/consultoria'
+      preLoaderRoute: typeof ConsultoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacte': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActualitatRoute: ActualitatRoute,
   AvisLegalRoute: AvisLegalRoute,
+  ConsultoriaRoute: ConsultoriaRoute,
   ContacteRoute: ContacteRoute,
   MetodeNetgarRoute: MetodeNetgarRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
