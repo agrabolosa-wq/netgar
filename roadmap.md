@@ -8,3 +8,4 @@
 - [x] Legal UX and consent verification
 - [x] Redesign editorial del header y hero de la home
 - [x] Scrollytelling editorial de cifras y certificaciones
+- [x] Transición Muji de cifras y acceso directo a solicitud de visita
