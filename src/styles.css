@@ -220,6 +220,11 @@
 .content-hero-media:hover img { opacity: 1; filter: contrast(1.08) saturate(.98); transform: scale(1.02); }
 .content-row { transition: background-color 350ms; }
 .content-row:hover { background: color-mix(in oklab, var(--background) 55%, var(--brand-soft)); }
+.accordion-item { transition: background-color 350ms; }
+.accordion-item:hover { background: color-mix(in oklab, var(--background) 55%, var(--brand-soft)); }
+.accordion-panel { display: grid; grid-template-rows: 0fr; opacity: .6; transition: grid-template-rows 450ms cubic-bezier(.22,.68,.24,1), opacity 380ms ease; }
+.accordion-panel > div { overflow: hidden; }
+.accordion-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
 .form-field { margin-top: .65rem; width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding-block: .8rem; color: var(--foreground); outline: none; transition: border-color 250ms; }
 .form-field:focus { border-color: var(--primary); }
 
