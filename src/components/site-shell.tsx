@@ -1,0 +1,29 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useLanguage, t } from "@/lib/i18n";
+import logo from "@/assets/netgar-logo.png.asset.json";
+
+const links = [
+  ["/qui-som", { ca: "Qui som", es: "Quiénes somos" }], ["/solucions", { ca: "Solucions", es: "Soluciones" }],
+  ["/sostenibilitat", { ca: "Sostenibilitat", es: "Sostenibilidad" }], ["/metode-netgar", { ca: "Mètode Netgar", es: "Método Netgar" }],
+  ["/actualitat", { ca: "Actualitat", es: "Actualidad" }],
+] as const;
+
+export function Header() {
+  const { lang, setLang } = useLanguage(); const [open, setOpen] = useState(false);
+  return <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md">
+    <div className="section-shell flex h-20 items-center justify-between gap-8">
+      <Link to="/" aria-label="Netgar — inici"><img src={logo.url} alt="Netgar, neteja professional" className="h-10 w-auto" /></Link>
+      <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegació principal">
+        {links.map(([to, label]) => to === "/solucions" ? <div key={to} className="group relative py-7"><Link to={to} className="flex items-center gap-1 text-sm text-foreground transition-colors hover:text-primary">{t(label, lang)} <ChevronDown className="size-3" /></Link><div className="invisible absolute left-1/2 top-[72px] w-72 -translate-x-1/2 border border-border bg-background p-5 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100"><p className="mb-3 text-xs uppercase text-primary">{lang === "ca" ? "Solucions" : "Soluciones"}</p><Link to="/solucions" hash="sectors" className="block border-b border-border py-3 text-sm hover:text-primary">{lang === "ca" ? "Sectors" : "Sectores"}</Link><Link to="/solucions" hash="serveis" className="block py-3 text-sm hover:text-primary">{lang === "ca" ? "Serveis tècnics" : "Servicios técnicos"}</Link></div></div> : <Link key={to} to={to} activeProps={{ className: "text-primary" }} className="text-sm text-foreground transition-colors hover:text-primary">{t(label, lang)}</Link>)}
+      </nav>
+      <div className="hidden items-center gap-4 lg:flex"><div className="flex border-r border-border pr-4 text-xs" aria-label="Idioma"><button onClick={() => setLang("ca")} className={lang === "ca" ? "text-primary" : "text-muted-foreground"}>CA</button><span className="px-2 text-border">/</span><button onClick={() => setLang("es")} className={lang === "es" ? "text-primary" : "text-muted-foreground"}>ES</button></div><Button asChild variant="editorial"><Link to="/contacte">{lang === "ca" ? "Contacte" : "Contacto"} <ArrowUpRight /></Link></Button></div>
+      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Obrir menú" className="text-primary lg:hidden">{open ? <X /> : <Menu />}</button>
+    </div>
+    {open && <div className="border-t border-border bg-background px-5 py-8 lg:hidden"><nav className="flex flex-col gap-5">{links.map(([to,label]) => <Link key={to} to={to} onClick={() => setOpen(false)} className="text-lg">{t(label,lang)}</Link>)}<Link to="/contacte" onClick={() => setOpen(false)} className="text-lg text-primary">{lang === "ca" ? "Contacte" : "Contacto"}</Link></nav><div className="mt-8 flex gap-4 text-sm"><button onClick={() => setLang("ca")} className={lang === "ca" ? "text-primary" : "text-muted-foreground"}>Català</button><button onClick={() => setLang("es")} className={lang === "es" ? "text-primary" : "text-muted-foreground"}>Castellano</button></div></div>}
+  </header>;
+}
+
+export function Footer() { const { lang } = useLanguage(); return <footer className="border-t border-border bg-surface py-16"><div className="section-shell grid gap-12 md:grid-cols-[1fr_1fr_1fr]"><div><img src={logo.url} alt="Netgar" className="h-10 w-auto"/><p className="mt-5 max-w-xs text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Neteja professional, gestió rigorosa i resposta àgil des d’Olot." : "Limpieza profesional, gestión rigurosa y respuesta ágil desde Olot."}</p></div><nav className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">{links.map(([to,label])=><Link key={to} to={to} className="hover:text-primary">{t(label,lang)}</Link>)}</nav><address className="not-italic text-sm leading-7 text-muted-foreground"><p>C/ Terrassa 31<br/>17800 Olot (Girona)</p><a href="mailto:netgar@netgar.com" className="text-foreground hover:text-primary">netgar@netgar.com</a><p>{lang === "ca" ? "Telèfon: pendent" : "Teléfono: pendiente"}</p></address></div><div className="section-shell mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground"><p>© 2026 Netgar</p><div className="flex gap-5"><Link to="/privacitat">{lang === "ca" ? "Política de privacitat" : "Política de privacidad"}</Link><Link to="/avis-legal">{lang === "ca" ? "Avís legal" : "Aviso legal"}</Link></div></div></footer> }
