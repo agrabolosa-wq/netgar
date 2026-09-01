@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowRight, BookOpenCheck, Check, ChevronDown, ClipboardCheck, Clock3,
+  ArrowRight, BookOpenCheck, Check, ChevronDown, ClipboardCheck, Clock3, Download,
   FileCheck2, GraduationCap, Headphones, HeartHandshake, Leaf, RefreshCw,
   Search, ShieldCheck, Sparkles, Users, UtensilsCrossed,
 } from "lucide-react";
@@ -10,6 +10,9 @@ import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import qualityImage from "@/assets/netgar-method-quality.jpg";
 import continuityImage from "@/assets/netgar-method-continuity.jpg";
+import iso9001Seal from "@/assets/iso-9001-sgs-transparent.png.asset.json";
+import iso9001Ca from "@/assets/netgar-iso-9001-ca.pdf.asset.json";
+import iso9001Es from "@/assets/netgar-iso-9001-es.pdf.asset.json";
 import { useLanguage } from "@/lib/i18n";
 
 type Copy = { ca: string; es: string };
@@ -67,10 +70,10 @@ const VALUES = [
 ];
 
 const SYSTEMS = [
-  { icon: Leaf, ca: "Gestió ambiental", es: "Gestión ambiental" },
-  { icon: ShieldCheck, ca: "Seguretat i salut laboral", es: "Seguridad y salud laboral" },
-  { icon: FileCheck2, ca: "Seguretat de la informació", es: "Seguridad de la información" },
-  { icon: UtensilsCrossed, ca: "Seguretat alimentària", es: "Seguridad alimentaria" },
+  { icon: Leaf, title: { ca: "Gestió ambiental", es: "Gestión ambiental" }, standard: "ISO 14001", text: { ca: "Adaptem productes, dosificacions, residus i registres als objectius ambientals del centre.", es: "Adaptamos productos, dosificaciones, residuos y registros a los objetivos ambientales del centro." } },
+  { icon: ShieldCheck, title: { ca: "Seguretat i salut laboral", es: "Seguridad y salud laboral" }, standard: "ISO 45001 · PRL", text: { ca: "Integrem avaluacions de risc, coordinació d’activitats, equips de protecció i instruccions segures.", es: "Integramos evaluaciones de riesgo, coordinación de actividades, equipos de protección e instrucciones seguras." } },
+  { icon: FileCheck2, title: { ca: "Seguretat de la informació", es: "Seguridad de la información" }, standard: "ISO 27001", text: { ca: "Ajustem accessos, confidencialitat i traçabilitat quan el servei opera en entorns sensibles.", es: "Ajustamos accesos, confidencialidad y trazabilidad cuando el servicio opera en entornos sensibles." } },
+  { icon: UtensilsCrossed, title: { ca: "Seguretat alimentària", es: "Seguridad alimentaria" }, standard: "IFS · BRCGS · APPCC", text: { ca: "Definim zonificació, prevenció de contaminacions, productes autoritzats i evidències verificables.", es: "Definimos zonificación, prevención de contaminaciones, productos autorizados y evidencias verificables." } },
 ];
 
 const DETAILS = [
@@ -131,9 +134,9 @@ export function MetodeNetgarPage() {
     <section className="bg-background py-24 md:py-36">
       <div className="home-shell grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-24">
         <Reveal><div className="method-photo"><img src={qualityImage} alt={lang === "ca" ? "Espai professional preparat per a una inspecció de qualitat" : "Espacio profesional preparado para una inspección de calidad"} width={1600} height={1072} loading="lazy" /></div></Reveal>
-        <Reveal delay={100}><p className="section-kicker">02 · ISO 9001</p><h2 className="section-title mt-5">{lang === "ca" ? "La qualitat no es pressuposa. Es planifica i es demostra." : "La calidad no se presupone. Se planifica y se demuestra."}</h2><p className="mt-7 text-lg leading-8 text-muted-foreground">{lang === "ca" ? "Treballem sota els estàndards del nostre sistema de gestió de qualitat ISO 9001:2015. Això ens ajuda a definir responsabilitats, documentar processos, controlar resultats i prendre decisions basades en evidències." : "Trabajamos bajo los estándares de nuestro sistema de gestión de calidad ISO 9001:2015. Esto nos ayuda a definir responsabilidades, documentar procesos, controlar resultados y tomar decisiones basadas en evidencias."}</p><div className="method-iso-mark mt-9"><span>ISO</span><strong>9001</strong><small>{lang === "ca" ? "Gestió de la qualitat" : "Gestión de la calidad"}</small></div></Reveal>
+        <Reveal delay={100}><p className="section-kicker">02 · ISO 9001</p><h2 className="section-title mt-5">{lang === "ca" ? "La qualitat no es pressuposa. Es planifica i es demostra." : "La calidad no se presupone. Se planifica y se demuestra."}</h2><p className="mt-7 text-lg leading-8 text-muted-foreground">{lang === "ca" ? "El nostre sistema de gestió certificat segons ISO 9001:2015 converteix la qualitat en una manera de treballar: responsabilitats clares, processos documentats, indicadors, controls, tractament de desviacions i revisió contínua dels resultats." : "Nuestro sistema de gestión certificado según ISO 9001:2015 convierte la calidad en una forma de trabajar: responsabilidades claras, procesos documentados, indicadores, controles, tratamiento de desviaciones y revisión continua de los resultados."}</p><a className="method-iso-mark mt-9" href={lang === "ca" ? iso9001Ca.url : iso9001Es.url} download={lang === "ca" ? "Netgar-ISO-9001-CA.pdf" : "Netgar-ISO-9001-ES.pdf"} target="_blank" rel="noopener noreferrer"><img src={iso9001Seal.url} alt={lang === "ca" ? "Segell oficial ISO 9001 System Certification SGS" : "Sello oficial ISO 9001 System Certification SGS"} width={764} height={745}/><span><small>{lang === "ca" ? "Sistema de gestió certificat" : "Sistema de gestión certificado"}</small><strong>ISO 9001:2015</strong><em><Download aria-hidden="true"/>{lang === "ca" ? "Descarrega el certificat en català" : "Descarga el certificado en castellano"}</em></span></a></Reveal>
       </div>
-      <div className="home-shell mt-20 border-t border-border pt-12"><Reveal><p className="max-w-4xl text-xl leading-8">{lang === "ca" ? "També coneixem els requisits d’altres sistemes de gestió per integrar la neteja en els estàndards, auditories i controls propis de cada client." : "También conocemos los requisitos de otros sistemas de gestión para integrar la limpieza en los estándares, auditorías y controles propios de cada cliente."}</p></Reveal><div className="mt-10 grid gap-px border-l border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4">{SYSTEMS.map(({ icon: Icon, ca, es }) => <div key={ca} className="method-system"><Icon/><span>{lang === "ca" ? ca : es}</span></div>)}</div></div>
+      <div className="home-shell mt-20 border-t border-border pt-12"><Reveal><p className="section-kicker">{lang === "ca" ? "Requisits que sabem interpretar" : "Requisitos que sabemos interpretar"}</p><h3 className="mt-5 max-w-4xl font-display text-3xl font-semibold leading-tight md:text-4xl">{lang === "ca" ? "La neteja també ha de respondre al sistema de gestió del client." : "La limpieza también debe responder al sistema de gestión del cliente."}</h3><p className="mt-6 max-w-4xl text-lg leading-8 text-muted-foreground">{lang === "ca" ? "Coneixem els requisits que afecten el servei de neteja i els traduïm en plans, protocols, registres i controls coherents amb les auditories de cada organització. El coneixement d’aquests marcs no implica que Netgar estigui certificada en tots ells." : "Conocemos los requisitos que afectan al servicio de limpieza y los traducimos en planes, protocolos, registros y controles coherentes con las auditorías de cada organización. El conocimiento de estos marcos no implica que Netgar esté certificada en todos ellos."}</p></Reveal><div className="method-systems-grid mt-12">{SYSTEMS.map(({ icon: Icon, title, standard, text }, index) => <Reveal key={title.ca} delay={index * 70} className="method-system"><div className="method-system-top"><span className="method-system-icon"><Icon aria-hidden="true"/></span><small>{standard}</small></div><h4>{tx(title)}</h4><p>{tx(text)}</p><span className="method-system-result"><Check aria-hidden="true"/>{lang === "ca" ? "Aplicació al servei de neteja" : "Aplicación al servicio de limpieza"}</span></Reveal>)}</div></div>
     </section>
 
     <section className="method-supervision py-24 md:py-36">
