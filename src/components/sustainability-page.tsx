@@ -12,7 +12,7 @@ import {
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
-import heroImage from "@/assets/netgar-sustainability-hero.jpg.asset.json";
+import heroImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
@@ -87,7 +87,7 @@ export function SustainabilityPage() {
         </Reveal>
         <Reveal delay={120} className="md:col-span-4 lg:col-span-3 lg:col-start-10">
           <figure className="sustainability-hero-image">
-            <img src={heroImage.url} alt={lang === "ca" ? "Espai professional net amb productes de neteja reutilitzables i vegetació" : "Espacio profesional limpio con productos de limpieza reutilizables y vegetación"} width={1024} height={1024} fetchPriority="high" />
+            <img src={heroImage.url} alt={lang === "ca" ? "Espai professional net amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional limpio con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} fetchPriority="high" />
             <span aria-hidden="true"><Leaf /></span>
           </figure>
         </Reveal>
