@@ -262,18 +262,19 @@
 .vision-section .home-shell { position: relative; }
 .vision-lead { max-width: 48rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.25vw, 2rem); font-weight: 520; line-height: 1.4; }
 .vision-media { aspect-ratio: 16 / 7; overflow: hidden; }
-.vision-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
-.vision-pillar { position: relative; min-height: 15rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: 2rem; transition: background-color 350ms, transform 350ms, box-shadow 350ms; }
-.vision-pillar:hover { z-index: 1; background: var(--brand-soft); transform: translateY(-4px); box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 8%, transparent); }
-.vision-pillar > svg { width: 1.5rem; height: 1.5rem; color: var(--primary); stroke-width: 1.5; }
-.vision-pillar-index { position: absolute; top: 2rem; right: 2rem; color: var(--muted-foreground); font-size: .68rem; font-weight: 700; }
-.vision-pillar h3 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
-.vision-pillar p { margin-top: .75rem; max-width: 13rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.55; }
-.vision-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
-.vision-copy-block { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.5rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: 2.5rem; }
-.vision-copy-block > span { color: var(--primary); font-size: .7rem; font-weight: 700; }
-.vision-copy-block p { color: var(--muted-foreground); font-size: .98rem; line-height: 1.75; }
-.vision-copy-block strong { color: var(--primary); font-weight: 650; }
+.vision-pillars { display: grid; gap: 1.25rem; }
+.vision-pillar { position: relative; display: flex; height: 100%; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 2rem; text-decoration: none; transition: border-color 350ms ease, transform 350ms ease, box-shadow 350ms ease, background-color 350ms ease; }
+.vision-pillar:hover { z-index: 1; border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); background: color-mix(in srgb, var(--background) 92%, var(--brand-soft)); transform: translateY(-5px); box-shadow: 0 22px 48px -20px color-mix(in srgb, var(--primary) 14%, var(--foreground)); }
+.vision-pillar:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.vision-pillar-icon { width: 1.5rem; height: 1.5rem; color: var(--primary); stroke-width: 1.5; }
+.vision-pillar-index { position: absolute; top: 1.75rem; right: 1.75rem; color: var(--muted-foreground); font-size: .7rem; font-weight: 700; }
+.vision-pillar h3 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.vision-pillar-lead { margin-top: .75rem; color: var(--foreground); font-size: .95rem; line-height: 1.55; }
+.vision-pillar-body { margin-top: 1rem; color: var(--muted-foreground); font-size: .92rem; line-height: 1.65; }
+.vision-pillar-cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.5rem; color: var(--primary); font-size: .82rem; font-weight: 700; transition: gap .25s ease; }
+.vision-pillar-cta svg { width: .9rem; height: .9rem; transition: transform .25s ease; }
+.vision-pillar:hover .vision-pillar-cta { gap: .75rem; }
+.vision-pillar:hover .vision-pillar-cta svg { transform: translateX(3px); }
 
 .page-cta { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding-block: 3rem; }
 .page-cta h2 { font-family: var(--font-display); }
