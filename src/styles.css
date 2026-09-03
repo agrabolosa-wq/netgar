@@ -433,7 +433,10 @@
 .home-band-media img { width: 100%; height: 100%; object-fit: cover; opacity: .82; filter: saturate(.72) contrast(.92); transition: opacity .7s ease, filter .7s ease, transform .9s ease; }
 .home-band-media:hover img { opacity: 1; filter: saturate(.94) contrast(1.02); transform: scale(1.015); }
 .home-team-band { background: var(--surface); }
-.home-sustainability-band { background: var(--environment-soft); }
+.home-sustainability-band { background: var(--background); border-block: 1px solid var(--border); }
+.home-sustainability-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(90deg, transparent 0 49.95%, color-mix(in srgb, var(--primary) 9%, transparent) 50%, transparent 50.05%); }
+.home-sustainability-band .home-band-media { border: 1px solid var(--border); }
+.home-sustainability-band .home-band-media img { object-position: center 58%; }
 
 .home-solutions-band { padding-block: clamp(6rem, 11vw, 10rem); background: var(--background); }
 .home-solutions-heading { display: grid; gap: 2rem; align-items: end; }

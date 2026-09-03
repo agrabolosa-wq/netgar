@@ -10,7 +10,7 @@ import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
 import teamImage from "@/assets/netgar-history-growth.jpg.asset.json";
 import solutionsImage from "@/assets/netgar-lab.jpg.asset.json";
-import sustainabilityImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
+import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
 
 export const Route = createFileRoute("/")({
@@ -135,7 +135,7 @@ function HomePage() {
     <section className="home-editorial-band home-sustainability-band">
       <div className="home-shell home-band-grid home-band-grid-reverse">
         <Reveal className="home-band-copy"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><Leaf aria-hidden="true" className="home-band-icon"/><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
-        <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai cuidat amb llum natural i vegetació" : "Espacio cuidado con luz natural y vegetación"} width={1536} height={768} loading="lazy" /></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai professional amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} loading="lazy" /></Reveal>
       </div>
     </section>
 
