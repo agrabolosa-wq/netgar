@@ -155,15 +155,19 @@ export function TeamPage() {
         </div>
         <Reveal className="vision-media mt-16 md:mt-20"><img src={visionImage.url} alt={lang === "ca" ? "Espai professional net amb tecnologia discreta i vegetació integrada" : "Espacio profesional limpio con tecnología discreta y vegetación integrada"} width={1600} height={1072} loading="lazy" /></Reveal>
 
-        <div className="vision-pillars mt-8">
-          {pillars.map(({ icon: Icon, title, text }, index) => <Reveal key={title.ca} delay={index * 70} className="vision-pillar"><Icon aria-hidden="true"/><span className="vision-pillar-index">0{index + 1}</span><h3>{copy(title)}</h3><p>{copy(text)}</p></Reveal>)}
-        </div>
-
-        <div className="vision-copy mt-20 md:mt-28">
-          <Reveal className="vision-copy-block"><span>01</span><p>{lang === "ca" ? "Aspirem a ser una empresa de referència en el sector de la neteja professional, apostant de manera constant per la millora contínua dels nostres processos, serveis i equips de treball, amb l'objectiu d'oferir sempre el millor resultat possible a cada client." : "Aspiramos a ser una empresa de referencia en el sector de la limpieza profesional, apostando de forma constante por la mejora continua de nuestros procesos, servicios y equipos de trabajo, con el objetivo de ofrecer siempre el mejor resultado posible a cada cliente."}</p></Reveal>
-          <Reveal delay={70} className="vision-copy-block"><span>02</span><p>{lang === "ca" ? <>La satisfacció del client és l'eix central de la nostra activitat. Treballem per generar una relació de <strong>confiança</strong> sòlida i duradora amb cada empresa, oferint <strong>solucions a mida</strong>, adaptades a les necessitats reals de cada client, i no solucions estàndard. Aquesta manera de treballar ens permet aportar la <strong>tranquil·litat</strong> de saber que la neteja de les seves instal·lacions està en bones mans, amb el rigor, la discreció i la professionalitat que ens caracteritzen.</> : <>La satisfacción del cliente es el eje central de nuestra actividad. Trabajamos para generar una relación de <strong>confianza</strong> sólida y duradera con cada empresa, ofreciendo <strong>soluciones a medida</strong>, adaptadas a las necesidades reales de cada cliente, y no soluciones estándar. Esta forma de trabajar nos permite aportar la <strong>tranquilidad</strong> de saber que la limpieza de sus instalaciones está en buenas manos, con el rigor, la discreción y la profesionalidad que nos caracterizan.</>}</p></Reveal>
-          <Reveal delay={140} className="vision-copy-block"><span>03</span><p>{lang === "ca" ? "El compromís amb el medi ambient forma part essencial de la nostra manera d'entendre el negoci. Treballem per minimitzar l'impacte ambiental de la nostra activitat, incorporant pràctiques i processos més sostenibles en tots els nostres serveis." : "El compromiso con el medio ambiente forma parte esencial de nuestra forma de entender el negocio. Trabajamos para minimizar el impacto ambiental de nuestra actividad, incorporando prácticas y procesos más sostenibles en todos nuestros servicios."}</p></Reveal>
-          <Reveal delay={210} className="vision-copy-block"><span>04</span><p>{lang === "ca" ? "Finalment, les persones —tant els nostres treballadors com els nostres clients— són el veritable motor de Netgar. Apostem pel desenvolupament professional del nostre equip humà i per un entorn de treball segur i respectuós, convençuts que és el compromís de les persones el que fa possible la confiança i la tranquil·litat que oferim en cada servei." : "Finalmente, las personas —tanto nuestros trabajadores como nuestros clientes— son el verdadero motor de Netgar. Apostamos por el desarrollo profesional de nuestro equipo humano y por un entorno de trabajo seguro y respetuoso, convencidos de que es el compromiso de las personas lo que hace posible la confianza y la tranquilidad que ofrecemos en cada servicio."}</p></Reveal>
+        <div className="vision-pillars mt-12 md:mt-16">
+          {pillars.map(({ icon: Icon, title, text, longText, link, linkText }, index) => (
+            <Reveal key={title.ca} delay={index * 70}>
+              <Link to={link} className="vision-pillar group">
+                <span className="vision-pillar-index">0{index + 1}</span>
+                <Icon aria-hidden="true" className="vision-pillar-icon" />
+                <h3>{copy(title)}</h3>
+                <p className="vision-pillar-lead">{copy(text)}</p>
+                <p className="vision-pillar-body">{copy(longText)}</p>
+                <span className="vision-pillar-cta">{copy(linkText)} <ArrowRight aria-hidden="true" /></span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
