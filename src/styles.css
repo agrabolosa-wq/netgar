@@ -396,8 +396,8 @@
 .home-redesign h1 { font-family: "Manrope Variable", sans-serif; }
 .home-redesign h2, .home-redesign h3 { font-family: "Sora Variable", sans-serif; }
 .home-opening { position: relative; min-height: calc(100svh - 78px); overflow: hidden; background: var(--surface); }
-.home-opening > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; animation: home-hero-scale 14s ease-out both; }
-.home-opening-wash { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--background) 96%, transparent) 0%, color-mix(in srgb, var(--background) 82%, transparent) 38%, color-mix(in srgb, var(--background) 20%, transparent) 72%, transparent 100%); }
+.home-opening > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .58; filter: brightness(1.12) contrast(.82) saturate(.52); animation: home-hero-scale 14s ease-out both; }
+.home-opening-wash { position: absolute; inset: 0; background: linear-gradient(92deg, color-mix(in srgb, var(--background) 98%, transparent) 0%, color-mix(in srgb, var(--background) 92%, transparent) 28%, color-mix(in srgb, var(--background) 72%, transparent) 58%, color-mix(in srgb, var(--background) 20%, transparent) 86%, transparent 100%); }
 .home-opening-content { position: relative; z-index: 1; display: flex; min-height: calc(100svh - 78px); flex-direction: column; justify-content: center; padding-block: clamp(5rem, 10vw, 9rem) 2rem; }
 .home-opening h1 { max-width: 58rem; margin-top: 2rem; font-size: clamp(2.8rem, 6.2vw, 5.8rem); font-weight: 420; line-height: 1.06; letter-spacing: -0.03em; }
 .home-opening h1 span { color: var(--primary); font-weight: 420; }
@@ -477,8 +477,8 @@
 
 @media (max-width: 767px) {
   .home-opening { min-height: 46rem; }
-  .home-opening > img { object-position: 58% center; }
-  .home-opening-wash { background: linear-gradient(180deg, color-mix(in srgb, var(--background) 94%, transparent) 0%, color-mix(in srgb, var(--background) 78%, transparent) 58%, color-mix(in srgb, var(--background) 45%, transparent) 100%); }
+  .home-opening > img { object-position: 58% center; opacity: .5; filter: brightness(1.14) contrast(.8) saturate(.48); }
+  .home-opening-wash { background: linear-gradient(180deg, color-mix(in srgb, var(--background) 98%, transparent) 0%, color-mix(in srgb, var(--background) 90%, transparent) 40%, color-mix(in srgb, var(--background) 64%, transparent) 100%); }
   .home-opening-content { min-height: 46rem; justify-content: flex-start; padding-top: 5rem; }
   .home-opening h1 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
   .home-opening-actions { align-items: flex-start; flex-direction: column; }
