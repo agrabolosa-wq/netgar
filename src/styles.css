@@ -480,7 +480,7 @@
   .home-opening > img { object-position: 58% center; }
   .home-opening-wash { background: linear-gradient(180deg, color-mix(in srgb, var(--background) 94%, transparent) 0%, color-mix(in srgb, var(--background) 78%, transparent) 58%, color-mix(in srgb, var(--background) 45%, transparent) 100%); }
   .home-opening-content { min-height: 46rem; justify-content: flex-start; padding-top: 5rem; }
-  .home-opening h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
+  .home-opening h1 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
   .home-opening-actions { align-items: flex-start; flex-direction: column; }
   .home-sequence { padding: .75rem; }
   .home-sequence-caption { right: .75rem; bottom: .75rem; left: .75rem; justify-content: flex-start; }
