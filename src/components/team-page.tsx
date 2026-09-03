@@ -1,4 +1,5 @@
-import { ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
