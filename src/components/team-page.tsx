@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
 import historyGrowth from "@/assets/netgar-history-growth-uniforme.jpg";
-import visionImage from "@/assets/netgar-vision.jpg.asset.json";
+import visionImage from "@/assets/netgar-vision-uniforme.jpg";
 
 type Bilingual = Record<Language, string>;
 
@@ -153,7 +153,7 @@ export function TeamPage() {
           <Reveal className="md:col-span-5"><p className="section-kicker">{lang === "ca" ? "Qualitat · Entorn · Innovació" : "Calidad · Entorno · Innovación"}</p><h2 className="section-title mt-7">{lang === "ca" ? "Visió" : "Visión"}</h2></Reveal>
           <Reveal delay={100} className="md:col-span-6 md:col-start-7"><p className="vision-lead">{lang === "ca" ? "A Netgar, la nostra visió es fonamenta en quatre pilars que orienten cadascuna de les nostres decisions i accions: la millora contínua, la satisfacció del client, el respecte pel medi ambient i les persones." : "En Netgar, nuestra visión se fundamenta en cuatro pilares que orientan cada una de nuestras decisiones y acciones: la mejora continua, la satisfacción del cliente, el respeto por el medio ambiente y las personas."}</p></Reveal>
         </div>
-        <Reveal className="vision-media mt-16 md:mt-20"><img src={visionImage.url} alt={lang === "ca" ? "Espai professional net amb tecnologia discreta i vegetació integrada" : "Espacio profesional limpio con tecnología discreta y vegetación integrada"} width={1600} height={1072} loading="lazy" /></Reveal>
+        <Reveal className="vision-media mt-16 md:mt-20"><img src={visionImage} alt={lang === "ca" ? "Professional de Netgar en un espai net amb vegetació integrada" : "Profesional de Netgar en un espacio limpio con vegetación integrada"} width={1600} height={1072} loading="lazy" /></Reveal>
 
         <div className="vision-pillars mt-12 md:mt-16">
           {pillars.map(({ icon: Icon, title, text, longText, link, linkText }, index) => (
