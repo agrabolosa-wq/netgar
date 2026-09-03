@@ -79,10 +79,10 @@ function HomePage() {
   const { lang } = useLanguage();
   const ca = lang === "ca";
 
-  const sectorLinks = ca
+  const sectorLinks: ReadonlyArray<readonly [string, string]> = ca
     ? [["Indústries", "industries"], ["Oficines", "oficines"], ["Establiments comercials", "establiments"], ["Equipaments públics", "equipaments-publics"]]
     : [["Industrias", "industries"], ["Oficinas", "oficines"], ["Establecimientos comerciales", "establiments"], ["Equipamientos públicos", "equipaments-publics"]];
-  const technicalLinks = ca
+  const technicalLinks: ReadonlyArray<readonly [string, string]> = ca
     ? [["Sales blanques", "sales-blanques"], ["Plaques solars", "plaques-solars"], ["Treballs d'altura", "treballs-altura"], ["Espais confinats", "espais-confinats"], ["Maquinària especialitzada", "maquinaria"]]
     : [["Salas blancas", "sales-blanques"], ["Placas solares", "plaques-solars"], ["Trabajos de altura", "treballs-altura"], ["Espacios confinados", "espais-confinats"], ["Maquinaria especializada", "maquinaria"]];
 
