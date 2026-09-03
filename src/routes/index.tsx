@@ -1,49 +1,164 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/reveal";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Leaf, Newspaper, ShieldCheck, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
-import { ImpactNumbers } from "@/components/impact-numbers";
+import { Reveal } from "@/components/reveal";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-import food from "@/assets/netgar-food.jpg.asset.json";
-import lab from "@/assets/netgar-lab.jpg.asset.json";
-import green from "@/assets/netgar-sustainability.jpg.asset.json";
-import hero from "@/assets/netgar-hero-cleaning.jpg.asset.json";
+import heroImage from "@/assets/home-office-clean.jpg";
+import technicalImage from "@/assets/home-technical-clean.jpg";
+import publicImage from "@/assets/home-public-clean.jpg";
+import teamImage from "@/assets/netgar-history-growth.jpg.asset.json";
+import solutionsImage from "@/assets/netgar-lab.jpg.asset.json";
+import sustainabilityImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
+import methodImage from "@/assets/netgar-method-quality.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Netgar | Neteja professional a Olot" }, { name: "description", content: "Neteja professional B2B amb qualitat ISO, control d’incidències i gestió ambiental certificada a Girona." }, { property: "og:title", content: "Netgar | Neteja professional sota control" }, { property: "og:description", content: "Solucions de neteja professional per a empreses exigents." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/" }] }),
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Netgar | Neteja professional per a empreses" },
+      { name: "description", content: "Solucions de neteja professional B2B amb qualitat certificada, seguiment i resposta a Girona." },
+      { property: "og:title", content: "Netgar | Espais cuidats, empreses tranquil·les" },
+      { property: "og:description", content: "Neteja professional planificada, supervisada i adaptada a cada empresa." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/" }],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  const { lang } = useLanguage(); const ca = lang === "ca";
-  const seeds = [
-    { n:"01", to:"/qui-som" as const, title:ca?"L'equip":"El equipo", text:ca?"Una empresa familiar, un equip estable i una manera rigorosa de fer.":"Una empresa familiar, un equipo estable y una forma rigurosa de hacer.", image:lab.url },
-    { n:"02", to:"/solucions" as const, title:ca?"Solucions":"Soluciones", text:ca?"Respostes específiques per a espais on la neteja és crítica.":"Respuestas específicas para espacios donde la limpieza es crítica.", image:food.url },
-    { n:"03", to:"/sostenibilitat" as const, title:ca?"Sostenibilitat":"Sostenibilidad", text:ca?"Gestió ambiental mesurable, certificada i sense gestos buits.":"Gestión ambiental medible, certificada y sin gestos vacíos.", image:green.url },
-  ];
-  const steps = ca ? ["Analitzem","Planifiquem","Executem","Supervisem","Millorem"] : ["Analizamos","Planificamos","Ejecutamos","Supervisamos","Mejoramos"];
-  return <>
-    <section className="netgar-hero relative min-h-[calc(100svh-78px)] overflow-hidden"><img src={hero.url} alt="Espai professional net i ordenat, amb llum natural i detalls vegetals" width={1920} height={1280} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[64%_center]"/><div className="hero-wash absolute inset-0"/><div className="home-shell relative z-10 flex min-h-[calc(100svh-78px)] flex-col pb-8 pt-16 sm:pt-20 lg:pt-24"><p className="hero-label section-kicker">{ca?"Neteja professional · Olot":"Limpieza profesional · Olot"}</p><h1 className="mt-8 max-w-[48rem] font-display text-[clamp(3.6rem,13vw,5.2rem)] font-semibold leading-[.92] md:mt-10 md:text-[clamp(5.5rem,7vw,7.75rem)]"><span className="hero-line block"><span>{ca?"No només netegem.":"No solo limpiamos."}</span></span><span className="hero-line hero-line-second block text-primary"><span>{ca?"Resolem.":"Resolvemos."}</span></span></h1><div className="hero-support mt-10 max-w-[44rem] border-t border-foreground/20 pt-7 md:mt-14"><p className="max-w-[35rem] text-lg leading-8 text-foreground/75 md:text-xl">{ca?"Rigor, seguiment i resposta perquè cada espai estigui sempre sota control.":"Rigor, seguimiento y respuesta para que cada espacio esté siempre bajo control."}</p><div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center"><Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca?"Sol·licita una visita":"Solicita una visita"}<ArrowRight/></Link></Button><Link to="/metode-netgar" className="editorial-cta group inline-flex items-center gap-3 pb-1 text-sm font-semibold text-foreground">{ca?"Coneix com treballem":"Conoce cómo trabajamos"}</Link></div></div><Button variant="ghost" size="icon" aria-label={ca?"Anar a la secció següent":"Ir a la siguiente sección"} onClick={() => document.querySelector(".netgar-hero + section")?.scrollIntoView({ behavior: "smooth" })} className="hero-scroll mt-auto -ml-3 text-primary hover:bg-transparent"><ArrowDown className="size-5"/></Button></div></section>
-    <ImpactNumbers ca={ca} />
-    <section className="home-solutions relative overflow-hidden py-24 md:py-36"><AmbientDecor /><div className="home-shell relative z-10"><div className="mb-20 grid gap-8 md:grid-cols-12"><p className="section-kicker md:col-span-4">{ca?"Solucions que comencen escoltant":"Soluciones que empiezan escuchando"}</p><DrawLine shape="curve" className="md:col-span-4 md:col-start-6 md:-mb-4" /><h2 className="section-title md:col-span-7 md:col-start-6">{ca?"Cada entorn té una exigència. Cada incidència, una resposta.":"Cada entorno tiene una exigencia. Cada incidencia, una respuesta."}</h2></div><div className="space-y-28 md:space-y-40">{seeds.map((s,i)=><Reveal key={s.to}><Link to={s.to} className="solution-band group grid gap-8 md:grid-cols-12 md:items-end"><div className={i%2?"md:order-2 md:col-span-4 md:col-start-9":"md:col-span-4"}><span className="text-sm font-semibold text-primary">{s.n}</span><h3 className="mt-8 text-4xl font-medium md:text-5xl">{s.title}</h3><p className="mt-6 max-w-md leading-7 text-muted-foreground">{s.text}</p><span className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-primary">{ca?"Conèixer més":"Conocer más"}<ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"/></span></div><div className={`overflow-hidden bg-muted md:col-span-7 ${i%2?"md:order-1":"md:col-start-6"}`}><img src={s.image} alt="" width={1600} height={1056} loading="lazy" className="photo-reveal aspect-[16/10] h-full w-full object-cover group-hover:photo-reveal-active"/></div></Link></Reveal>)}</div></div></section>
-    <section className="relative overflow-hidden bg-brand-soft py-24 md:py-36"><AmbientDecor variant="b" /><div className="home-shell relative z-10 grid gap-16 lg:grid-cols-12"><div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start"><p className="section-kicker">04 · {ca?"Mètode Netgar":"Método Netgar"}</p><h2 className="section-title mt-8">{ca?"El control no és un resultat. És el":"El control no es un resultado. Es el"} <span className="text-primary">{ca?"mètode.":"método."}</span></h2><p className="mt-8 max-w-md leading-7 text-muted-foreground">{ca?"Un sistema de treball auditable que transforma cada necessitat en un pla clar.":"Un sistema de trabajo auditable que transforma cada necesidad en un plan claro."}</p></div><div className="divide-y divide-primary/20 border-y border-primary/20 lg:col-span-6 lg:col-start-7">{steps.map((step,i)=><Reveal key={step} delay={i*80} className="flex min-h-36 items-center gap-10"><span className="text-sm font-semibold text-primary">{String(i+1).padStart(2,"0")}</span><p className="text-3xl font-medium md:text-4xl">{step}</p></Reveal>)}</div></div></section>
-    <section className="home-shell py-24 md:py-32"><Reveal><Link to="/actualitat" className="group grid border-y border-border py-14 md:grid-cols-12 md:items-center"><span className="text-sm font-semibold text-primary md:col-span-2">05</span><div className="md:col-span-7"><p className="section-kicker text-muted-foreground">{ca?"Actualitat":"Actualidad"}</p><h2 className="mt-5 text-3xl font-medium md:text-5xl">{ca?"Coneixement que millora el servei":"Conocimiento que mejora el servicio"}</h2></div><ArrowUpRight className="mt-6 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 md:col-start-12 md:mt-0"/></Link></Reveal></section>
-<section className="relative overflow-hidden border-y border-border bg-surface py-24 md:py-32">
-  <AmbientDecor variant="c" />
-  <div className="home-shell relative z-10 grid gap-12 md:grid-cols-12 md:items-end">
-    <div className="md:col-span-8">
-      <p className="section-kicker">{ca?"T'ajudem a decidir":"Te ayudamos a decidir"}</p>
-      <h2 className="mt-8 max-w-4xl text-4xl font-medium leading-[1.05] md:text-6xl lg:text-7xl">{ca?"Cada espai té una solució. Nosaltres la trobem.":"Cada espacio tiene una solución. Nosotros la encontramos."}</h2>
+const SLIDES = [
+  { image: heroImage, ca: "Oficines i espais corporatius", es: "Oficinas y espacios corporativos" },
+  { image: technicalImage, ca: "Entorns tècnics i d'alta exigència", es: "Entornos técnicos y de alta exigencia" },
+  { image: publicImage, ca: "Equipaments i espais d'ús públic", es: "Equipamientos y espacios de uso público" },
+];
+
+function ImageSequence({ ca }: { ca: boolean }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (query.matches) return;
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % SLIDES.length), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const move = (direction: number) => setActive((value) => (value + direction + SLIDES.length) % SLIDES.length);
+
+  return <section className="home-sequence" aria-roledescription={ca ? "carrusel" : "carrusel"} aria-label={ca ? "Espais que cuidem" : "Espacios que cuidamos"}>
+    <div className="home-sequence-visual" aria-live="polite">
+      {SLIDES.map((slide, index) => <img
+        key={slide.image}
+        src={slide.image}
+        alt={index === active ? (ca ? slide.ca : slide.es) : ""}
+        width={1536}
+        height={864}
+        loading={index === 0 ? "eager" : "lazy"}
+        className={index === active ? "is-active" : ""}
+        aria-hidden={index !== active}
+      />)}
+      <div className="home-sequence-caption">
+        <span>{String(active + 1).padStart(2, "0")} / 03</span>
+        <p>{ca ? SLIDES[active]?.ca : SLIDES[active]?.es}</p>
+      </div>
+      <div className="home-sequence-controls">
+        <Button variant="ghost" size="icon" onClick={() => move(-1)} aria-label={ca ? "Imatge anterior" : "Imagen anterior"}><ChevronLeft /></Button>
+        <Button variant="ghost" size="icon" onClick={() => move(1)} aria-label={ca ? "Imatge següent" : "Imagen siguiente"}><ChevronRight /></Button>
+      </div>
     </div>
-    <div className="md:col-span-4 md:col-start-9 md:flex md:justify-end">
-      <Button asChild variant="editorial" size="lg" className="group"><Link to="/contacte">{ca?"Sol·licita una visita":"Solicita una visita"}<ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></Link></Button>
-    </div>
-  </div>
-</section>
-  </>;
+  </section>;
+}
+
+function EditorialLink({ to, children, ca }: { to: "/qui-som" | "/solucions" | "/consultoria" | "/sostenibilitat" | "/metode-netgar" | "/actualitat" | "/contacte"; children: React.ReactNode; ca: boolean }) {
+  return <Link to={to} className="home-text-link group">{children}<ArrowUpRight aria-label={ca ? "Obrir pàgina" : "Abrir página"} /></Link>;
+}
+
+function HomePage() {
+  const { lang } = useLanguage();
+  const ca = lang === "ca";
+
+  const sectorLinks = ca
+    ? [["Indústries", "industries"], ["Oficines", "oficines"], ["Establiments comercials", "establiments"], ["Equipaments públics", "equipaments-publics"]]
+    : [["Industrias", "industries"], ["Oficinas", "oficines"], ["Establecimientos comerciales", "establiments"], ["Equipamientos públicos", "equipaments-publics"]];
+  const technicalLinks = ca
+    ? [["Sales blanques", "sales-blanques"], ["Plaques solars", "plaques-solars"], ["Treballs d'altura", "treballs-altura"], ["Espais confinats", "espais-confinats"], ["Maquinària especialitzada", "maquinaria"]]
+    : [["Salas blancas", "sales-blanques"], ["Placas solares", "plaques-solars"], ["Trabajos de altura", "treballs-altura"], ["Espacios confinados", "espais-confinats"], ["Maquinaria especializada", "maquinaria"]];
+
+  return <div className="home-redesign">
+    <section className="home-opening">
+      <img src={heroImage} alt={ca ? "Recepció corporativa lluminosa, neta i integrada amb vegetació" : "Recepción corporativa luminosa, limpia e integrada con vegetación"} width={1536} height={864} fetchPriority="high" />
+      <div className="home-opening-wash" />
+      <div className="home-shell home-opening-content">
+        <p className="section-kicker">Netgar · {ca ? "Neteja professional B2B" : "Limpieza profesional B2B"}</p>
+        <h1>{ca ? <>Espais cuidats.<br/><span>Empreses tranquil·les.</span></> : <>Espacios cuidados.<br/><span>Empresas tranquilas.</span></>}</h1>
+        <p className="home-opening-lead">{ca ? "Planifiquem, executem i supervisem cada servei perquè la neteja deixi de ser una preocupació." : "Planificamos, ejecutamos y supervisamos cada servicio para que la limpieza deje de ser una preocupación."}</p>
+        <div className="home-opening-actions">
+          <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
+          <EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix com treballem" : "Descubre cómo trabajamos"}</EditorialLink>
+        </div>
+        <Button variant="ghost" size="icon" aria-label={ca ? "Veure els espais" : "Ver los espacios"} onClick={() => document.querySelector(".home-sequence")?.scrollIntoView({ behavior: "smooth" })} className="home-opening-scroll"><ArrowDown /></Button>
+      </div>
+    </section>
+
+    <ImageSequence ca={ca} />
+
+    <section className="home-intro-band">
+      <div className="home-shell grid gap-10 md:grid-cols-12 md:items-end">
+        <Reveal className="md:col-span-4"><p className="section-kicker">{ca ? "Una visió completa" : "Una visión completa"}</p><DrawLine shape="curve" /></Reveal>
+        <Reveal delay={100} className="md:col-span-7 md:col-start-6"><h2 className="section-title">{ca ? "Tot el que necessita un espai per funcionar bé, sota una mateixa mirada." : "Todo lo que necesita un espacio para funcionar bien, bajo una misma mirada."}</h2></Reveal>
+      </div>
+    </section>
+
+    <section className="home-editorial-band home-team-band">
+      <AmbientDecor />
+      <div className="home-shell home-band-grid relative z-10">
+        <Reveal className="home-band-copy"><span className="home-band-number">01</span><p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p><h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2><p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p><EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={teamImage.url} alt={ca ? "Trajectòria i creixement de l'equip Netgar" : "Trayectoria y crecimiento del equipo Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
+      </div>
+    </section>
+
+    <section className="home-solutions-band">
+      <div className="home-shell">
+        <Reveal className="home-solutions-heading"><div><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p></div><h2>{ca ? "La resposta adequada per a cada entorn." : "La respuesta adecuada para cada entorno."}</h2><p>{ca ? "No apliquem fórmules genèriques. Estudiem l'espai, els riscos i els estàndards del client per definir una solució realista i controlable." : "No aplicamos fórmulas genéricas. Estudiamos el espacio, los riesgos y los estándares del cliente para definir una solución realista y controlable."}</p></Reveal>
+        <Reveal className="home-solutions-image"><img src={solutionsImage.url} alt={ca ? "Entorn tècnic net i controlat" : "Entorno técnico limpio y controlado"} width={1600} height={1056} loading="lazy" /></Reveal>
+        <div className="home-solutions-columns">
+          <Reveal><div className="home-solution-column"><span>01</span><h3>{ca ? "Sectors" : "Sectores"}</h3><p>{ca ? "Solucions adaptades al ritme i a les exigències de cada activitat." : "Soluciones adaptadas al ritmo y a las exigencias de cada actividad."}</p><nav aria-label={ca ? "Sectors" : "Sectores"}>{sectorLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
+          <Reveal delay={80}><div className="home-solution-column"><span>02</span><h3>{ca ? "Serveis tècnics" : "Servicios técnicos"}</h3><p>{ca ? "Intervencions especialitzades per als espais que requereixen més control." : "Intervenciones especializadas para los espacios que requieren mayor control."}</p><nav aria-label={ca ? "Serveis tècnics" : "Servicios técnicos"}>{technicalLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
+          <Reveal delay={160}><div className="home-solution-column home-solution-consulting"><span>03</span><h3>{ca ? "Consultoria" : "Consultoría"}</h3><p>{ca ? "Plans de neteja, protocols, formació i criteri tècnic per preparar licitacions, auditories i inspeccions." : "Planes de limpieza, protocolos, formación y criterio técnico para preparar licitaciones, auditorías e inspecciones."}</p><EditorialLink to="/consultoria" ca={ca}>{ca ? "Explora la consultoria" : "Explora la consultoría"}</EditorialLink></div></Reveal>
+        </div>
+        <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
+      </div>
+    </section>
+
+    <section className="home-editorial-band home-sustainability-band">
+      <div className="home-shell home-band-grid home-band-grid-reverse">
+        <Reveal className="home-band-copy"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><Leaf aria-hidden="true" className="home-band-icon"/><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai cuidat amb llum natural i vegetació" : "Espacio cuidado con luz natural y vegetación"} width={1536} height={768} loading="lazy" /></Reveal>
+      </div>
+    </section>
+
+    <section className="home-method-band">
+      <div className="home-shell grid gap-14 lg:grid-cols-12 lg:items-center">
+        <Reveal className="lg:col-span-5"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Mètode Netgar" : "Método Netgar"}</p><ShieldCheck aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Escoltar. Planificar. Resoldre." : "Escuchar. Planificar. Resolver."}</h2><p>{ca ? "Un sistema de treball certificat amb ISO 9001 que estandarditza els processos, supervisa els resultats i respon davant qualsevol incidència." : "Un sistema de trabajo certificado con ISO 9001 que estandariza los procesos, supervisa los resultados y responde ante cualquier incidencia."}</p><EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix el nostre mètode" : "Descubre nuestro método"}</EditorialLink></Reveal>
+        <Reveal delay={100} className="home-method-media lg:col-span-6 lg:col-start-7"><img src={methodImage} alt={ca ? "Control de qualitat aplicat al servei de neteja" : "Control de calidad aplicado al servicio de limpieza"} width={1536} height={1024} loading="lazy"/><ol>{(ca ? ["Escoltem", "Planifiquem", "Executem", "Supervisem", "Millorem"] : ["Escuchamos", "Planificamos", "Ejecutamos", "Supervisamos", "Mejoramos"]).map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></Reveal>
+      </div>
+    </section>
+
+    <section className="home-news-band">
+      <div className="home-shell grid gap-12 md:grid-cols-12 md:items-center">
+        <Reveal className="md:col-span-7"><span className="home-band-number">05</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><Newspaper aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2></Reveal>
+        <Reveal delay={100} className="md:col-span-4 md:col-start-9"><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
+      </div>
+    </section>
+
+    <section className="home-contact-band">
+      <AmbientDecor variant="c" />
+      <div className="home-shell relative z-10 grid gap-12 md:grid-cols-12 md:items-end">
+        <Reveal className="md:col-span-8"><span className="home-band-number">06</span><p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p><Users aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Parlem del teu espai." : "Hablemos de tu espacio."}</h2><p>{ca ? "Explica'ns què necessites. Visitarem les instal·lacions i prepararem una proposta ajustada a la realitat del servei." : "Cuéntanos qué necesitas. Visitaremos las instalaciones y prepararemos una propuesta ajustada a la realidad del servicio."}</p></Reveal>
+        <Reveal delay={100} className="md:col-span-4 md:flex md:justify-end"><Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowUpRight /></Link></Button></Reveal>
+      </div>
+    </section>
+  </div>;
 }
