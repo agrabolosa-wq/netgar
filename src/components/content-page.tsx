@@ -5,8 +5,8 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, t, type Language } from "@/lib/i18n";
 import { useState } from "react";
-import lab from "@/assets/netgar-lab.jpg.asset.json";
-import food from "@/assets/netgar-food.jpg.asset.json";
+import lab from "@/assets/netgar-lab-uniforme.jpg";
+import food from "@/assets/netgar-food-uniforme.jpg";
 import green from "@/assets/netgar-sustainability.jpg.asset.json";
 
 type B = Record<Language, string>;
@@ -24,7 +24,7 @@ export function ContentPage({ data, expandable = false }: { data: PageData; expa
     });
   };
   const eyebrow = t(data.eyebrow, lang);
-  const pageImage = eyebrow.includes("14001") ? green.url : eyebrow.includes("Veterin") ? food.url : lab.url;
+  const pageImage = eyebrow.includes("14001") ? green.url : eyebrow.includes("Veterin") ? food : lab;
   return <>
     <section className="content-hero relative overflow-hidden"><AmbientDecor /><div className="home-shell relative z-10 grid gap-12 py-20 md:grid-cols-12 md:py-28 lg:py-36"><Reveal className="md:col-span-7"><p className="section-kicker">{eyebrow}</p><DrawLine className="mt-2 max-w-[14rem]" /><h1 className="page-title mt-4">{t(data.title,lang)}</h1><p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">{t(data.intro,lang)}</p></Reveal><Reveal delay={120} className="md:col-span-5 md:pt-14"><div className="content-hero-media"><img src={pageImage} alt="" width={1600} height={1067} className="h-full w-full object-cover"/></div></Reveal></div></section>
     <section className="border-y border-border bg-surface"><div className={expandable ? "home-shell" : "home-shell divide-y divide-border"}>

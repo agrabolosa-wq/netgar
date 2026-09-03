@@ -31,3 +31,5 @@
 - [x] Rediseñar la Home con una estética luminosa, humana y editorial coherente con L’equip y Sostenibilitat
 - [x] Incorporar hero B2B, carrusel fotográfico estrecho y accesos organizados a todas las páginas del menú
 - [x] Verificar la nueva Home en catalán/castellano, escritorio/móvil y reduced motion
+
+- [x] Uniformar todas las fotografías de personal con uniforme violeta Netgar, logotipo corporativo y pantalón cargo gris oscuro

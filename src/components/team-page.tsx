@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
-import history1996 from "@/assets/netgar-history-1996.jpg.asset.json";
-import historyGrowth from "@/assets/netgar-history-growth.jpg.asset.json";
+import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
+import historyGrowth from "@/assets/netgar-history-growth-uniforme.jpg";
 import visionImage from "@/assets/netgar-vision.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
@@ -114,8 +114,8 @@ export function TeamPage() {
         </div>
 
         <div className="history-image-pair mt-16 md:mt-24">
-          <Reveal className="history-image history-image-primary"><img src={history1996.url} alt={lang === "ca" ? "Recreació visual dels inicis de Netgar en la neteja de xemeneies" : "Recreación visual de los inicios de Netgar en la limpieza de chimeneas"} width={1600} height={1072} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-image-secondary"><img src={historyGrowth.url} alt={lang === "ca" ? "Recreació visual del creixement familiar de Netgar" : "Recreación visual del crecimiento familiar de Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
+          <Reveal className="history-image history-image-primary"><img src={history1996} alt={lang === "ca" ? "Recreació visual dels inicis de Netgar en la neteja de xemeneies" : "Recreación visual de los inicios de Netgar en la limpieza de chimeneas"} width={1600} height={1072} loading="lazy" /></Reveal>
+          <Reveal delay={120} className="history-image history-image-secondary"><img src={historyGrowth} alt={lang === "ca" ? "Recreació visual del creixement familiar de Netgar" : "Recreación visual del crecimiento familiar de Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
         </div>
         <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Imatges recreades · Arxiu visual Netgar" : "Imágenes recreadas · Archivo visual Netgar"}</p>
 

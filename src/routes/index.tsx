@@ -8,8 +8,8 @@ import { useLanguage } from "@/lib/i18n";
 import heroImage from "@/assets/home-office-clean.jpg";
 import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
-import teamImage from "@/assets/netgar-history-growth.jpg.asset.json";
-import solutionsImage from "@/assets/netgar-lab.jpg.asset.json";
+import teamImage from "@/assets/netgar-history-growth-uniforme.jpg";
+import solutionsImage from "@/assets/netgar-lab-uniforme.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
 
@@ -115,14 +115,14 @@ function HomePage() {
       <AmbientDecor />
       <div className="home-shell home-band-grid relative z-10">
         <Reveal className="home-band-copy"><span className="home-band-number">01</span><p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p><h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2><p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p><EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink></Reveal>
-        <Reveal delay={100} className="home-band-media"><img src={teamImage.url} alt={ca ? "Trajectòria i creixement de l'equip Netgar" : "Trayectoria y crecimiento del equipo Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={teamImage} alt={ca ? "Trajectòria i creixement de l'equip Netgar" : "Trayectoria y crecimiento del equipo Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
       </div>
     </section>
 
     <section className="home-solutions-band">
       <div className="home-shell">
         <Reveal className="home-solutions-heading"><div><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p></div><h2>{ca ? "La resposta adequada per a cada entorn." : "La respuesta adecuada para cada entorno."}</h2><p>{ca ? "No apliquem fórmules genèriques. Estudiem l'espai, els riscos i els estàndards del client per definir una solució realista i controlable." : "No aplicamos fórmulas genéricas. Estudiamos el espacio, los riesgos y los estándares del cliente para definir una solución realista y controlable."}</p></Reveal>
-        <Reveal className="home-solutions-image"><img src={solutionsImage.url} alt={ca ? "Entorn tècnic net i controlat" : "Entorno técnico limpio y controlado"} width={1600} height={1056} loading="lazy" /></Reveal>
+        <Reveal className="home-solutions-image"><img src={solutionsImage} alt={ca ? "Entorn tècnic net i controlat" : "Entorno técnico limpio y controlado"} width={1600} height={1056} loading="lazy" /></Reveal>
         <div className="home-solutions-columns">
           <Reveal><div className="home-solution-column"><span>01</span><h3>{ca ? "Sectors" : "Sectores"}</h3><p>{ca ? "Solucions adaptades al ritme i a les exigències de cada activitat." : "Soluciones adaptadas al ritmo y a las exigencias de cada actividad."}</p><nav aria-label={ca ? "Sectors" : "Sectores"}>{sectorLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
           <Reveal delay={80}><div className="home-solution-column"><span>02</span><h3>{ca ? "Serveis tècnics" : "Servicios técnicos"}</h3><p>{ca ? "Intervencions especialitzades per als espais que requereixen més control." : "Intervenciones especializadas para los espacios que requieren mayor control."}</p><nav aria-label={ca ? "Serveis tècnics" : "Servicios técnicos"}>{technicalLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
