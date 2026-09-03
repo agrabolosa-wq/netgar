@@ -364,9 +364,8 @@
   .team-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }
   .team-card { margin-inline: auto; width: min(100%, 22rem); }
   .vision-media { aspect-ratio: 4 / 3; }
-  .vision-pillars, .vision-copy { grid-template-columns: 1fr; }
-  .vision-pillar { min-height: 12rem; }
-  .vision-copy-block { padding: 2rem 1.5rem; }
+  .vision-pillars { grid-template-columns: 1fr; }
+  .vision-pillar { padding: 1.75rem; }
   .sustainability-hero-image { width: min(78vw, 18rem); aspect-ratio: 4 / 5; }
   .purpose-media { aspect-ratio: 4 / 3; }
   .iso-panel { grid-template-columns: 1fr; }
