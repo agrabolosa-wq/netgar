@@ -280,7 +280,7 @@
 .page-cta h2 { font-family: var(--font-display); }
 
 .sustainability-hero { position: relative; overflow: hidden; background: var(--background); }
-.sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--environment) 18%, transparent); border-radius: 50%; pointer-events: none; }
+.sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--primary) 18%, var(--border)); border-radius: 50%; pointer-events: none; }
 .sustainability-hero .home-shell { position: relative; z-index: 1; }
 .sustainability-hero-image { position: relative; width: min(100%, 19rem); aspect-ratio: 4 / 5; margin-inline: auto; overflow: hidden; border-radius: 48% 48% .25rem .25rem; box-shadow: 0 22px 48px color-mix(in oklab, var(--foreground) 10%, transparent); }
 .sustainability-hero-image img, .purpose-media img { height: 100%; width: 100%; object-fit: cover; opacity: .84; filter: contrast(.9) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
@@ -306,21 +306,21 @@
 .iso-download:hover { opacity: .92; transform: translateY(-2px); box-shadow: 0 14px 34px -12px color-mix(in oklab, var(--primary) 60%, transparent); }
 .iso-download:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .iso-download svg { width: 1.05rem; height: 1.05rem; stroke-width: 1.7; }
-.environment-divider { display: grid; grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr); align-items: center; gap: 1.5rem; width: min(calc(100% - 2.5rem), 88rem); margin-inline: auto; color: var(--environment); }
+.environment-divider { display: grid; grid-template-columns: minmax(1rem, 1fr) auto minmax(1rem, 1fr); align-items: center; gap: 1.5rem; width: min(calc(100% - 2.5rem), 88rem); margin-inline: auto; color: var(--muted-foreground); }
 .environment-divider span { height: 1px; background: var(--border); }
-.environment-divider svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.4; }
+.environment-divider svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.4; color: var(--primary); }
 .purpose-section { background: var(--background); }
 .purpose-copy { color: var(--muted-foreground); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.7; }
 .purpose-media { width: min(100%, 68rem); aspect-ratio: 2 / 1; margin: clamp(3rem, 6vw, 5rem) auto 0; overflow: hidden; border-radius: .25rem; box-shadow: 0 24px 52px color-mix(in oklab, var(--foreground) 8%, transparent); }
-.environment-actions { background: var(--surface); }
+.environment-actions { background: var(--background); }
 .action-intro { display: grid; grid-template-columns: 2rem 1fr; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
 .action-intro svg { color: var(--environment); stroke-width: 1.4; }
 .action-intro p { color: var(--muted-foreground); line-height: 1.65; }
 .environment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
 .environment-item { min-height: 25rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); padding: clamp(1.75rem, 3vw, 3rem); transition: background-color 350ms, transform 350ms, box-shadow 350ms; }
-.environment-item:nth-child(even) { background: color-mix(in oklab, var(--surface) 78%, var(--background)); }
+.environment-item:nth-child(even) { background: var(--surface); }
 .environment-item-5 { grid-column: 1 / -1; min-height: 21rem; }
-.environment-item:hover { z-index: 1; background: var(--environment-soft); transform: translateY(-3px); box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 7%, transparent); }
+.environment-item:hover { z-index: 1; background: color-mix(in oklab, var(--brand-soft) 65%, var(--background)); transform: translateY(-3px); box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 7%, transparent); }
 .environment-item-top { display: flex; align-items: flex-start; justify-content: space-between; }
 .environment-icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border: 1px solid color-mix(in oklab, var(--environment) 30%, var(--border)); color: var(--environment); }
 .environment-icon svg { width: 1.35rem; height: 1.35rem; stroke-width: 1.4; }
