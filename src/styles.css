@@ -456,14 +456,16 @@
 .home-solution-column nav svg { width: .9rem; height: .9rem; color: var(--primary); }
 .home-solution-consulting { background: var(--brand-soft); }
 
-.home-method-band { padding-block: clamp(6rem, 11vw, 10rem); background: var(--primary); color: var(--primary-foreground); }
+.home-method-band { padding-block: clamp(2.25rem, 3.6vw, 3.75rem); background: var(--primary); color: var(--primary-foreground); }
+.home-method-band > .home-shell { gap: clamp(1.5rem, 2.5vw, 2.5rem); }
 .home-method-band .section-kicker, .home-method-band .home-band-number, .home-method-band .home-band-icon { color: var(--primary-foreground); }
-.home-method-band p { color: color-mix(in srgb, var(--primary-foreground) 76%, transparent); }
+.home-method-band h2 { margin-top: 1rem; font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1.05; }
+.home-method-band p { margin-top: 1rem; line-height: 1.55; color: color-mix(in srgb, var(--primary-foreground) 76%, transparent); }
 .home-method-band .home-text-link { border-color: color-mix(in srgb, var(--primary-foreground) 45%, transparent); color: var(--primary-foreground); }
-.home-method-media { position: relative; overflow: hidden; min-height: 34rem; }
+.home-method-media { position: relative; overflow: hidden; min-height: 20rem; }
 .home-method-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .24; filter: grayscale(.35); }
-.home-method-media ol { position: relative; z-index: 1; display: flex; height: 100%; flex-direction: column; justify-content: center; padding: clamp(2rem, 6vw, 5rem); }
-.home-method-media li { display: grid; grid-template-columns: 3rem 1fr; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--primary-foreground) 34%, transparent); padding-block: 1.15rem; font-family: "Sora Variable", sans-serif; font-size: clamp(1.25rem, 2.4vw, 2rem); }
+.home-method-media ol { position: relative; z-index: 1; display: flex; height: 100%; flex-direction: column; justify-content: center; padding: clamp(1.25rem, 2.8vw, 2rem); }
+.home-method-media li { display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--primary-foreground) 34%, transparent); padding-block: .55rem; font-family: "Sora Variable", sans-serif; font-size: clamp(1rem, 1.55vw, 1.4rem); }
 .home-method-media li span { font-family: "Manrope Variable", sans-serif; font-size: .65rem; font-weight: 700; }
 
 .home-news-band { padding-block: clamp(6rem, 10vw, 8rem); border-bottom: 1px solid var(--border); background: var(--background); }
@@ -493,7 +495,7 @@
   .home-solutions-image { height: 20rem; }
   .home-solution-column { min-height: 0; }
   .home-solution-column > p { min-height: 0; }
-  .home-method-media { min-height: 28rem; }
+  .home-method-media { min-height: 16rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
