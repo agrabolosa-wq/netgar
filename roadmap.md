@@ -28,6 +28,6 @@
 - [x] Verificar descarga por idioma, responsive y accesibilidad del bloque ISO 9001
 - [x] Rediseñar los bloques de requisitos de otros sistemas con mayor claridad y valor técnico
 
-- [ ] Rediseñar la Home con una estética luminosa, humana y editorial coherente con L’equip y Sostenibilitat
-- [ ] Incorporar hero B2B, carrusel fotográfico estrecho y accesos organizados a todas las páginas del menú
-- [ ] Verificar la nueva Home en catalán/castellano, escritorio/móvil y reduced motion
+- [x] Rediseñar la Home con una estética luminosa, humana y editorial coherente con L’equip y Sostenibilitat
+- [x] Incorporar hero B2B, carrusel fotográfico estrecho y accesos organizados a todas las páginas del menú
+- [x] Verificar la nueva Home en catalán/castellano, escritorio/móvil y reduced motion
