@@ -457,7 +457,7 @@
 .home-solutions-heading { display: grid; gap: 2rem; align-items: end; }
 .home-solutions-heading h2 { max-width: 50rem; font-size: clamp(2.4rem, 4.5vw, 4.5rem); font-weight: 520; line-height: 1.1; }
 .home-solutions-heading > p { max-width: 35rem; color: var(--muted-foreground); line-height: 1.75; }
-.home-solutions-image { height: min(38vw, 31rem); min-height: 20rem; margin-top: clamp(3.5rem, 7vw, 6.5rem); overflow: hidden; }
+.home-solutions-image { height: min(28vw, 23rem); min-height: 16rem; margin-top: clamp(3.5rem, 7vw, 6.5rem); overflow: hidden; }
 .home-solutions-image img { width: 100%; height: 100%; object-fit: cover; opacity: .84; filter: saturate(.7) contrast(.92); transition: opacity .7s, filter .7s, transform .9s; }
 .home-solutions-image:hover img { opacity: 1; filter: saturate(.92) contrast(1.02); transform: scale(1.01); }
 .home-solutions-columns { display: grid; margin-top: 1.5rem; border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
