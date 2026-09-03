@@ -456,7 +456,7 @@
 .home-solution-column nav svg { width: .9rem; height: .9rem; color: var(--primary); }
 .home-solution-consulting { background: var(--brand-soft); }
 
-.home-method-band { padding-block: clamp(6rem, 11vw, 10rem); background: var(--primary); color: var(--primary-foreground); }
+.home-method-band { padding-block: clamp(3.5rem, 5.5vw, 6rem); background: var(--primary); color: var(--primary-foreground); }
 .home-method-band .section-kicker, .home-method-band .home-band-number, .home-method-band .home-band-icon { color: var(--primary-foreground); }
 .home-method-band p { color: color-mix(in srgb, var(--primary-foreground) 76%, transparent); }
 .home-method-band .home-text-link { border-color: color-mix(in srgb, var(--primary-foreground) 45%, transparent); color: var(--primary-foreground); }
