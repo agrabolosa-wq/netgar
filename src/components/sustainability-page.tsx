@@ -12,8 +12,8 @@ import {
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
-import heroImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
-import purposeImage from "@/assets/netgar-sustainability-purpose.jpg.asset.json";
+import heroImage from "@/assets/netgar-sustainability-cleaning-hero.jpg";
+import purposeImage from "@/assets/netgar-sustainability-cleaning-purpose.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
 import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
@@ -87,7 +87,7 @@ export function SustainabilityPage() {
         </Reveal>
         <Reveal delay={120} className="md:col-span-4 lg:col-span-3 lg:col-start-10">
           <figure className="sustainability-hero-image">
-            <img src={heroImage.url} alt={lang === "ca" ? "Espai professional net amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional limpio con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} fetchPriority="high" />
+            <img src={heroImage} alt={lang === "ca" ? "Professional de Netgar netejant un espai de treball amb productes sostenibles i llum natural" : "Profesional de Netgar limpiando un espacio de trabajo con productos sostenibles y luz natural"} width={1024} height={1280} fetchPriority="high" />
             <span aria-hidden="true"><Leaf /></span>
           </figure>
         </Reveal>
@@ -130,7 +130,7 @@ export function SustainabilityPage() {
           <p className="purpose-copy mt-10">{copy(purpose)}</p>
         </Reveal>
         <Reveal delay={100} className="purpose-media">
-          <img src={purposeImage.url} alt={lang === "ca" ? "Espai lluminós i cuidat que integra neteja professional i entorn natural" : "Espacio luminoso y cuidado que integra limpieza profesional y entorno natural"} width={1536} height={768} loading="lazy" />
+          <img src={purposeImage} alt={lang === "ca" ? "Professional de Netgar fent una neteja sostenible en un espai corporatiu lluminós" : "Profesional de Netgar realizando una limpieza sostenible en un espacio corporativo luminoso"} width={1536} height={768} loading="lazy" />
         </Reveal>
       </div>
     </section>
