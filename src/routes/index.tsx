@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarCheck, ChevronLeft, ChevronRight, ClipboardList, HeartHandshake, Leaf, Newspaper, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, Newspaper, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
@@ -9,6 +9,7 @@ import heroImage from "@/assets/home-office-clean.jpg";
 import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
 import teamImage from "@/assets/netgar-history-growth-uniforme.jpg";
+import teamJoinImage from "@/assets/netgar-team-join-uniforme.jpg";
 import solutionsImage from "@/assets/netgar-lab-uniforme.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
