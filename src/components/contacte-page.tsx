@@ -131,10 +131,39 @@ export function ContactePage() {
   const [tab, setTab] = useState<"visita" | "consultoria">("visita");
   const [sent, setSent] = useState<string | null>(null);
 
-  const submit = (key: string) => (event: React.FormEvent) => {
+  const submit = (key: string) => (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const labels: Record<string, string> = {
+      nom: ca ? "Nom i cognoms" : "Nombre y apellidos",
+      empresa: ca ? "Empresa o entitat" : "Empresa o entidad",
+      email: "Email",
+      telefon: ca ? "Telèfon" : "Teléfono",
+      espai: ca ? "Tipus d'espai" : "Tipo de espacio",
+      poblacio: ca ? "Població" : "Población",
+      ambit: ca ? "Àmbit" : "Ámbito",
+      centres: ca ? "Nombre de centres" : "Número de centros",
+      area: ca ? "Àrea" : "Área",
+      disponibilitat: ca ? "Disponibilitat" : "Disponibilidad",
+      missatge: ca ? "Missatge" : "Mensaje",
+    };
+    const subjects: Record<string, string> = {
+      visita: ca ? "Sol·licitud de visita tècnica" : "Solicitud de visita técnica",
+      consultoria: ca ? "Sol·licitud de consultoria de neteja" : "Solicitud de consultoría de limpieza",
+      feina: ca ? "Candidatura espontània" : "Candidatura espontánea",
+    };
+    const lines: string[] = [];
+    for (const [name, value] of data.entries()) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      lines.push(`${labels[name] ?? name}: ${value.trim()}`);
+    }
+    const subject = `${subjects[key] ?? "Netgar"} — ${String(data.get("nom") ?? "")}`.trim();
+    const href = `mailto:agrabolosa@netgar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = href;
     setSent(key);
   };
+
 
   const privacy = (
     <span>
@@ -260,7 +289,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar visita" : "Solicitar visita"}<ArrowUpRight /></Button>
-                  {sent === "visita" && <p className="contact-sent" role="status">{ca ? "Rebut. Et contactem en 24 h laborables." : "Recibido. Te contactamos en 24 h laborables."}</p>}
+                  {sent === "visita" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
                 </div>
               </form>
             ) : (
@@ -287,7 +316,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight /></Button>
-                  {sent === "consultoria" && <p className="contact-sent" role="status">{ca ? "Rebut. Un consultor et respondrà aviat." : "Recibido. Un consultor te responderá pronto."}</p>}
+                  {sent === "consultoria" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
                 </div>
               </form>
             )}
@@ -369,7 +398,7 @@ export function ContactePage() {
             <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
             <div className="contact-form-footer">
               <Button variant="editorial" size="lg" type="submit">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Button>
-              {sent === "feina" && <p className="contact-sent" role="status">{ca ? "Gràcies. Hem rebut la teva candidatura." : "Gracias. Hemos recibido tu candidatura."}</p>}
+              {sent === "feina" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la candidatura cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la candidatura hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
             </div>
           </form>
         </Reveal>
