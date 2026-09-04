@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Leaf, Newspaper, ShieldCheck, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarCheck, ChevronLeft, ChevronRight, ClipboardList, HeartHandshake, Leaf, Newspaper, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
@@ -155,9 +155,13 @@ function HomePage() {
 
     <section className="home-contact-band">
       <AmbientDecor variant="c" />
-      <div className="home-shell relative z-10 grid gap-12 md:grid-cols-12 md:items-end">
-        <Reveal className="md:col-span-8"><span className="home-band-number">06</span><p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p><Users aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Parlem del teu espai." : "Hablemos de tu espacio."}</h2><p>{ca ? "Explica'ns què necessites. Visitarem les instal·lacions i prepararem una proposta ajustada a la realitat del servei." : "Cuéntanos qué necesitas. Visitaremos las instalaciones y prepararemos una propuesta ajustada a la realidad del servicio."}</p></Reveal>
-        <Reveal delay={100} className="md:col-span-4 md:flex md:justify-end"><Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowUpRight /></Link></Button></Reveal>
+      <div className="home-shell relative z-10">
+        <Reveal className="home-contact-heading"><div><span className="home-band-number">06</span><p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p></div><div><h2>{ca ? "Com podem ajudar-te?" : "¿Cómo podemos ayudarte?"}</h2><p>{ca ? "Tria el punt de partida i t’acompanyarem amb una resposta clara i personal." : "Elige el punto de partida y te acompañaremos con una respuesta clara y personal."}</p></div></Reveal>
+        <div className="home-contact-options">
+          <Reveal><Link to="/contacte" hash="sollicitud-visita" className="home-contact-option"><span>01</span><CalendarCheck aria-hidden="true"/><h3>{ca ? "Sol·licita una visita" : "Solicita una visita"}</h3><p>{ca ? "Analitzem el teu espai i preparem una proposta de neteja ajustada, sense compromís." : "Analizamos tu espacio y preparamos una propuesta de limpieza ajustada, sin compromiso."}</p><strong>{ca ? "Demanar visita tècnica" : "Pedir visita técnica"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
+          <Reveal delay={80}><Link to="/contacte" hash="consultoria" className="home-contact-option"><span>02</span><ClipboardList aria-hidden="true"/><h3>{ca ? "Servei de consultoria" : "Servicio de consultoría"}</h3><p>{ca ? "Auditem el servei actual, mesurem resultats i definim un pla de millora." : "Auditamos el servicio actual, medimos resultados y definimos un plan de mejora."}</p><strong>{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
+          <Reveal delay={160}><Link to="/contacte" hash="uneix-te" className="home-contact-option"><span>03</span><HeartHandshake aria-hidden="true"/><h3>{ca ? "Uneix-te a l’equip" : "Únete al equipo"}</h3><p>{ca ? "Descobreix un projecte estable que forma, escolta i reconeix les persones." : "Descubre un proyecto estable que forma, escucha y reconoce a las personas."}</p><strong>{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
+        </div>
       </div>
     </section>
   </div>;
