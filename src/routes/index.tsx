@@ -157,11 +157,20 @@ function HomePage() {
     <section className="home-contact-band">
       <AmbientDecor variant="c" />
       <div className="home-shell relative z-10">
-        <Reveal className="home-contact-heading"><div><span className="home-band-number">06</span><p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p></div><div><h2>{ca ? "Com podem ajudar-te?" : "¿Cómo podemos ayudarte?"}</h2><p>{ca ? "Tria el punt de partida i t’acompanyarem amb una resposta clara i personal." : "Elige el punto de partida y te acompañaremos con una respuesta clara y personal."}</p></div></Reveal>
-        <div className="home-contact-options">
-          <Reveal><Link to="/contacte" hash="sollicitud-visita" className="home-contact-option"><span>01</span><CalendarCheck aria-hidden="true"/><h3>{ca ? "Sol·licita una visita" : "Solicita una visita"}</h3><p>{ca ? "Analitzem el teu espai i preparem una proposta de neteja ajustada, sense compromís." : "Analizamos tu espacio y preparamos una propuesta de limpieza ajustada, sin compromiso."}</p><strong>{ca ? "Demanar visita tècnica" : "Pedir visita técnica"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
-          <Reveal delay={80}><Link to="/contacte" hash="consultoria" className="home-contact-option"><span>02</span><ClipboardList aria-hidden="true"/><h3>{ca ? "Servei de consultoria" : "Servicio de consultoría"}</h3><p>{ca ? "Auditem el servei actual, mesurem resultats i definim un pla de millora." : "Auditamos el servicio actual, medimos resultados y definimos un plan de mejora."}</p><strong>{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
-          <Reveal delay={160}><Link to="/contacte" hash="uneix-te" className="home-contact-option"><span>03</span><HeartHandshake aria-hidden="true"/><h3>{ca ? "Uneix-te a l’equip" : "Únete al equipo"}</h3><p>{ca ? "Descobreix un projecte estable que forma, escolta i reconeix les persones." : "Descubre un proyecto estable que forma, escucha y reconoce a las personas."}</p><strong>{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight aria-hidden="true"/></strong></Link></Reveal>
+        <div className="home-contact-closing">
+          <Reveal className="home-contact-closing-media">
+            <img src={teamJoinImage} alt={ca ? "Equip Netgar preparat per atendre" : "Equipo Netgar preparado para atender"} width={1600} height={1072} loading="lazy" />
+          </Reveal>
+          <Reveal delay={100} className="home-contact-closing-copy">
+            <span className="home-band-number">06</span>
+            <p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p>
+            <h2>{ca ? "T’escoltem." : "Te escuchamos."}</h2>
+            <p className="home-contact-closing-lead">{ca ? "Necessites un servei de neteja o vols formar part d’un equip que valora l’ofici?" : "¿Necesitas un servicio de limpieza o quieres formar parte de un equipo que valora el oficio?"}</p>
+            <div className="home-contact-closing-actions">
+              <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
+              <EditorialLink to="/contacte" hash="uneix-te" ca={ca}>{ca ? "Treballa amb nosaltres" : "Trabaja con nosotros"}</EditorialLink>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
