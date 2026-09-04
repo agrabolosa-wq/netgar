@@ -13,7 +13,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-cleaning-hero-morado.jpg";
-import purposeImage from "@/assets/netgar-sustainability-cleaning-purpose-morado.jpg";
+import purposeImage from "@/assets/netgar-sustainability-purpose-facility.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
 import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
