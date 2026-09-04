@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, Newspaper, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Leaf, Newspaper, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
