@@ -289,7 +289,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar visita" : "Solicitar visita"}<ArrowUpRight /></Button>
-                  {sent === "visita" && <p className="contact-sent" role="status">{ca ? "Rebut. Et contactem en 24 h laborables." : "Recibido. Te contactamos en 24 h laborables."}</p>}
+                  {sent === "visita" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
                 </div>
               </form>
             ) : (
@@ -316,7 +316,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight /></Button>
-                  {sent === "consultoria" && <p className="contact-sent" role="status">{ca ? "Rebut. Un consultor et respondrà aviat." : "Recibido. Un consultor te responderá pronto."}</p>}
+                  {sent === "consultoria" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
                 </div>
               </form>
             )}
@@ -398,7 +398,7 @@ export function ContactePage() {
             <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
             <div className="contact-form-footer">
               <Button variant="editorial" size="lg" type="submit">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Button>
-              {sent === "feina" && <p className="contact-sent" role="status">{ca ? "Gràcies. Hem rebut la teva candidatura." : "Gracias. Hemos recibido tu candidatura."}</p>}
+              {sent === "feina" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la candidatura cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la candidatura hacia agrabolosa@netgar.com. Envíala para completarla."}</p>}
             </div>
           </form>
         </Reveal>
