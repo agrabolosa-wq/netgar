@@ -72,8 +72,8 @@ function ImageSequence({ ca }: { ca: boolean }) {
   </section>;
 }
 
-function EditorialLink({ to, children, ca }: { to: "/qui-som" | "/solucions" | "/consultoria" | "/sostenibilitat" | "/metode-netgar" | "/actualitat" | "/contacte"; children: React.ReactNode; ca: boolean }) {
-  return <Link to={to} className="home-text-link group">{children}<ArrowUpRight aria-label={ca ? "Obrir pàgina" : "Abrir página"} /></Link>;
+function EditorialLink({ to, hash, children, ca }: { to: "/qui-som" | "/solucions" | "/consultoria" | "/sostenibilitat" | "/metode-netgar" | "/actualitat" | "/contacte"; hash?: string; children: React.ReactNode; ca: boolean }) {
+  return <Link to={to} hash={hash} className="home-text-link group">{children}<ArrowUpRight aria-label={ca ? "Obrir pàgina" : "Abrir página"} /></Link>;
 }
 
 function HomePage() {
