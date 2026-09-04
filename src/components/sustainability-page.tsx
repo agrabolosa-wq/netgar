@@ -13,7 +13,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-cleaning-hero-morado.jpg";
-import purposeImage from "@/assets/netgar-sustainability-cleaning-purpose-morado.jpg";
+import purposeImage from "@/assets/netgar-sustainability-purpose-facility.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
 import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
@@ -130,7 +130,7 @@ export function SustainabilityPage() {
           <p className="purpose-copy mt-10">{copy(purpose)}</p>
         </Reveal>
         <Reveal delay={100} className="purpose-media">
-          <img src={purposeImage} alt={lang === "ca" ? "Professional de Netgar fent una neteja sostenible en un espai corporatiu lluminós" : "Profesional de Netgar realizando una limpieza sostenible en un espacio corporativo luminoso"} width={1536} height={768} loading="lazy" />
+          <img src={purposeImage} alt={lang === "ca" ? "Instal·lació neta i lluminosa amb llum natural, plantes i una professional de Netgar fent una neteja sostenible" : "Instalación limpia y luminosa con luz natural, plantas y una profesional de Netgar realizando una limpieza sostenible"} width={1536} height={768} loading="lazy" />
         </Reveal>
       </div>
     </section>
