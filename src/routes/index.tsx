@@ -73,7 +73,10 @@ function ImageSequence({ ca }: { ca: boolean }) {
 }
 
 function EditorialLink({ to, hash, children, ca }: { to: "/qui-som" | "/solucions" | "/consultoria" | "/sostenibilitat" | "/metode-netgar" | "/actualitat" | "/contacte"; hash?: string; children: React.ReactNode; ca: boolean }) {
-  return <Link to={to} hash={hash} className="home-text-link group">{children}<ArrowUpRight aria-label={ca ? "Obrir pàgina" : "Abrir página"} /></Link>;
+  const label = ca ? "Obrir pàgina" : "Abrir página";
+  const content = <>{children}<ArrowUpRight aria-label={label} /></>;
+  if (hash) return <Link to={to} hash={hash} className="home-text-link group">{content}</Link>;
+  return <Link to={to} className="home-text-link group">{content}</Link>;
 }
 
 function HomePage() {
