@@ -131,10 +131,39 @@ export function ContactePage() {
   const [tab, setTab] = useState<"visita" | "consultoria">("visita");
   const [sent, setSent] = useState<string | null>(null);
 
-  const submit = (key: string) => (event: React.FormEvent) => {
+  const submit = (key: string) => (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const labels: Record<string, string> = {
+      nom: ca ? "Nom i cognoms" : "Nombre y apellidos",
+      empresa: ca ? "Empresa o entitat" : "Empresa o entidad",
+      email: "Email",
+      telefon: ca ? "Telèfon" : "Teléfono",
+      espai: ca ? "Tipus d'espai" : "Tipo de espacio",
+      poblacio: ca ? "Població" : "Población",
+      ambit: ca ? "Àmbit" : "Ámbito",
+      centres: ca ? "Nombre de centres" : "Número de centros",
+      area: ca ? "Àrea" : "Área",
+      disponibilitat: ca ? "Disponibilitat" : "Disponibilidad",
+      missatge: ca ? "Missatge" : "Mensaje",
+    };
+    const subjects: Record<string, string> = {
+      visita: ca ? "Sol·licitud de visita tècnica" : "Solicitud de visita técnica",
+      consultoria: ca ? "Sol·licitud de consultoria de neteja" : "Solicitud de consultoría de limpieza",
+      feina: ca ? "Candidatura espontània" : "Candidatura espontánea",
+    };
+    const lines: string[] = [];
+    for (const [name, value] of data.entries()) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      lines.push(`${labels[name] ?? name}: ${value.trim()}`);
+    }
+    const subject = `${subjects[key] ?? "Netgar"} — ${String(data.get("nom") ?? "")}`.trim();
+    const href = `mailto:agrabolosa@netgar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = href;
     setSent(key);
   };
+
 
   const privacy = (
     <span>
