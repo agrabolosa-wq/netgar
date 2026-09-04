@@ -4,8 +4,8 @@ import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
-import historyGrowth from "@/assets/netgar-history-growth-uniforme.jpg";
-import visionImage from "@/assets/netgar-vision-uniforme.jpg";
+import historyGrowth from "@/assets/netgar-history-growth-uniforme-mujer-morado.jpg";
+import visionImage from "@/assets/netgar-vision-uniforme-mujer-morado.jpg";
 
 type Bilingual = Record<Language, string>;
 
