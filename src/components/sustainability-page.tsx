@@ -130,7 +130,7 @@ export function SustainabilityPage() {
           <p className="purpose-copy mt-10">{copy(purpose)}</p>
         </Reveal>
         <Reveal delay={100} className="purpose-media">
-          <img src={purposeImage} alt={lang === "ca" ? "Professional de Netgar fent una neteja sostenible en un espai corporatiu lluminós" : "Profesional de Netgar realizando una limpieza sostenible en un espacio corporativo luminoso"} width={1536} height={768} loading="lazy" />
+          <img src={purposeImage} alt={lang === "ca" ? "Instal·lació neta i lluminosa amb llum natural, plantes i una professional de Netgar fent una neteja sostenible" : "Instalación limpia y luminosa con luz natural, plantas y una profesional de Netgar realizando una limpieza sostenible"} width={1536} height={768} loading="lazy" />
         </Reveal>
       </div>
     </section>
