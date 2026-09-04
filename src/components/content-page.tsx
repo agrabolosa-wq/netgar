@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, t, type Language } from "@/lib/i18n";
 import { useState } from "react";
-import lab from "@/assets/netgar-lab-uniforme-mujer-morado.jpg";
+import lab from "@/assets/netgar-lab-mujer-lis.jpg";
 import food from "@/assets/netgar-food-uniforme.jpg";
 import green from "@/assets/netgar-sustainability.jpg.asset.json";
 

@@ -22,7 +22,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-contact-hero.jpg";
-import joinImage from "@/assets/netgar-team-join-uniforme-mujer-morado.jpg";
+import joinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
 
 type Bilingual = Record<Language, string>;
 

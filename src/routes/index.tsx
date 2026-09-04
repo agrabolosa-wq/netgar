@@ -8,9 +8,9 @@ import { useLanguage } from "@/lib/i18n";
 import heroImage from "@/assets/home-office-clean.jpg";
 import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
-import teamImage from "@/assets/netgar-history-growth-uniforme-mujer-morado.jpg";
-import teamJoinImage from "@/assets/netgar-team-join-uniforme-mujer-morado.jpg";
-import solutionsImage from "@/assets/netgar-lab-uniforme-mujer-morado.jpg";
+import teamImage from "@/assets/netgar-history-growth-mujer-lis.jpg";
+import teamJoinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
+import solutionsImage from "@/assets/netgar-lab-mujer-lis.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
 
