@@ -20,6 +20,10 @@ import { Route as PrivacitatRouteImport } from './routes/privacitat'
 import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
+import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.equipaments-publics'
+import { Route as SectorsEstablimentsRouteImport } from './routes/sectors.establiments'
+import { Route as SectorsIndustriesRouteImport } from './routes/sectors.industries'
+import { Route as SectorsOficinesRouteImport } from './routes/sectors.oficines'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +80,27 @@ const SostenibilitatRoute = SostenibilitatRouteImport.update({
   path: '/sostenibilitat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectorsEquipamentsPublicsRoute =
+  SectorsEquipamentsPublicsRouteImport.update({
+    id: '/sectors/equipaments-publics',
+    path: '/sectors/equipaments-publics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SectorsEstablimentsRoute = SectorsEstablimentsRouteImport.update({
+  id: '/sectors/establiments',
+  path: '/sectors/establiments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsIndustriesRoute = SectorsIndustriesRouteImport.update({
+  id: '/sectors/industries',
+  path: '/sectors/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsOficinesRoute = SectorsOficinesRouteImport.update({
+  id: '/sectors/oficines',
+  path: '/sectors/oficines',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +114,10 @@ export interface FileRoutesByFullPath {
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
+  '/sectors/establiments': typeof SectorsEstablimentsRoute
+  '/sectors/industries': typeof SectorsIndustriesRoute
+  '/sectors/oficines': typeof SectorsOficinesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +131,10 @@ export interface FileRoutesByTo {
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
+  '/sectors/establiments': typeof SectorsEstablimentsRoute
+  '/sectors/industries': typeof SectorsIndustriesRoute
+  '/sectors/oficines': typeof SectorsOficinesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +149,10 @@ export interface FileRoutesById {
   '/qui-som': typeof QuiSomRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
+  '/sectors/establiments': typeof SectorsEstablimentsRoute
+  '/sectors/industries': typeof SectorsIndustriesRoute
+  '/sectors/oficines': typeof SectorsOficinesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +168,10 @@ export interface FileRouteTypes {
     | '/qui-som'
     | '/solucions'
     | '/sostenibilitat'
+    | '/sectors/equipaments-publics'
+    | '/sectors/establiments'
+    | '/sectors/industries'
+    | '/sectors/oficines'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +185,10 @@ export interface FileRouteTypes {
     | '/qui-som'
     | '/solucions'
     | '/sostenibilitat'
+    | '/sectors/equipaments-publics'
+    | '/sectors/establiments'
+    | '/sectors/industries'
+    | '/sectors/oficines'
   id:
     | '__root__'
     | '/'
@@ -157,6 +202,10 @@ export interface FileRouteTypes {
     | '/qui-som'
     | '/solucions'
     | '/sostenibilitat'
+    | '/sectors/equipaments-publics'
+    | '/sectors/establiments'
+    | '/sectors/industries'
+    | '/sectors/oficines'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +220,10 @@ export interface RootRouteChildren {
   QuiSomRoute: typeof QuiSomRoute
   SolucionsRoute: typeof SolucionsRoute
   SostenibilitatRoute: typeof SostenibilitatRoute
+  SectorsEquipamentsPublicsRoute: typeof SectorsEquipamentsPublicsRoute
+  SectorsEstablimentsRoute: typeof SectorsEstablimentsRoute
+  SectorsIndustriesRoute: typeof SectorsIndustriesRoute
+  SectorsOficinesRoute: typeof SectorsOficinesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +305,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SostenibilitatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sectors/equipaments-publics': {
+      id: '/sectors/equipaments-publics'
+      path: '/sectors/equipaments-publics'
+      fullPath: '/sectors/equipaments-publics'
+      preLoaderRoute: typeof SectorsEquipamentsPublicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/establiments': {
+      id: '/sectors/establiments'
+      path: '/sectors/establiments'
+      fullPath: '/sectors/establiments'
+      preLoaderRoute: typeof SectorsEstablimentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/industries': {
+      id: '/sectors/industries'
+      path: '/sectors/industries'
+      fullPath: '/sectors/industries'
+      preLoaderRoute: typeof SectorsIndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors/oficines': {
+      id: '/sectors/oficines'
+      path: '/sectors/oficines'
+      fullPath: '/sectors/oficines'
+      preLoaderRoute: typeof SectorsOficinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +348,10 @@ const rootRouteChildren: RootRouteChildren = {
   QuiSomRoute: QuiSomRoute,
   SolucionsRoute: SolucionsRoute,
   SostenibilitatRoute: SostenibilitatRoute,
+  SectorsEquipamentsPublicsRoute: SectorsEquipamentsPublicsRoute,
+  SectorsEstablimentsRoute: SectorsEstablimentsRoute,
+  SectorsIndustriesRoute: SectorsIndustriesRoute,
+  SectorsOficinesRoute: SectorsOficinesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
