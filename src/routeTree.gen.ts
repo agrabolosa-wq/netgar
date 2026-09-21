@@ -24,6 +24,11 @@ import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.
 import { Route as SectorsEstablimentsRouteImport } from './routes/sectors.establiments'
 import { Route as SectorsIndustriesRouteImport } from './routes/sectors.industries'
 import { Route as SectorsOficinesRouteImport } from './routes/sectors.oficines'
+import { Route as ServeisEspaisConfinatsRouteImport } from './routes/serveis.espais-confinats'
+import { Route as ServeisMaquinariaRouteImport } from './routes/serveis.maquinaria'
+import { Route as ServeisPlaquesSolarsRouteImport } from './routes/serveis.plaques-solars'
+import { Route as ServeisSalesBlanquesRouteImport } from './routes/serveis.sales-blanques'
+import { Route as ServeisTreballsAlturaRouteImport } from './routes/serveis.treballs-altura'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -101,6 +106,31 @@ const SectorsOficinesRoute = SectorsOficinesRouteImport.update({
   path: '/sectors/oficines',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServeisEspaisConfinatsRoute = ServeisEspaisConfinatsRouteImport.update({
+  id: '/serveis/espais-confinats',
+  path: '/serveis/espais-confinats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeisMaquinariaRoute = ServeisMaquinariaRouteImport.update({
+  id: '/serveis/maquinaria',
+  path: '/serveis/maquinaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeisPlaquesSolarsRoute = ServeisPlaquesSolarsRouteImport.update({
+  id: '/serveis/plaques-solars',
+  path: '/serveis/plaques-solars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeisSalesBlanquesRoute = ServeisSalesBlanquesRouteImport.update({
+  id: '/serveis/sales-blanques',
+  path: '/serveis/sales-blanques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeisTreballsAlturaRoute = ServeisTreballsAlturaRouteImport.update({
+  id: '/serveis/treballs-altura',
+  path: '/serveis/treballs-altura',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -118,6 +148,11 @@ export interface FileRoutesByFullPath {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
+  '/serveis/maquinaria': typeof ServeisMaquinariaRoute
+  '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
+  '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
+  '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -135,6 +170,11 @@ export interface FileRoutesByTo {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
+  '/serveis/maquinaria': typeof ServeisMaquinariaRoute
+  '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
+  '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
+  '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -153,6 +193,11 @@ export interface FileRoutesById {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
+  '/serveis/maquinaria': typeof ServeisMaquinariaRoute
+  '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
+  '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
+  '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -172,6 +217,11 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/espais-confinats'
+    | '/serveis/maquinaria'
+    | '/serveis/plaques-solars'
+    | '/serveis/sales-blanques'
+    | '/serveis/treballs-altura'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -189,6 +239,11 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/espais-confinats'
+    | '/serveis/maquinaria'
+    | '/serveis/plaques-solars'
+    | '/serveis/sales-blanques'
+    | '/serveis/treballs-altura'
   id:
     | '__root__'
     | '/'
@@ -206,6 +261,11 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/espais-confinats'
+    | '/serveis/maquinaria'
+    | '/serveis/plaques-solars'
+    | '/serveis/sales-blanques'
+    | '/serveis/treballs-altura'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -224,6 +284,11 @@ export interface RootRouteChildren {
   SectorsEstablimentsRoute: typeof SectorsEstablimentsRoute
   SectorsIndustriesRoute: typeof SectorsIndustriesRoute
   SectorsOficinesRoute: typeof SectorsOficinesRoute
+  ServeisEspaisConfinatsRoute: typeof ServeisEspaisConfinatsRoute
+  ServeisMaquinariaRoute: typeof ServeisMaquinariaRoute
+  ServeisPlaquesSolarsRoute: typeof ServeisPlaquesSolarsRoute
+  ServeisSalesBlanquesRoute: typeof ServeisSalesBlanquesRoute
+  ServeisTreballsAlturaRoute: typeof ServeisTreballsAlturaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -333,6 +398,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsOficinesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/serveis/espais-confinats': {
+      id: '/serveis/espais-confinats'
+      path: '/serveis/espais-confinats'
+      fullPath: '/serveis/espais-confinats'
+      preLoaderRoute: typeof ServeisEspaisConfinatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveis/maquinaria': {
+      id: '/serveis/maquinaria'
+      path: '/serveis/maquinaria'
+      fullPath: '/serveis/maquinaria'
+      preLoaderRoute: typeof ServeisMaquinariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveis/plaques-solars': {
+      id: '/serveis/plaques-solars'
+      path: '/serveis/plaques-solars'
+      fullPath: '/serveis/plaques-solars'
+      preLoaderRoute: typeof ServeisPlaquesSolarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveis/sales-blanques': {
+      id: '/serveis/sales-blanques'
+      path: '/serveis/sales-blanques'
+      fullPath: '/serveis/sales-blanques'
+      preLoaderRoute: typeof ServeisSalesBlanquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveis/treballs-altura': {
+      id: '/serveis/treballs-altura'
+      path: '/serveis/treballs-altura'
+      fullPath: '/serveis/treballs-altura'
+      preLoaderRoute: typeof ServeisTreballsAlturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -352,6 +452,11 @@ const rootRouteChildren: RootRouteChildren = {
   SectorsEstablimentsRoute: SectorsEstablimentsRoute,
   SectorsIndustriesRoute: SectorsIndustriesRoute,
   SectorsOficinesRoute: SectorsOficinesRoute,
+  ServeisEspaisConfinatsRoute: ServeisEspaisConfinatsRoute,
+  ServeisMaquinariaRoute: ServeisMaquinariaRoute,
+  ServeisPlaquesSolarsRoute: ServeisPlaquesSolarsRoute,
+  ServeisSalesBlanquesRoute: ServeisSalesBlanquesRoute,
+  ServeisTreballsAlturaRoute: ServeisTreballsAlturaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
