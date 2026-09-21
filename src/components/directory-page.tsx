@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
@@ -7,7 +7,7 @@ import { useLanguage, t, type Language } from "@/lib/i18n";
 
 type B = Record<Language, string>;
 
-export type DirectoryEntry = { to: string; title: B; text: B; image: string };
+export type DirectoryEntry = { to: NonNullable<LinkProps["to"]>; title: B; text: B; image: string };
 
 export function DirectoryPage({ kicker, title, intro, entries }: { kicker: B; title: B; intro: B; entries: DirectoryEntry[] }) {
   const { lang } = useLanguage();
