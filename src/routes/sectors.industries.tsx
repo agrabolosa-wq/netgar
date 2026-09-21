@@ -16,8 +16,7 @@ const DATA: SpecializedPageData = {
   ],
   includes: [
     { title: { ca: "Naus i zones de producció", es: "Naves y zonas de producción" }, text: { ca: "Terres, estructures, canalitzacions i perímetre de màquines amb productes compatibles amb cada superfície.", es: "Suelos, estructuras, canalizaciones y perímetro de máquinas con productos compatibles con cada superficie." } },
-    { title: { ca: "Neteja tècnica de maquinària", es: "Limpieza técnica de maquinaria" }, text: { ack: "", ca: "Desengreixat i neteja de equips amb bloqueig i etiquetatge acordat amb el teu equip de manteniment.", es: "Desengrase y limpieza de equipos con bloqueo y etiquetado acordado con tu equipo de mantenimiento." } as never,
-    },
+    { title: { ca: "Neteja tècnica de maquinària", es: "Limpieza técnica de maquinaria" }, text: { ca: "Desengreixat i neteja d'equips amb bloqueig i etiquetatge acordat amb el teu equip de manteniment.", es: "Desengrase y limpieza de equipos con bloqueo y etiquetado acordado con tu equipo de mantenimiento." } },
     { title: { ca: "Magatzems i logística", es: "Almacenes y logística" }, text: { ca: "Passadissos, molls de càrrega, prestatgeries i zones de pas amb maquinària fregadora-aspiradora.", es: "Pasillos, muelles de carga, estanterías y zonas de paso con maquinaria fregadora-aspiradora." } },
     { title: { ca: "Àrees socials i vestidors", es: "Áreas sociales y vestuarios" }, text: { ca: "Menjadors, lavabos i vestidors amb desinfecció diària i control de consumibles.", es: "Comedores, aseos y vestuarios con desinfección diaria y control de consumibles." } },
     { title: { ca: "Aturades i grans neteges", es: "Paradas y grandes limpiezas" }, text: { ca: "Equips reforçats per a aturades tècniques, canvis de format o posades en marxa.", es: "Equipos reforzados para paradas técnicas, cambios de formato o puestas en marcha." } },
