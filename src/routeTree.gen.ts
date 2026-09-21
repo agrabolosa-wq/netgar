@@ -20,10 +20,12 @@ import { Route as PrivacitatRouteImport } from './routes/privacitat'
 import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
+import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.equipaments-publics'
 import { Route as SectorsEstablimentsRouteImport } from './routes/sectors.establiments'
 import { Route as SectorsIndustriesRouteImport } from './routes/sectors.industries'
 import { Route as SectorsOficinesRouteImport } from './routes/sectors.oficines'
+import { Route as ServeisIndexRouteImport } from './routes/serveis.index'
 import { Route as ServeisEspaisConfinatsRouteImport } from './routes/serveis.espais-confinats'
 import { Route as ServeisMaquinariaRouteImport } from './routes/serveis.maquinaria'
 import { Route as ServeisPlaquesSolarsRouteImport } from './routes/serveis.plaques-solars'
@@ -85,6 +87,11 @@ const SostenibilitatRoute = SostenibilitatRouteImport.update({
   path: '/sostenibilitat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectorsIndexRoute = SectorsIndexRouteImport.update({
+  id: '/sectors/',
+  path: '/sectors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SectorsEquipamentsPublicsRoute =
   SectorsEquipamentsPublicsRouteImport.update({
     id: '/sectors/equipaments-publics',
@@ -104,6 +111,11 @@ const SectorsIndustriesRoute = SectorsIndustriesRouteImport.update({
 const SectorsOficinesRoute = SectorsOficinesRouteImport.update({
   id: '/sectors/oficines',
   path: '/sectors/oficines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeisIndexRoute = ServeisIndexRouteImport.update({
+  id: '/serveis/',
+  path: '/serveis/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServeisEspaisConfinatsRoute = ServeisEspaisConfinatsRouteImport.update({
@@ -153,6 +165,8 @@ export interface FileRoutesByFullPath {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/sectors/': typeof SectorsIndexRoute
+  '/serveis/': typeof ServeisIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -175,6 +189,8 @@ export interface FileRoutesByTo {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/sectors': typeof SectorsIndexRoute
+  '/serveis': typeof ServeisIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -198,6 +214,8 @@ export interface FileRoutesById {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/sectors/': typeof SectorsIndexRoute
+  '/serveis/': typeof ServeisIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -222,6 +240,8 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/sectors/'
+    | '/serveis/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -244,6 +264,8 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/sectors'
+    | '/serveis'
   id:
     | '__root__'
     | '/'
@@ -266,6 +288,8 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/sectors/'
+    | '/serveis/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -289,6 +313,8 @@ export interface RootRouteChildren {
   ServeisPlaquesSolarsRoute: typeof ServeisPlaquesSolarsRoute
   ServeisSalesBlanquesRoute: typeof ServeisSalesBlanquesRoute
   ServeisTreballsAlturaRoute: typeof ServeisTreballsAlturaRoute
+  SectorsIndexRoute: typeof SectorsIndexRoute
+  ServeisIndexRoute: typeof ServeisIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -370,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SostenibilitatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sectors/': {
+      id: '/sectors/'
+      path: '/sectors'
+      fullPath: '/sectors/'
+      preLoaderRoute: typeof SectorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sectors/equipaments-publics': {
       id: '/sectors/equipaments-publics'
       path: '/sectors/equipaments-publics'
@@ -396,6 +429,13 @@ declare module '@tanstack/react-router' {
       path: '/sectors/oficines'
       fullPath: '/sectors/oficines'
       preLoaderRoute: typeof SectorsOficinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveis/': {
+      id: '/serveis/'
+      path: '/serveis'
+      fullPath: '/serveis/'
+      preLoaderRoute: typeof ServeisIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/serveis/espais-confinats': {
@@ -457,6 +497,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServeisPlaquesSolarsRoute: ServeisPlaquesSolarsRoute,
   ServeisSalesBlanquesRoute: ServeisSalesBlanquesRoute,
   ServeisTreballsAlturaRoute: ServeisTreballsAlturaRoute,
+  SectorsIndexRoute: SectorsIndexRoute,
+  ServeisIndexRoute: ServeisIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
