@@ -32,16 +32,17 @@ const DATA: SpecializedPageData = {
 };
 
 export const Route = createFileRoute("/serveis/maquinaria")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Neteja amb maquinària especialitzada | Netgar" },
       { name: "description", content: "Fregadores industrials, hidropressió, aspiració, vapor i tractament de paviments per a grans superfícies a Girona." },
       { property: "og:title", content: "Neteja amb maquinària especialitzada | Netgar" },
       { property: "og:description", content: "Grans superfícies netejades amb maquinària pròpia, operadors formats i manteniment programat." },
-      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis/maquinaria" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/serveis/maquinaria" }],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis/maquinaria" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

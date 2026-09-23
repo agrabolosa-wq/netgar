@@ -18,6 +18,7 @@ import { Route as MetodeNetgarRouteImport } from './routes/metode-netgar'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PrivacitatRouteImport } from './routes/privacitat'
 import { Route as QuiSomRouteImport } from './routes/qui-som'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
@@ -75,6 +76,11 @@ const PrivacitatRoute = PrivacitatRouteImport.update({
 const QuiSomRoute = QuiSomRouteImport.update({
   id: '/qui-som',
   path: '/qui-som',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucionsRoute = SolucionsRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
   '/qui-som': typeof QuiSomRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
+    | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
     | '/sectors/equipaments-publics'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
+    | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
     | '/sectors/equipaments-publics'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/politica-cookies'
     | '/privacitat'
     | '/qui-som'
+    | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
     | '/sectors/equipaments-publics'
@@ -302,6 +314,7 @@ export interface RootRouteChildren {
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PrivacitatRoute: typeof PrivacitatRoute
   QuiSomRoute: typeof QuiSomRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolucionsRoute: typeof SolucionsRoute
   SostenibilitatRoute: typeof SostenibilitatRoute
   SectorsEquipamentsPublicsRoute: typeof SectorsEquipamentsPublicsRoute
@@ -380,6 +393,13 @@ declare module '@tanstack/react-router' {
       path: '/qui-som'
       fullPath: '/qui-som'
       preLoaderRoute: typeof QuiSomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucions': {
@@ -486,6 +506,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PrivacitatRoute: PrivacitatRoute,
   QuiSomRoute: QuiSomRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolucionsRoute: SolucionsRoute,
   SostenibilitatRoute: SostenibilitatRoute,
   SectorsEquipamentsPublicsRoute: SectorsEquipamentsPublicsRoute,

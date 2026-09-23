@@ -32,16 +32,17 @@ const DATA: SpecializedPageData = {
 };
 
 export const Route = createFileRoute("/serveis/espais-confinats")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Neteja d'espais confinats: dipòsits i sitges | Netgar" },
       { name: "description", content: "Neteja tècnica d'espais confinats amb permís d'entrada, mesurament atmosfèric, vigilància exterior i gestió de residus." },
       { property: "og:title", content: "Neteja d'espais confinats | Netgar" },
       { property: "og:description", content: "Dipòsits, sitges, fosses i conduccions amb procediment escrit i acta d'intervenció." },
-      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis/espais-confinats" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/serveis/espais-confinats" }],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis/espais-confinats" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });
