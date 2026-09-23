@@ -86,6 +86,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Netgar",
+          description:
+            "Empresa de neteja professional i consultoria d'higiene industrial amb seu a Olot, Girona.",
+          url: "https://netgar-clean-control.lovable.app",
+          telephone: "+34972266129",
+          email: "netgar@netgar.com",
+          image: "https://netgar-clean-control.lovable.app/favicon.png",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "C/ Terrassa 31",
+            postalCode: "17800",
+            addressLocality: "Olot",
+            addressRegion: "Girona",
+            addressCountry: "ES",
+          },
+          areaServed: ["Girona", "Catalunya"],
+          sameAs: [
+            "https://es.linkedin.com/company/netgar",
+            "https://www.instagram.com/netgar_oficial/",
+          ],
+        }),
+      },
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -102,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ca">
       <head>
         <HeadContent />
       </head>
