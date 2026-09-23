@@ -895,3 +895,31 @@
   .contact-path:hover, .contact-value:hover { transform: none; }
   .contact-hero-media:hover img, .contact-join-media:hover img { transform: none; }
 }
+
+/* --- Mobile polish ---------------------------------------------------- */
+@media (max-width: 767px) {
+  h1, h2, h3, .hero-line, .home-opening h1 { overflow-wrap: break-word; hyphens: auto; }
+  .home-opening, .home-opening-content { min-height: 38rem; }
+  .home-opening-content { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .home-opening-actions { gap: .9rem; width: 100%; }
+  .home-opening-actions > * { width: 100%; justify-content: center; }
+  .home-contact-closing-actions > * { width: 100%; justify-content: center; }
+
+  .category-bar { flex-wrap: wrap; overflow: visible; width: 100%; justify-content: flex-start; border-radius: 1.25rem; }
+  .category-pill { flex: 0 1 auto; min-height: 2.75rem; }
+
+  .form-field { font-size: 1rem; padding-block: .95rem; }
+  .contact-form-footer { gap: .9rem; }
+  .contact-form-footer > button, .contact-form-footer > * { width: 100%; justify-content: center; text-align: center; }
+  .contact-hero-media { aspect-ratio: 4 / 3; }
+  .contact-path { padding: 1.5rem; }
+
+  .method-links > a { min-height: 0; grid-template-columns: auto 1fr; padding: 1.35rem; }
+  .method-links > a > svg:last-child { display: none; }
+  .method-links small { margin-bottom: 1rem; }
+  .method-iso-mark { grid-template-columns: 4.5rem 1fr; }
+
+  .iso-copy p:not(.section-kicker), .purpose-copy { font-size: 1rem; }
+  .environment-item p, .home-contact-closing-lead { font-size: .98rem; }
+  .page-cta { padding-block: 2.5rem; }
+}
