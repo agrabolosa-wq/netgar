@@ -923,3 +923,26 @@
   .environment-item p, .home-contact-closing-lead { font-size: .98rem; }
   .page-cta { padding-block: 2.5rem; }
 }
+
+/* --- Mobile compact: everything a bit smaller ------------------------- */
+@media (max-width: 767px) {
+  html { font-size: 90%; }
+
+  h1, .hero-line { line-height: 1.12; }
+  section, [class*="-section"] { scroll-margin-top: 4.5rem; }
+
+  .home-opening, .home-opening-content { min-height: 32rem; }
+  .home-opening-content { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+
+  .home-band { padding-block: 2.5rem; }
+  .home-band-number { margin-bottom: .6rem; }
+
+  .home-solutions-image { width: min(72vw, 17rem); }
+
+  .page-hero, .contact-hero, .content-hero { padding-block: 2.5rem; }
+  .contact-path { padding: 1.2rem; }
+  .form-field { padding-block: .8rem; }
+
+  .site-footer { padding-block: 2.5rem; }
+  .cookie-banner { padding: 1rem; }
+}
