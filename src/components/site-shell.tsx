@@ -19,6 +19,12 @@ export function Header() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [open]);
   return <header className="sticky top-0 z-50 border-b border-border/60 bg-background/95 transition-colors duration-500">
     <div className={`home-shell flex items-center justify-between gap-5 transition-[height] duration-500 ease-out ${compact ? "h-[68px]" : "h-[78px]"}`}>
       <Link to="/" aria-label="Netgar — inici" className="shrink-0"><img src={logo.url} alt="Netgar, neteja professional" className={`w-auto transition-[height] duration-500 ease-out ${compact ? "h-11" : "h-[50px]"}`} /></Link>
