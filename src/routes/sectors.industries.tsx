@@ -32,16 +32,17 @@ const DATA: SpecializedPageData = {
 };
 
 export const Route = createFileRoute("/sectors/industries")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Neteja industrial per a indústries | Netgar" },
       { name: "description", content: "Neteja industrial a Olot i Girona: plantes de producció, magatzems, maquinària i aturades tècniques amb protocols certificats." },
       { property: "og:title", content: "Neteja industrial per a indústries | Netgar" },
       { property: "og:description", content: "Protocols escrits, torns adaptats i registres auditables per a plantes de producció i magatzems." },
-      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/sectors/industries" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/sectors/industries" }],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/sectors/industries" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

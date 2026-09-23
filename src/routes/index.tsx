@@ -15,6 +15,7 @@ import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.ass
 import methodImage from "@/assets/netgar-method-quality.jpg";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Netgar | Neteja professional per a empreses" },

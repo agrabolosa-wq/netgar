@@ -32,16 +32,17 @@ const DATA: SpecializedPageData = {
 };
 
 export const Route = createFileRoute("/serveis/treballs-altura")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Neteja en altura: façanes, vidres i estructures | Netgar" },
       { name: "description", content: "Serveis de neteja en altura amb tècnics certificats: façanes, murs cortina, cobertes, encavallades i estructures industrials." },
       { property: "og:title", content: "Serveis de neteja en altura | Netgar" },
       { property: "og:description", content: "Tècniques verticals i plataformes amb pla de seguretat i informe tècnic." },
-      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis/treballs-altura" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/serveis/treballs-altura" }],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis/treballs-altura" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });
