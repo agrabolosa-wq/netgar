@@ -902,15 +902,15 @@
   .home-opening, .home-opening-content { min-height: 38rem; }
   .home-opening-content { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .home-opening-actions { gap: .9rem; width: 100%; }
-  .home-opening-actions > * { width: 100%; justify-content: center; }
-  .home-contact-closing-actions > * { width: 100%; justify-content: center; }
+  .home-opening-actions > *:first-child { width: 100%; justify-content: center; }
+  .home-contact-closing-actions > *:first-child { width: 100%; justify-content: center; }
 
   .category-bar { flex-wrap: wrap; overflow: visible; width: 100%; justify-content: flex-start; border-radius: 1.25rem; }
   .category-pill { flex: 0 1 auto; min-height: 2.75rem; }
 
   .form-field { font-size: 1rem; padding-block: .95rem; }
   .contact-form-footer { gap: .9rem; }
-  .contact-form-footer > button, .contact-form-footer > * { width: 100%; justify-content: center; text-align: center; }
+  .contact-form-footer > button { width: 100%; justify-content: center; }
   .contact-hero-media { aspect-ratio: 4 / 3; }
   .contact-path { padding: 1.5rem; }
 
