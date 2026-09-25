@@ -53,6 +53,7 @@ const DEEP_DIVE = [
       "Protocols de vessaments, contaminació creuada i al·lèrgens.",
       "Actuació en zones crítiques, sales netes i espais confinats.",
       "Dilucions, temps de contacte i compatibilitat de productes.",
+      "Verificació amb anàlisis microbiològiques: mostrejos de superfícies, aigua i aire amb informe de resultats.",
       "Alineació amb APPCC, IFS, BRC i requisits d'inspecció sanitària.",
     ],
     deliverable: "Lliurable: manual de protocols, instruccions visuals i registres associats.",
@@ -99,6 +100,7 @@ const FAQS = [
   { q: "Quant temps triga un diagnòstic?", a: "En poques setmanes disposes de l'informe complet. El calendari exacte depèn del nombre de centres i de la complexitat de l'activitat." },
   { q: "Serveix per preparar una licitació?", a: "Sí. Preparem la documentació tècnica de neteja que exigeixen els plecs: plans, protocols, freqüències, productes i control de qualitat." },
   { q: "També formeu personal intern?", a: "Sí. Formem tant equips interns com equips externs, adaptant el contingut al seu nivell i al tipus d'instal·lació." },
+  { q: "Feu anàlisis microbiològiques?", a: "Sí. Prenem mostres de superfícies, aigua i aire per verificar la higiene de manera objectiva, i interpretem els resultats per prioritzar les accions correctives necessàries." },
 ];
 
 export function ConsultoriaPage() {
