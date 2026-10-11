@@ -8,6 +8,9 @@ const LanguageContext = createContext<{ lang: Language; setLang: (lang: Language
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>("ca");
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  useEffect(() => {
     const saved = sessionStorage.getItem("netgar-language");
     if (saved === "ca" || saved === "es") setLangState(saved);
   }, []);
