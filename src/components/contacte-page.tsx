@@ -426,7 +426,7 @@ export function ContactePage() {
       <div className="home-shell grid gap-8 md:grid-cols-[1fr_2fr]">
         <div>
           <p className="section-kicker">{ca ? "Zones de servei" : "Zonas de servicio"}</p>
-          <h2 id="zones-title" className="mt-4">{ca ? "Neteja professional a Olot, Girona i comarques gironines" : "Limpieza profesional en Olot, Girona y comarcas gerundenses"}</h2>
+          <h2 id="zones-title" className="mt-4">{ca ? "Neteja professional a Olot, Girona, comarques gironines i Osona" : "Limpieza profesional en Olot, Girona, comarcas gerundenses y Osona"}</h2>
         </div>
         <div>
           <p>{ca
