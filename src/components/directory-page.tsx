@@ -37,7 +37,7 @@ export function DirectoryPage({ kicker, title, intro, entries }: { kicker: B; ti
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
                     src={entry.image}
-                    alt=""
+                    alt={t(entry.title, lang)}
                     className="h-full w-full object-cover opacity-[0.86] transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                 </div>
