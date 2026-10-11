@@ -421,5 +421,23 @@ export function ContactePage() {
         </div>
       </div>
     </section>
+
+    <section className="contact-info-band" id="zones-servei" aria-labelledby="zones-title">
+      <div className="home-shell grid gap-8 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="section-kicker">{ca ? "Zones de servei" : "Zonas de servicio"}</p>
+          <h2 id="zones-title" className="mt-4">{ca ? "Neteja professional a Olot, Girona i comarques gironines" : "Limpieza profesional en Olot, Girona y comarcas gerundenses"}</h2>
+        </div>
+        <div>
+          <p>{ca
+            ? "Des de la nostra seu a Olot donem servei de neteja professional, neteja industrial i consultoria d'higiene a empreses, indústries, oficines, establiments i equipaments públics de tota la província de Girona."
+            : "Desde nuestra sede en Olot ofrecemos limpieza profesional, limpieza industrial y consultoría de higiene a empresas, industrias, oficinas, establecimientos y equipamientos públicos de toda la provincia de Girona."}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
+            {["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà"].map((z) => <li key={z}>{z}</li>)}
+          </ul>
+          <p className="mt-6 text-muted-foreground">{ca ? "Treballes fora d'aquestes zones? Explica'ns el teu cas i ho valorem." : "¿Estás fuera de estas zonas? Cuéntanos tu caso y lo valoramos."}</p>
+        </div>
+      </div>
+    </section>
   </>;
 }
