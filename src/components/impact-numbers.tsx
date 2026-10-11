@@ -41,7 +41,7 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
           number: "+200",
           label: "Empresas",
           description: "Más de 200 empresas de sectores clave confían en nuestro servicio cada día.",
-          cta: "Quién somos",
+          cta: "Quiénes somos",
           to: "/qui-som" as const,
         },
         {
