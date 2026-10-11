@@ -75,8 +75,8 @@ const commitments: { icon: typeof Clock; title: Bilingual; text: Bilingual }[] =
     icon: RouteIcon,
     title: { ca: "Girona i comarques", es: "Girona y comarcas" },
     text: {
-      ca: "Base a Olot, amb equips desplaçats per la Garrotxa, el Gironès, la Selva i l'Alt Empordà.",
-      es: "Base en Olot, con equipos desplazados por la Garrotxa, el Gironès, la Selva y el Alt Empordà.",
+      ca: "Base a Olot, amb equips desplaçats per la Garrotxa, el Gironès, la Selva, l'Alt Empordà i Osona.",
+      es: "Base en Olot, con equipos desplazados por la Garrotxa, el Gironès, la Selva, el Alt Empordà y Osona.",
     },
   },
   {
@@ -426,14 +426,14 @@ export function ContactePage() {
       <div className="home-shell grid gap-8 md:grid-cols-[1fr_2fr]">
         <div>
           <p className="section-kicker">{ca ? "Zones de servei" : "Zonas de servicio"}</p>
-          <h2 id="zones-title" className="mt-4">{ca ? "Neteja professional a Olot, Girona i comarques gironines" : "Limpieza profesional en Olot, Girona y comarcas gerundenses"}</h2>
+          <h2 id="zones-title" className="mt-4">{ca ? "Neteja professional a Olot, Girona, comarques gironines i Osona" : "Limpieza profesional en Olot, Girona, comarcas gerundenses y Osona"}</h2>
         </div>
         <div>
           <p>{ca
-            ? "Des de la nostra seu a Olot donem servei de neteja professional, neteja industrial i consultoria d'higiene a empreses, indústries, oficines, establiments i equipaments públics de tota la província de Girona."
-            : "Desde nuestra sede en Olot ofrecemos limpieza profesional, limpieza industrial y consultoría de higiene a empresas, industrias, oficinas, establecimientos y equipamientos públicos de toda la provincia de Girona."}</p>
+            ? "Des de la nostra seu a Olot donem servei de neteja professional, neteja industrial i consultoria d'higiene a empreses, indústries, oficines, establiments i equipaments públics de tota la província de Girona i d'Osona."
+            : "Desde nuestra sede en Olot ofrecemos limpieza profesional, limpieza industrial y consultoría de higiene a empresas, industrias, oficinas, establecimientos y equipamientos públicos de toda la provincia de Girona y de Osona."}</p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
-            {["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà"].map((z) => <li key={z}>{z}</li>)}
+            {["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà", "Osona"].map((z) => <li key={z}>{z}</li>)}
           </ul>
           <p className="mt-6 text-muted-foreground">{ca ? "Treballes fora d'aquestes zones? Explica'ns el teu cas i ho valorem." : "¿Estás fuera de estas zonas? Cuéntanos tu caso y lo valoramos."}</p>
         </div>
