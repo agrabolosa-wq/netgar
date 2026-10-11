@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressRegion: "Girona",
             addressCountry: "ES",
           },
-          areaServed: ["Girona", "Catalunya"],
+          areaServed: ["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà", "Catalunya"].map((name) => ({ "@type": "AdministrativeArea", name })),
           sameAs: [
             "https://es.linkedin.com/company/netgar",
             "https://www.instagram.com/netgar_oficial/",

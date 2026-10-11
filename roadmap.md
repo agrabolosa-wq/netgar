@@ -35,4 +35,4 @@
 
 - [x] Uniformar todas las fotografías de personal con uniforme violeta Netgar, logotipo corporativo y pantalón cargo gris oscuro
 
-- [ ] Zonas de servicio (sección única + datos SEO, sin páginas por zona)
+- [x] Zonas de servicio (sección única + datos SEO, sin páginas por zona)
