@@ -1,3 +1,5 @@
+import politica from "@/assets/politica-qualitat.pdf.asset.json";
+import { Download, FileText } from "lucide-react";
 import { ArrowRight, ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
@@ -172,6 +174,7 @@ export function TeamPage() {
       </div>
     </section>
 
+    <section className="pb-24 md:pb-32"><div className="home-shell"><Reveal className="iso-panel iso-panel-violet"><div className="iso-seal" aria-hidden="true"><FileText className="size-16 text-primary" /></div><div className="iso-copy"><p className="section-kicker">{lang === "ca" ? "Compromís documentat" : "Compromiso documentado"}</p><h2>{lang === "ca" ? "Política de qualitat i medi ambient" : "Política de calidad y medio ambiente"}</h2><p>{lang === "ca" ? "Els quatre pilars de la nostra visió es concreten en una política signada per la direcció, que guia la nostra gestió de la qualitat i del medi ambient." : "Los cuatro pilares de nuestra visión se concretan en una política firmada por la dirección, que guía nuestra gestión de la calidad y del medio ambiente."}</p><a className="iso-download" href={politica.url} download="Netgar-Politica-Qualitat-Medi-Ambient.pdf" target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{lang === "ca" ? "Descarrega la política (PDF)" : "Descarga la política (PDF)"}</a></div></Reveal></div></section>
     <PageCta />
   </>;
 }
