@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep all visitor-facing copy, image descriptions, and accessibility labels bilingual through the existing LanguageProvider; this keeps language switching consistent across pages.
+- Keep generic image sizing resets in the CSS base layer so component and utility dimensions remain authoritative for logos and photographs.
