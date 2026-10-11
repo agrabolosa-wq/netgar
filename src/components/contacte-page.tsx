@@ -433,7 +433,7 @@ export function ContactePage() {
             ? "Des de la nostra seu a Olot donem servei de neteja professional, neteja industrial i consultoria d'higiene a empreses, indústries, oficines, establiments i equipaments públics de tota la província de Girona."
             : "Desde nuestra sede en Olot ofrecemos limpieza profesional, limpieza industrial y consultoría de higiene a empresas, industrias, oficinas, establecimientos y equipamientos públicos de toda la provincia de Girona."}</p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
-            {["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà"].map((z) => <li key={z}>{z}</li>)}
+            {["Olot", "Garrotxa", "Girona", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Alt Empordà", "Baix Empordà", "Osona"].map((z) => <li key={z}>{z}</li>)}
           </ul>
           <p className="mt-6 text-muted-foreground">{ca ? "Treballes fora d'aquestes zones? Explica'ns el teu cas i ho valorem." : "¿Estás fuera de estas zonas? Cuéntanos tu caso y lo valoramos."}</p>
         </div>
