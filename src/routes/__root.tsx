@@ -11,25 +11,28 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageProvider } from "../lib/i18n";
+import { LanguageProvider, useLanguage } from "../lib/i18n";
+import { Button } from "../components/ui/button";
 import { Header, Footer } from "../components/site-shell";
 import { CookieConsent } from "../components/cookie-consent";
 
 function NotFoundComponent() {
+  const { lang } = useLanguage();
+  const ca = lang === "ca";
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{ca ? "Pàgina no trobada" : "Página no encontrada"}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          {ca ? "La pàgina que busques no existeix o s'ha mogut." : "La página que buscas no existe o se ha movido."}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {ca ? "Torna a l'inici" : "Volver al inicio"}
           </Link>
         </div>
       </div>
@@ -38,6 +41,8 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
+  const { lang } = useLanguage();
+  const ca = lang === "ca";
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -48,26 +53,26 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {ca ? "No s'ha pogut carregar la pàgina" : "No se ha podido cargar la página"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {ca ? "Hi ha hagut un problema. Pots tornar-ho a provar o tornar a l'inici." : "Ha ocurrido un problema. Puedes volver a intentarlo o volver al inicio."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
-          </button>
+            {ca ? "Torna-ho a provar" : "Volver a intentarlo"}
+          </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {ca ? "Torna a l'inici" : "Volver al inicio"}
           </a>
         </div>
       </div>

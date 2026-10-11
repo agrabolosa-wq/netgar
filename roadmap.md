@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience
 - [x] Internal content routes and legal pages

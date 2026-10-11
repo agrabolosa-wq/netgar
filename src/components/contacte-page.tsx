@@ -138,7 +138,7 @@ export function ContactePage() {
     const labels: Record<string, string> = {
       nom: ca ? "Nom i cognoms" : "Nombre y apellidos",
       empresa: ca ? "Empresa o entitat" : "Empresa o entidad",
-      email: "Email",
+      email: ca ? "Correu electrònic" : "Correo electrónico",
       telefon: ca ? "Telèfon" : "Teléfono",
       espai: ca ? "Tipus d'espai" : "Tipo de espacio",
       poblacio: ca ? "Població" : "Población",
@@ -270,7 +270,7 @@ export function ContactePage() {
                 <div className="contact-form-grid">
                   <label>{ca ? "Nom i cognoms" : "Nombre y apellidos"}<input required className="form-field" name="nom" /></label>
                   <label>{ca ? "Empresa o entitat" : "Empresa o entidad"}<input required className="form-field" name="empresa" /></label>
-                  <label>Email<input required type="email" className="form-field" name="email" /></label>
+                  <label>{ca ? "Correu electrònic" : "Correo electrónico"}<input required type="email" className="form-field" name="email" /></label>
                   <label>{ca ? "Telèfon" : "Teléfono"}<input required type="tel" className="form-field" name="telefon" /></label>
                   <label>{ca ? "Tipus d'espai" : "Tipo de espacio"}
                     <select required className="form-field" name="espai" defaultValue="">
@@ -298,7 +298,7 @@ export function ContactePage() {
                 <div className="contact-form-grid">
                   <label>{ca ? "Nom i cognoms" : "Nombre y apellidos"}<input required className="form-field" name="nom" /></label>
                   <label>{ca ? "Empresa o entitat" : "Empresa o entidad"}<input required className="form-field" name="empresa" /></label>
-                  <label>Email<input required type="email" className="form-field" name="email" /></label>
+                  <label>{ca ? "Correu electrònic" : "Correo electrónico"}<input required type="email" className="form-field" name="email" /></label>
                   <label>{ca ? "Telèfon" : "Teléfono"}<input required type="tel" className="form-field" name="telefon" /></label>
                   <label>{ca ? "Àmbit de la consultoria" : "Ámbito de la consultoría"}
                     <select required className="form-field" name="ambit" defaultValue="">
@@ -371,7 +371,7 @@ export function ContactePage() {
             <div className="contact-form-grid">
               <label>{ca ? "Nom i cognoms" : "Nombre y apellidos"}<input required className="form-field" name="nom" /></label>
               <label>{ca ? "Telèfon" : "Teléfono"}<input required type="tel" className="form-field" name="telefon" /></label>
-              <label>Email<input required type="email" className="form-field" name="email" /></label>
+              <label>{ca ? "Correu electrònic" : "Correo electrónico"}<input required type="email" className="form-field" name="email" /></label>
               <label>{ca ? "Població" : "Población"}<input required className="form-field" name="poblacio" /></label>
               <label>{ca ? "Àrea d'interès" : "Área de interés"}
                 <select required className="form-field" name="area" defaultValue="">
