@@ -75,8 +75,8 @@ const commitments: { icon: typeof Clock; title: Bilingual; text: Bilingual }[] =
     icon: RouteIcon,
     title: { ca: "Girona i comarques", es: "Girona y comarcas" },
     text: {
-      ca: "Base a Olot, amb equips desplaçats per la Garrotxa, el Gironès, la Selva i l'Alt Empordà.",
-      es: "Base en Olot, con equipos desplazados por la Garrotxa, el Gironès, la Selva y el Alt Empordà.",
+      ca: "Base a Olot, amb equips desplaçats per la Garrotxa, el Gironès, la Selva, l'Alt Empordà i Osona.",
+      es: "Base en Olot, con equipos desplazados por la Garrotxa, el Gironès, la Selva, el Alt Empordà y Osona.",
     },
   },
   {
