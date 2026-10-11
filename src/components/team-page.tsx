@@ -141,7 +141,7 @@ export function TeamPage() {
         <div className="team-grid mt-16 md:mt-20">
           {teamSlots.map((person, index) => <Reveal key={index} delay={(index % 4) * 70} className="team-card">
             <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>
-            <div className="border-t border-border pt-5"><p className="text-xl font-medium">{person.name}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
+            <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
           </Reveal>)}
         </div>
         <p className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground">{lang === "ca" ? "Fitxes preparades per incorporar els retrats, noms, càrrecs i descripcions definitius." : "Fichas preparadas para incorporar los retratos, nombres, cargos y descripciones definitivos."}</p>
