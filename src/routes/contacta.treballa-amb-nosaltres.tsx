@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TreballaAmbNosaltresPage } from "@/components/treballa-amb-nosaltres-page";
+import { listActiveOffers } from "@/lib/job-offers.functions";
 
 export const Route = createFileRoute("/contacta/treballa-amb-nosaltres")({
   staticData: { sitemap: true },
+  loader: async () => ({ offers: await listActiveOffers().catch(() => []) }),
   head: () => ({
     meta: [
       { title: "Treballa amb nosaltres | Netgar" },
@@ -14,5 +16,10 @@ export const Route = createFileRoute("/contacta/treballa-amb-nosaltres")({
     ],
     links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/contacta/treballa-amb-nosaltres" }],
   }),
-  component: TreballaAmbNosaltresPage,
+  component: TreballaRoute,
 });
+
+function TreballaRoute() {
+  const { offers } = Route.useLoaderData();
+  return <TreballaAmbNosaltresPage offers={offers} />;
+}

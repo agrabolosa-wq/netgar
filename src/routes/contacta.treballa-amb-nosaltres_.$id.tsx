@@ -1,17 +1,17 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { OfertaDetailPage } from "@/components/treballa-amb-nosaltres-page";
-import { findJobOffer } from "@/lib/job-offers";
+import { getActiveOffer } from "@/lib/job-offers.functions";
 
 export const Route = createFileRoute("/contacta/treballa-amb-nosaltres_/$id")({
   staticData: { sitemap: false },
-  loader: ({ params }) => {
-    const offer = findJobOffer(params.id);
+  loader: async ({ params }) => {
+    const offer = await getActiveOffer({ data: { slug: params.id } });
     if (!offer) throw notFound();
     return { offer };
   },
   head: ({ loaderData, params }) => {
     const title = loaderData ? `${loaderData.offer.title.ca} | Treballa amb Netgar` : "Oferta de feina | Netgar";
-    const description = loaderData?.offer.text.ca ?? "Oferta de feina a Netgar, neteja professional a Olot, Girona.";
+    const description = loaderData?.offer.text.ca.slice(0, 160) || "Oferta de feina a Netgar, neteja professional a Olot, Girona.";
     const url = `https://netgar-clean-control.lovable.app/contacta/treballa-amb-nosaltres/${params.id}`;
     return {
       meta: [
