@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -150,8 +151,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
 
   return (
-    <QueryClientProvider client={queryClient}><LanguageProvider><Header/><main><Outlet /></main><Footer/><CookieConsent/></LanguageProvider></QueryClientProvider>
+    <QueryClientProvider client={queryClient}><LanguageProvider>{isAdmin ? <Outlet /> : <><Header/><main><Outlet /></main><Footer/><CookieConsent/></>}</LanguageProvider></QueryClientProvider>
   );
 }

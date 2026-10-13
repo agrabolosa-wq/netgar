@@ -21,6 +21,7 @@ export type Database = {
           cv_path: string
           disponibilitat: string
           email: string
+          estat: string
           experiencia: string
           id: string
           nom: string
@@ -35,6 +36,7 @@ export type Database = {
           cv_path: string
           disponibilitat: string
           email: string
+          estat?: string
           experiencia: string
           id?: string
           nom: string
@@ -49,6 +51,7 @@ export type Database = {
           cv_path?: string
           disponibilitat?: string
           email?: string
+          estat?: string
           experiencia?: string
           id?: string
           nom?: string
@@ -59,15 +62,96 @@ export type Database = {
         }
         Relationships: []
       }
+      ofertes: {
+        Row: {
+          activa: boolean
+          area_ca: string
+          area_es: string
+          created_at: string
+          data_publicacio: string
+          descripcio_ca: string
+          descripcio_es: string
+          id: string
+          jornada: string
+          requisits_ca: string
+          requisits_es: string
+          slug: string
+          titol_ca: string
+          titol_es: string
+          ubicacio: string
+          updated_at: string
+        }
+        Insert: {
+          activa?: boolean
+          area_ca?: string
+          area_es?: string
+          created_at?: string
+          data_publicacio?: string
+          descripcio_ca?: string
+          descripcio_es?: string
+          id?: string
+          jornada: string
+          requisits_ca?: string
+          requisits_es?: string
+          slug: string
+          titol_ca: string
+          titol_es: string
+          ubicacio: string
+          updated_at?: string
+        }
+        Update: {
+          activa?: boolean
+          area_ca?: string
+          area_es?: string
+          created_at?: string
+          data_publicacio?: string
+          descripcio_ca?: string
+          descripcio_es?: string
+          id?: string
+          jornada?: string
+          requisits_ca?: string
+          requisits_es?: string
+          slug?: string
+          titol_ca?: string
+          titol_es?: string
+          ubicacio?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -194,6 +278,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
