@@ -6,9 +6,9 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { PageCta } from "@/components/page-cta";
 import { CandidaturaForm } from "@/components/candidatura-form";
 import { useLanguage } from "@/lib/i18n";
-import { jobOffers, type JobOffer } from "@/lib/job-offers";
+import type { JobOffer } from "@/lib/job-offers";
 
-export function TreballaAmbNosaltresPage() {
+export function TreballaAmbNosaltresPage({ offers }: { offers: JobOffer[] }) {
   const { lang } = useLanguage();
   const ca = lang === "ca";
 
@@ -36,14 +36,14 @@ export function TreballaAmbNosaltresPage() {
           <p className="section-kicker">{ca ? "Ofertes de feina" : "Ofertas de trabajo"}</p>
           <h2 className="section-title mt-6">{ca ? "Ofertes obertes." : "Ofertas abiertas."}</h2>
         </Reveal>
-        {jobOffers.length > 0 ? (
+        {offers.length > 0 ? (
           <div className="contact-value-grid mt-14">
-            {jobOffers.map((offer, index) => (
+            {offers.map((offer, index) => (
               <Reveal key={offer.id} delay={index * 90}>
                 <article className="contact-value">
                   <BriefcaseBusiness aria-hidden="true" />
                   <h3>{offer.title[lang]}</h3>
-                  <p className="text-primary">{offer.area[lang]} · {offer.location[lang]}</p>
+                  <p className="text-primary">{[offer.area[lang], offer.location[lang], offer.jornada].filter(Boolean).join(" · ")}</p>
                   <p>{offer.text[lang]}</p>
                   <Button asChild variant="editorial" className="mt-6">
                     <Link to="/contacta/treballa-amb-nosaltres/$id" params={{ id: offer.id }}>{ca ? "Veure l'oferta" : "Ver la oferta"}<ArrowUpRight /></Link>
@@ -85,9 +85,13 @@ export function OfertaDetailPage({ offer }: { offer: JobOffer }) {
           <Link to="/contacta/treballa-amb-nosaltres" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
             <ArrowLeft aria-hidden="true" className="size-4" />{ca ? "Totes les ofertes" : "Todas las ofertas"}
           </Link>
-          <p className="section-kicker mt-8">{offer.area[lang]} · {offer.location[lang]}</p>
+          <p className="section-kicker mt-8">{[offer.area[lang], offer.location[lang], offer.jornada].filter(Boolean).join(" · ")}</p>
           <h1 className="page-title mt-6">{offer.title[lang]}</h1>
-          <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">{offer.text[lang]}</p>
+          <p className="mt-9 max-w-xl whitespace-pre-line text-lg leading-8 text-muted-foreground">{offer.text[lang]}</p>
+          {offer.requisits[lang] && <>
+            <h2 className="mt-12 text-xl font-medium">{ca ? "Què busquem" : "Qué buscamos"}</h2>
+            <p className="mt-4 max-w-xl whitespace-pre-line leading-8 text-muted-foreground">{offer.requisits[lang]}</p>
+          </>}
         </Reveal>
       </div>
     </section>
