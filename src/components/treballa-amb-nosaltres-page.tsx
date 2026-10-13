@@ -56,7 +56,7 @@ export function TreballaAmbNosaltresPage() {
                   <h3>{offer.title[lang]}</h3>
                   <p className="text-primary">{offer.area[lang]} · {offer.location[lang]}</p>
                   <p>{offer.text[lang]}</p>
-                  <Button asChild variant="editorial" className="mt-6"><Link to="/contacte#uneix-te">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Link></Button>
+                  <Button asChild variant="editorial" className="mt-6"><Link to="/contacte" hash="uneix-te">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Link></Button>
                 </article>
               </Reveal>
             ))}
@@ -75,7 +75,7 @@ export function TreballaAmbNosaltresPage() {
               </div>
               <div className="flex flex-col items-start gap-4">
                 <Button asChild variant="editorial" size="lg">
-                  <Link to="/contacte#uneix-te">
+                  <Link to="/contacte" hash="uneix-te">
                     <Send aria-hidden="true" />
                     {ca ? "Enviar la meva candidatura" : "Enviar mi candidatura"}
                   </Link>
