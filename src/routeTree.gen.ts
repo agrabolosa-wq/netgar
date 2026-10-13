@@ -21,6 +21,7 @@ import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
+import { Route as ContactaTreballaAmbNosaltresRouteImport } from './routes/contacta.treballa-amb-nosaltres'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.equipaments-publics'
 import { Route as SectorsEstablimentsRouteImport } from './routes/sectors.establiments'
@@ -93,6 +94,12 @@ const SostenibilitatRoute = SostenibilitatRouteImport.update({
   path: '/sostenibilitat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactaTreballaAmbNosaltresRoute =
+  ContactaTreballaAmbNosaltresRouteImport.update({
+    id: '/contacta/treballa-amb-nosaltres',
+    path: '/contacta/treballa-amb-nosaltres',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SectorsIndexRoute = SectorsIndexRouteImport.update({
   id: '/sectors/',
   path: '/sectors/',
@@ -163,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
@@ -188,6 +196,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
@@ -214,6 +223,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
     | '/sectors/industries'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
     | '/sectors/industries'
@@ -291,6 +303,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
     | '/sectors/industries'
@@ -317,6 +330,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolucionsRoute: typeof SolucionsRoute
   SostenibilitatRoute: typeof SostenibilitatRoute
+  ContactaTreballaAmbNosaltresRoute: typeof ContactaTreballaAmbNosaltresRoute
   SectorsEquipamentsPublicsRoute: typeof SectorsEquipamentsPublicsRoute
   SectorsEstablimentsRoute: typeof SectorsEstablimentsRoute
   SectorsIndustriesRoute: typeof SectorsIndustriesRoute
@@ -416,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SostenibilitatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacta/treballa-amb-nosaltres': {
+      id: '/contacta/treballa-amb-nosaltres'
+      path: '/contacta/treballa-amb-nosaltres'
+      fullPath: '/contacta/treballa-amb-nosaltres'
+      preLoaderRoute: typeof ContactaTreballaAmbNosaltresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sectors/': {
       id: '/sectors/'
       path: '/sectors'
@@ -509,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolucionsRoute: SolucionsRoute,
   SostenibilitatRoute: SostenibilitatRoute,
+  ContactaTreballaAmbNosaltresRoute: ContactaTreballaAmbNosaltresRoute,
   SectorsEquipamentsPublicsRoute: SectorsEquipamentsPublicsRoute,
   SectorsEstablimentsRoute: SectorsEstablimentsRoute,
   SectorsIndustriesRoute: SectorsIndustriesRoute,
