@@ -65,7 +65,7 @@ export function CandidaturaForm({ oferta, title, text, className }: Props) {
     setSending(true);
     const ext = cv.name.split(".").pop()!.toLowerCase();
     const path = `candidatures/${crypto.randomUUID()}.${ext}`;
-    const upload = await supabase.storage.from("cvs").upload(path, cv, { contentType: cv.type || undefined, upsert: false });
+    const upload = await supabase.storage.from("cvs").upload(path, cv, { contentType: cv.type || "application/octet-stream", upsert: false });
     if (upload.error) {
       setSending(false);
       setErrors({ form: ca ? "No hem pogut pujar el CV. Torna-ho a provar." : "No hemos podido subir el CV. Vuelve a intentarlo." });

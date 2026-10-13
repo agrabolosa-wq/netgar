@@ -3,6 +3,7 @@ import { OfertaDetailPage } from "@/components/treballa-amb-nosaltres-page";
 import { findJobOffer } from "@/lib/job-offers";
 
 export const Route = createFileRoute("/contacta/treballa-amb-nosaltres_/$id")({
+  staticData: { sitemap: false },
   loader: ({ params }) => {
     const offer = findJobOffer(params.id);
     if (!offer) throw notFound();
