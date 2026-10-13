@@ -38,4 +38,4 @@
 - [x] Zonas de servicio (sección única + datos SEO, sin páginas por zona)
 
 - [x] Página "Treballa amb nosaltres" (/contacta/treballa-amb-nosaltres) + bloque en Contacte y enlace en el pie
-- [ ] Verificación visual y bilingüe de "Treballa amb nosaltres"
+- [x] Verificación visual y bilingüe de "Treballa amb nosaltres"
