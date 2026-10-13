@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      candidatures: {
+        Row: {
+          area: string
+          created_at: string
+          cv_path: string
+          disponibilitat: string
+          email: string
+          experiencia: string
+          id: string
+          nom: string
+          oferta: string
+          poblacio: string
+          privacitat_acceptada: boolean
+          telefon: string
+        }
+        Insert: {
+          area: string
+          created_at?: string
+          cv_path: string
+          disponibilitat: string
+          email: string
+          experiencia: string
+          id?: string
+          nom: string
+          oferta?: string
+          poblacio: string
+          privacitat_acceptada?: boolean
+          telefon: string
+        }
+        Update: {
+          area?: string
+          created_at?: string
+          cv_path?: string
+          disponibilitat?: string
+          email?: string
+          experiencia?: string
+          id?: string
+          nom?: string
+          oferta?: string
+          poblacio?: string
+          privacitat_acceptada?: boolean
+          telefon?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
