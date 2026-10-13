@@ -33,6 +33,7 @@ import { Route as ServeisMaquinariaRouteImport } from './routes/serveis.maquinar
 import { Route as ServeisPlaquesSolarsRouteImport } from './routes/serveis.plaques-solars'
 import { Route as ServeisSalesBlanquesRouteImport } from './routes/serveis.sales-blanques'
 import { Route as ServeisTreballsAlturaRouteImport } from './routes/serveis.treballs-altura'
+import { Route as ContactaTreballaAmbNosaltresIdRouteImport } from './routes/contacta.treballa-amb-nosaltres_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -156,6 +157,12 @@ const ServeisTreballsAlturaRoute = ServeisTreballsAlturaRouteImport.update({
   path: '/serveis/treballs-altura',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactaTreballaAmbNosaltresIdRoute =
+  ContactaTreballaAmbNosaltresIdRouteImport.update({
+    id: '/contacta/treballa-amb-nosaltres_/$id',
+    path: '/contacta/treballa-amb-nosaltres/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -182,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
+  '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -208,6 +216,7 @@ export interface FileRoutesByTo {
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
   '/sectors': typeof SectorsIndexRoute
   '/serveis': typeof ServeisIndexRoute
+  '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -235,6 +244,7 @@ export interface FileRoutesById {
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
+  '/contacta/treballa-amb-nosaltres_/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/serveis/treballs-altura'
     | '/sectors/'
     | '/serveis/'
+    | '/contacta/treballa-amb-nosaltres/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -289,6 +300,7 @@ export interface FileRouteTypes {
     | '/serveis/treballs-altura'
     | '/sectors'
     | '/serveis'
+    | '/contacta/treballa-amb-nosaltres/$id'
   id:
     | '__root__'
     | '/'
@@ -315,6 +327,7 @@ export interface FileRouteTypes {
     | '/serveis/treballs-altura'
     | '/sectors/'
     | '/serveis/'
+    | '/contacta/treballa-amb-nosaltres_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,6 +355,7 @@ export interface RootRouteChildren {
   ServeisTreballsAlturaRoute: typeof ServeisTreballsAlturaRoute
   SectorsIndexRoute: typeof SectorsIndexRoute
   ServeisIndexRoute: typeof ServeisIndexRoute
+  ContactaTreballaAmbNosaltresIdRoute: typeof ContactaTreballaAmbNosaltresIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -514,6 +528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServeisTreballsAlturaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacta/treballa-amb-nosaltres_/$id': {
+      id: '/contacta/treballa-amb-nosaltres_/$id'
+      path: '/contacta/treballa-amb-nosaltres/$id'
+      fullPath: '/contacta/treballa-amb-nosaltres/$id'
+      preLoaderRoute: typeof ContactaTreballaAmbNosaltresIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -542,6 +563,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServeisTreballsAlturaRoute: ServeisTreballsAlturaRoute,
   SectorsIndexRoute: SectorsIndexRoute,
   ServeisIndexRoute: ServeisIndexRoute,
+  ContactaTreballaAmbNosaltresIdRoute: ContactaTreballaAmbNosaltresIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

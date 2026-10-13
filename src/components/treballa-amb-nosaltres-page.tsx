@@ -1,23 +1,12 @@
-import { ArrowUpRight, BriefcaseBusiness, Mail, Send } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor } from "@/components/ambient-decor";
 import { PageCta } from "@/components/page-cta";
-import { useLanguage, type Language } from "@/lib/i18n";
-
-type Bilingual = Record<Language, string>;
-
-type Offer = {
-  id: string;
-  title: Bilingual;
-  area: Bilingual;
-  location: Bilingual;
-  text: Bilingual;
-};
-
-// Quan hi hagi ofertes obertes, afegeix-les aquí: es llisten automàticament.
-const offers: Offer[] = [];
+import { CandidaturaForm } from "@/components/candidatura-form";
+import { useLanguage } from "@/lib/i18n";
+import { jobOffers, type JobOffer } from "@/lib/job-offers";
 
 export function TreballaAmbNosaltresPage() {
   const { lang } = useLanguage();
@@ -28,7 +17,7 @@ export function TreballaAmbNosaltresPage() {
       <AmbientDecor variant="b" />
       <div className="home-shell relative z-10 py-20 md:py-28 lg:py-32">
         <Reveal className="max-w-3xl">
-          <p className="section-kicker">{ca ? "Netgar · Olot, Girona" : "Netgar · Olot, Girona"}</p>
+          <p className="section-kicker">Netgar · Olot, Girona</p>
           <h1 className="page-title mt-8">
             {ca ? "La feina ben feta comença" : "El trabajo bien hecho empieza"} <span className="text-primary">{ca ? "per les persones." : "por las personas."}</span>
           </h1>
@@ -47,50 +36,69 @@ export function TreballaAmbNosaltresPage() {
           <p className="section-kicker">{ca ? "Ofertes de feina" : "Ofertas de trabajo"}</p>
           <h2 className="section-title mt-6">{ca ? "Ofertes obertes." : "Ofertas abiertas."}</h2>
         </Reveal>
-        {offers.length > 0 ? (
+        {jobOffers.length > 0 ? (
           <div className="contact-value-grid mt-14">
-            {offers.map((offer, index) => (
+            {jobOffers.map((offer, index) => (
               <Reveal key={offer.id} delay={index * 90}>
                 <article className="contact-value">
                   <BriefcaseBusiness aria-hidden="true" />
                   <h3>{offer.title[lang]}</h3>
                   <p className="text-primary">{offer.area[lang]} · {offer.location[lang]}</p>
                   <p>{offer.text[lang]}</p>
-                  <Button asChild variant="editorial" className="mt-6"><Link to="/contacte" hash="uneix-te">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Link></Button>
+                  <Button asChild variant="editorial" className="mt-6">
+                    <Link to="/contacta/treballa-amb-nosaltres/$id" params={{ id: offer.id }}>{ca ? "Veure l'oferta" : "Ver la oferta"}<ArrowUpRight /></Link>
+                  </Button>
                 </article>
               </Reveal>
             ))}
           </div>
         ) : (
-          <Reveal delay={120} className="mt-14">
-            <div className="contact-join-form-wrap">
-              <div className="contact-join-intro">
-                <BriefcaseBusiness aria-hidden="true" />
-                <h3>{ca ? "Ara mateix no tenim cap oferta oberta" : "Ahora mismo no tenemos ninguna oferta abierta"}</h3>
-                <p>
-                  {ca
-                    ? "Les vacants que obrim es cobreixen sovint amb candidatures que ja teníem guardades. Deixa'ns la teva i et contactem quan hi hagi una vacant que encaixi amb el teu perfil i la teva zona."
-                    : "Las vacantes que abrimos se cubren a menudo con candidaturas que ya teníamos guardadas. Déjanos la tuya y te contactamos cuando haya una vacante que encaje con tu perfil y tu zona."}
-                </p>
-              </div>
-              <div className="flex flex-col items-start gap-4">
-                <Button asChild variant="editorial" size="lg">
-                  <Link to="/contacte" hash="uneix-te">
-                    <Send aria-hidden="true" />
-                    {ca ? "Enviar la meva candidatura" : "Enviar mi candidatura"}
-                  </Link>
-                </Button>
-                <a href="mailto:netgar@netgar.com" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <Mail aria-hidden="true" />netgar@netgar.com
-                </a>
-                <p className="text-xs text-muted-foreground">{ca ? "També pots trucar al 972 26 61 29." : "También puedes llamar al 972 26 61 29."}</p>
-              </div>
-            </div>
+          <Reveal delay={120} className="mt-10 max-w-2xl">
+            <p className="text-base leading-8 text-muted-foreground">
+              {ca
+                ? "Ara mateix no tenim cap oferta oberta. Les vacants es cobreixen sovint amb candidatures que ja teníem guardades: deixa'ns la teva a continuació."
+                : "Ahora mismo no tenemos ninguna oferta abierta. Las vacantes se cubren a menudo con candidaturas que ya teníamos guardadas: déjanos la tuya a continuación."}
+            </p>
+            <a href="mailto:netgar@netgar.com" className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
+              <Mail aria-hidden="true" />netgar@netgar.com
+            </a>
           </Reveal>
         )}
+        <div id="candidatura" className="mt-20">
+          <CandidaturaForm />
+        </div>
       </div>
     </section>
 
     <PageCta />
+  </>;
+}
+
+export function OfertaDetailPage({ offer }: { offer: JobOffer }) {
+  const { lang } = useLanguage();
+  const ca = lang === "ca";
+  return <>
+    <section className="contact-hero relative overflow-hidden">
+      <AmbientDecor variant="b" />
+      <div className="home-shell relative z-10 py-20 md:py-28">
+        <Reveal className="max-w-3xl">
+          <Link to="/contacta/treballa-amb-nosaltres" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+            <ArrowLeft aria-hidden="true" className="size-4" />{ca ? "Totes les ofertes" : "Todas las ofertas"}
+          </Link>
+          <p className="section-kicker mt-8">{offer.area[lang]} · {offer.location[lang]}</p>
+          <h1 className="page-title mt-6">{offer.title[lang]}</h1>
+          <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">{offer.text[lang]}</p>
+        </Reveal>
+      </div>
+    </section>
+    <section className="contact-paths">
+      <div className="home-shell">
+        <CandidaturaForm
+          oferta={offer.title.ca}
+          title={ca ? "Candidata't a aquesta oferta" : "Preséntate a esta oferta"}
+          text={ca ? "Revisarem la teva candidatura i et contactarem si el teu perfil encaixa amb el lloc." : "Revisaremos tu candidatura y te contactaremos si tu perfil encaja con el puesto."}
+        />
+      </div>
+    </section>
   </>;
 }
