@@ -148,7 +148,7 @@ function OfertaForm({ initial, onDone }: { initial: Oferta | null; onDone: () =>
       <label className="admin-field sm:col-span-2">Adreça de la pàgina
         <input value={slug} onChange={(e) => { setSlugTouched(true); setSlug(e.target.value); }} className="form-field" />
         <span className="text-xs text-muted-foreground">/contacta/treballa-amb-nosaltres/{slug || "…"}</span>
-        {errors.slug && <span className="text-sm text-destructive">{errors.slug}</span>}
+        {errors["slug"] && <span className="text-sm text-destructive">{errors["slug"]}</span>}
       </label>
       {f("area_ca", "Àrea (català)")}
       {f("area_es", "Àrea (castellà)")}
