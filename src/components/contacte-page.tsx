@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor } from "@/components/ambient-decor";
+import { CandidaturaForm } from "@/components/candidatura-form";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-contact-hero.jpg";
 import joinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
@@ -375,47 +376,7 @@ export function ContactePage() {
           </div>
         </Reveal>
 
-        <Reveal delay={100} className="contact-join-form-wrap mt-20">
-          <div className="contact-join-intro">
-            <Users aria-hidden="true" />
-            <h3>{ca ? "Envia'ns la teva candidatura" : "Envíanos tu candidatura"}</h3>
-            <p>{ca ? "Guardem totes les candidatures i et contactem quan hi ha una vacant que encaixa amb el teu perfil i la teva zona." : "Guardamos todas las candidaturas y te contactamos cuando hay una vacante que encaja con tu perfil y tu zona."}</p>
-          </div>
-          <form className="contact-form" onSubmit={submit("feina")}>
-            <div className="contact-form-grid">
-              <label>{ca ? "Nom i cognoms" : "Nombre y apellidos"}<input required className="form-field" name="nom" /></label>
-              <label>{ca ? "Telèfon" : "Teléfono"}<input required type="tel" className="form-field" name="telefon" /></label>
-              <label>{ca ? "Correu electrònic" : "Correo electrónico"}<input required type="email" className="form-field" name="email" /></label>
-              <label>{ca ? "Població" : "Población"}<input required className="form-field" name="poblacio" /></label>
-              <label>{ca ? "Àrea d'interès" : "Área de interés"}
-                <select required className="form-field" name="area" defaultValue="">
-                  <option value="" disabled>{ca ? "Selecciona una opció" : "Selecciona una opción"}</option>
-                  <option>{ca ? "Neteja d'oficines i edificis" : "Limpieza de oficinas y edificios"}</option>
-                  <option>{ca ? "Neteja industrial i alimentària" : "Limpieza industrial y alimentaria"}</option>
-                  <option>{ca ? "Serveis tècnics especialitzats" : "Servicios técnicos especializados"}</option>
-                  <option>{ca ? "Encarregat/da d'equip" : "Encargado/a de equipo"}</option>
-                  <option>{ca ? "Administració i oficina tècnica" : "Administración y oficina técnica"}</option>
-                </select>
-              </label>
-              <label>{ca ? "Disponibilitat" : "Disponibilidad"}
-                <select required className="form-field" name="disponibilitat" defaultValue="">
-                  <option value="" disabled>{ca ? "Selecciona una opció" : "Selecciona una opción"}</option>
-                  <option>{ca ? "Matins" : "Mañanas"}</option>
-                  <option>{ca ? "Tardes" : "Tardes"}</option>
-                  <option>{ca ? "Nits" : "Noches"}</option>
-                  <option>{ca ? "Jornada completa" : "Jornada completa"}</option>
-                  <option>{ca ? "Caps de setmana" : "Fines de semana"}</option>
-                </select>
-              </label>
-            </div>
-            <label className="contact-form-full">{ca ? "Explica'ns breument la teva experiència" : "Cuéntanos brevemente tu experiencia"}<textarea required rows={4} className="form-field resize-none" name="missatge" /></label>
-            <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
-            <div className="contact-form-footer">
-              <Button variant="editorial" size="lg" type="submit">{ca ? "Enviar candidatura" : "Enviar candidatura"}<ArrowUpRight /></Button>
-              {sent === "feina" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la candidatura cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la candidatura hacia netgar@netgar.com. Envíala para completarla."}</p>}
-            </div>
-          </form>
-        </Reveal>
+        <CandidaturaForm className="mt-20" />
       </div>
     </section>
 
