@@ -361,6 +361,20 @@ export function ContactePage() {
           ))}
         </div>
 
+        <Reveal delay={140} className="mt-16">
+          <div className="flex flex-col items-start justify-between gap-6 border border-border bg-background p-8 md:flex-row md:items-center md:gap-10">
+            <div>
+              <h3 className="text-xl font-medium">{ca ? "Treballa amb nosaltres" : "Trabaja con nosotros"}</h3>
+              <p className="mt-2 max-w-xl text-sm leading-7 text-muted-foreground">
+                {ca ? "Consulta les ofertes de feina obertes o envia'ns la teva candidatura." : "Consulta las ofertas de trabajo abiertas o envíanos tu candidatura."}
+              </p>
+            </div>
+            <Button asChild variant="editorial" className="shrink-0">
+              <Link to="/contacta/treballa-amb-nosaltres">{ca ? "Veure ofertes" : "Ver ofertas"}<ArrowUpRight /></Link>
+            </Button>
+          </div>
+        </Reveal>
+
         <Reveal delay={100} className="contact-join-form-wrap mt-20">
           <div className="contact-join-intro">
             <Users aria-hidden="true" />

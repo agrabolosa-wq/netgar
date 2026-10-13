@@ -36,3 +36,6 @@
 - [x] Uniformar todas las fotografías de personal con uniforme violeta Netgar, logotipo corporativo y pantalón cargo gris oscuro
 
 - [x] Zonas de servicio (sección única + datos SEO, sin páginas por zona)
+
+- [x] Página "Treballa amb nosaltres" (/contacta/treballa-amb-nosaltres) + bloque en Contacte y enlace en el pie
+- [ ] Verificación visual y bilingüe de "Treballa amb nosaltres"
