@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActualitatRouteImport } from './routes/actualitat'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AvisLegalRouteImport } from './routes/avis-legal'
 import { Route as ConsultoriaRouteImport } from './routes/consultoria'
 import { Route as ContacteRouteImport } from './routes/contacte'
@@ -43,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
 const ActualitatRoute = ActualitatRouteImport.update({
   id: '/actualitat',
   path: '/actualitat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AvisLegalRoute = AvisLegalRouteImport.update({
@@ -167,6 +173,7 @@ const ContactaTreballaAmbNosaltresIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
+  '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
+  '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/actualitat': typeof ActualitatRoute
+  '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/actualitat'
+    | '/admin'
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/actualitat'
+    | '/admin'
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/actualitat'
+    | '/admin'
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
@@ -333,6 +345,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActualitatRoute: typeof ActualitatRoute
+  AdminRoute: typeof AdminRoute
   AvisLegalRoute: typeof AvisLegalRoute
   ConsultoriaRoute: typeof ConsultoriaRoute
   ContacteRoute: typeof ContacteRoute
@@ -372,6 +385,13 @@ declare module '@tanstack/react-router' {
       path: '/actualitat'
       fullPath: '/actualitat'
       preLoaderRoute: typeof ActualitatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/avis-legal': {
@@ -541,6 +561,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActualitatRoute: ActualitatRoute,
+  AdminRoute: AdminRoute,
   AvisLegalRoute: AvisLegalRoute,
   ConsultoriaRoute: ConsultoriaRoute,
   ContacteRoute: ContacteRoute,
