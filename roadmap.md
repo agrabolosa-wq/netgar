@@ -39,3 +39,6 @@
 
 - [x] Página "Treballa amb nosaltres" (/contacta/treballa-amb-nosaltres) + bloque en Contacte y enlace en el pie
 - [x] Verificación visual y bilingüe de "Treballa amb nosaltres"
+
+- [x] Añadir las dos fotos reales (fachada de la sede y operaria con abrillantadora) bajo "La nostra història"
+- [x] Verificación bilingüe y responsive de las dos fotos reales de L'equip
