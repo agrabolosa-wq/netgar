@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import politica from "@/assets/politica-qualitat.pdf.asset.json";
 import { Download, FileText } from "lucide-react";
 import { ArrowRight, ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
@@ -115,10 +116,8 @@ export function TeamPage() {
           <Reveal delay={100} className="md:col-span-4 md:col-start-9"><p className="text-base leading-7 text-muted-foreground">{lang === "ca" ? "Una trajectòria construïda des de l'esforç personal fins a una organització de més de cent professionals." : "Una trayectoria construida desde el esfuerzo personal hasta una organización de más de cien profesionales."}</p></Reveal>
         </div>
 
-        <div className="history-image-pair mt-10 md:mt-14">
-          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-image-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
-        </div>
+        <HistorySlideshow />
+
 
 
 
