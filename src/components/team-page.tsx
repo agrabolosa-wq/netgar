@@ -125,6 +125,8 @@ export function TeamPage() {
 
 
 
+
+
         <div className="history-timeline mt-14 md:mt-20">
           {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
             <div className="history-date">{chapter.date}</div>
