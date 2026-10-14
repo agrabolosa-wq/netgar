@@ -257,10 +257,11 @@
 .chapter-marker { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 .chapter-marker span { color: var(--primary); font-family: var(--font-display); font-size: .75rem; font-weight: 700; }
 .chapter-marker p { font-size: .7rem; font-weight: 700; text-transform: uppercase; }
-.history-image-pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(16rem, .85fr); align-items: end; gap: 1.5rem; }
+.history-image-pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(14rem, .85fr); align-items: end; gap: 1.5rem; }
 .history-image { overflow: hidden; }
-.history-image-primary { aspect-ratio: 16 / 9; }
-.history-image-secondary { aspect-ratio: 4 / 5; }
+.history-image-primary { aspect-ratio: 4 / 3; }
+.history-image-secondary { aspect-ratio: 2 / 3; }
+
 .history-image img, .vision-media img { height: 100%; width: 100%; object-fit: cover; opacity: .82; filter: contrast(.92) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
 .history-image:hover img, .vision-media:hover img { opacity: 1; filter: contrast(1.05) saturate(.92); transform: scale(1.015); }
 .history-timeline { border-top: 1px solid var(--border); }
@@ -268,9 +269,6 @@
 .history-date { color: var(--primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; }
 .history-entry h3 { max-width: 24rem; font-family: var(--font-display); font-size: clamp(1.65rem, 2.5vw, 2.4rem); font-weight: 560; line-height: 1.12; }
 .history-entry p { max-width: 42rem; color: var(--muted-foreground); font-size: 1rem; line-height: 1.75; }
-.history-real-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr); align-items: end; gap: 1.5rem; max-width: 68rem; }
-.history-real-primary { aspect-ratio: 4 / 3; }
-.history-real-secondary { aspect-ratio: 2 / 3; }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 4rem; }
 .team-photo-placeholder { display: flex; aspect-ratio: 4 / 5; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; background: var(--surface); color: var(--muted-foreground); transition: background-color 350ms, color 350ms; }
 .team-photo-placeholder svg { width: 1.4rem; height: 1.4rem; stroke-width: 1.35; }
@@ -377,10 +375,8 @@
   .impact-strip-reveal { position: static; transform: none; opacity: 1; margin-top: .65rem; }
   .history-image-pair { grid-template-columns: 1fr; }
   .history-image-primary { aspect-ratio: 4 / 3; }
-  .history-image-secondary { aspect-ratio: 16 / 10; width: 82%; margin-left: auto; margin-top: -3rem; border: .5rem solid var(--surface); }
-  .history-real-pair { grid-template-columns: 1fr; gap: 1.25rem; }
-  .history-real-primary { aspect-ratio: 4 / 3; }
-  .history-real-secondary { width: 68%; margin-inline: auto; aspect-ratio: 2 / 3; }
+  .history-image-secondary { aspect-ratio: 2 / 3; width: 68%; margin-inline: auto; margin-top: -3rem; border: .5rem solid var(--surface); }
+
   .history-entry { grid-template-columns: 3.5rem 1fr; gap: 1.25rem; padding-block: 3rem; }
   .history-entry > :last-child { grid-column: 2; }
   .team-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }

@@ -5,8 +5,6 @@ import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
-import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
-import historyGrowth from "@/assets/netgar-history-growth-mujer-lis.jpg";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
@@ -118,10 +116,11 @@ export function TeamPage() {
         </div>
 
         <div className="history-image-pair mt-16 md:mt-24">
-          <Reveal className="history-image history-image-primary"><img src={history1996} alt={lang === "ca" ? "Recreació visual dels inicis de Netgar en la neteja de xemeneies" : "Recreación visual de los inicios de Netgar en la limpieza de chimeneas"} width={1600} height={1072} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-image-secondary"><img src={historyGrowth} alt={lang === "ca" ? "Recreació visual del creixement familiar de Netgar" : "Recreación visual del crecimiento familiar de Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
+          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
+          <Reveal delay={120} className="history-image history-image-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
         </div>
-        <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Imatges recreades · Arxiu visual Netgar" : "Imágenes recreadas · Archivo visual Netgar"}</p>
+        <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Fotografies reals · Arxiu Netgar" : "Fotografías reales · Archivo Netgar"}</p>
+
 
         <div className="history-timeline mt-20 md:mt-28">
           {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
@@ -131,11 +130,6 @@ export function TeamPage() {
           </Reveal>)}
         </div>
 
-        <div className="history-real-pair mt-20 md:mt-28">
-          <Reveal className="history-image history-real-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-real-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
-        </div>
-        <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Fotografies reals · Arxiu Netgar" : "Fotografías reales · Archivo Netgar"}</p>
       </div>
     </section>
 
