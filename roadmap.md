@@ -42,3 +42,4 @@
 
 - [x] Añadir las dos fotos reales (fachada de la sede y operaria con abrillantadora) bajo "La nostra història"
 - [x] Verificación bilingüe y responsive de las dos fotos reales de L'equip
+- [x] Reducir el tamaño de las dos fotos de "La nostra història" (pareja centrada y pie alineado)
