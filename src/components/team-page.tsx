@@ -8,6 +8,8 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
 import historyGrowth from "@/assets/netgar-history-growth-mujer-lis.jpg";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
+import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
+import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -128,6 +130,12 @@ export function TeamPage() {
             <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}</div>
           </Reveal>)}
         </div>
+
+        <div className="history-image-pair mt-20 md:mt-28">
+          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
+          <Reveal delay={120} className="history-image history-image-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
+        </div>
+        <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Fotografies reals · Arxiu Netgar" : "Fotografías reales · Archivo Netgar"}</p>
       </div>
     </section>
 
