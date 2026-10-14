@@ -5,8 +5,6 @@ import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
-import history1996 from "@/assets/netgar-history-1996-uniforme.jpg";
-import historyGrowth from "@/assets/netgar-history-growth-mujer-lis.jpg";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
