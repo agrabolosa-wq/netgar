@@ -93,6 +93,69 @@ function ChapterMarker({ number, label }: { number: string; label: string }) {
   return <div className="chapter-marker"><span>{number}</span><p>{label}</p></div>;
 }
 
+const historySlides = [
+  {
+    src: seuFacana.url,
+    alt: {
+      ca: "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge",
+      es: "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje",
+    },
+  },
+  {
+    src: operariaTerra.url,
+    alt: {
+      ca: "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional",
+      es: "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional",
+    },
+  },
+];
+
+function HistorySlideshow() {
+  const { lang } = useLanguage();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || historySlides.length < 2) return;
+    const id = window.setInterval(() => setIndex((current) => (current + 1) % historySlides.length), 5000);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  return (
+    <div className="history-slideshow-wrap mt-10 md:mt-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div
+        className="history-slideshow"
+        role="group"
+        aria-roledescription={lang === "ca" ? "carrusel d'imatges" : "carrusel de imágenes"}
+        aria-label={lang === "ca" ? "Fotografies de la història de Netgar" : "Fotografías de la historia de Netgar"}
+      >
+        {historySlides.map((slide, i) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt[lang]}
+            className={i === index ? "is-active" : undefined}
+            aria-hidden={i !== index}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        ))}
+      </div>
+      <div className="history-dots">
+        {historySlides.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            className={i === index ? "history-dot is-active" : "history-dot"}
+            aria-label={lang === "ca" ? `Foto ${i + 1} de ${historySlides.length}` : `Foto ${i + 1} de ${historySlides.length}`}
+            aria-current={i === index}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function TeamPage() {
   const { lang } = useLanguage();
   const copy = <T extends Bilingual>(value: T) => value[lang];
