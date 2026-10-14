@@ -131,9 +131,9 @@ export function TeamPage() {
           </Reveal>)}
         </div>
 
-        <div className="history-image-pair mt-20 md:mt-28">
-          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-image-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
+        <div className="history-real-pair mt-20 md:mt-28">
+          <Reveal className="history-image history-real-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
+          <Reveal delay={120} className="history-image history-real-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
         </div>
         <p className="mt-4 text-right text-[11px] uppercase text-muted-foreground">{lang === "ca" ? "Fotografies reals · Arxiu Netgar" : "Fotografías reales · Archivo Netgar"}</p>
       </div>
