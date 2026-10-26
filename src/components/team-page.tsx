@@ -8,6 +8,12 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
+import team01 from "@/assets/netgar-team-01.jpg.asset.json";
+import team02 from "@/assets/netgar-team-02.jpg.asset.json";
+import team03 from "@/assets/netgar-team-03.jpg.asset.json";
+import team04 from "@/assets/netgar-team-04.jpg.asset.json";
+import team05 from "@/assets/netgar-team-05.jpg.asset.json";
+import team06 from "@/assets/netgar-team-06.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -71,14 +77,14 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 ];
 
 const teamSlots = [
-  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
-  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
-  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" }, photo: team01 },
+  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" }, photo: team02 },
+  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: team03 },
   { name: "Nom i cognoms", role: { ca: "Administració", es: "Administración" } },
   { name: "Nom i cognoms", role: { ca: "Persones i PRL", es: "Personas y PRL" } },
-  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" } },
-  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
-  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
+  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" }, photo: team04 },
+  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" }, photo: team05 },
+  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" }, photo: team06 },
 ];
 
 const pillars = [
@@ -140,7 +146,9 @@ export function TeamPage() {
         </Reveal>
         <div className="team-grid mt-16 md:mt-20">
           {teamSlots.map((person, index) => <Reveal key={index} delay={(index % 4) * 70} className="team-card">
-            <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>
+            {person.photo
+              ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" /></div>
+              : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
             <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
           </Reveal>)}
         </div>
