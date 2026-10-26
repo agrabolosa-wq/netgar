@@ -80,10 +80,15 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
   },
 ];
 
-const teamSlots: { name: string; role: Bilingual; photo?: { url: string }; zoom?: number }[] = [
+type TeamSlot = { name: string; role: Bilingual; photo?: { url: string }; zoom?: number };
+
+const directionSlots: TeamSlot[] = [
   { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.12 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
+];
+
+const teamSlots: TeamSlot[] = [
   { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
   { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
   { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
@@ -93,6 +98,17 @@ const teamSlots: { name: string; role: Bilingual; photo?: { url: string }; zoom?
   { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
   { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
 ];
+
+function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"; delay: number }) {
+  return (
+    <Reveal delay={delay} className="team-card">
+      {person.photo
+        ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, transformOrigin: "center top" }} /></div>
+        : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
+      <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{person.role[lang]}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
+    </Reveal>
+  );
+}
 
 const pillars = [
   { icon: RefreshCw, title: { ca: "Millora contínua", es: "Mejora continua" }, text: { ca: "Evolucionem processos, serveis i equips.", es: "Evolucionamos procesos, servicios y equipos." }, longText: { ca: "Aspirem a ser una empresa de referència en el sector de la neteja professional, apostant de manera constant per la millora contínua dels nostres processos, serveis i equips de treball, amb l'objectiu d'oferir sempre el millor resultat possible a cada client.", es: "Aspiramos a ser una empresa de referencia en el sector de la limpieza profesional, apostando de forma constante por la mejora continua de nuestros procesos, servicios y equipos de trabajo, con el objetivo de ofrecer siempre el mejor resultado posible a cada cliente." }, link: "/metode-netgar", linkText: { ca: "Descobreix el Mètode Netgar", es: "Descubre el Método Netgar" } },
@@ -152,13 +168,11 @@ export function TeamPage() {
           <div className="md:col-span-7"><h2 className="section-title">{lang === "ca" ? "L'equip" : "El equipo"}</h2></div>
           <p className="max-w-lg text-lg leading-8 text-muted-foreground md:col-span-4 md:col-start-9">{lang === "ca" ? "L'equip d'oficines coordina, acompanya i dona suport a cada servei perquè tot funcioni amb rigor i proximitat." : "El equipo de oficinas coordina, acompaña y presta apoyo a cada servicio para que todo funcione con rigor y proximidad."}</p>
         </Reveal>
-        <div className="team-grid mt-16 md:mt-20">
-          {teamSlots.map((person, index) => <Reveal key={index} delay={(index % 4) * 70} className="team-card">
-            {person.photo
-              ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, transformOrigin: "center top" }} /></div>
-              : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
-            <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
-          </Reveal>)}
+        <div className="direction-grid mt-16 md:mt-20">
+          {directionSlots.map((person, index) => <TeamCard key={`${person.role.ca}-${index}`} person={person} lang={lang} delay={index * 70} />)}
+        </div>
+        <div className="team-grid mt-20 md:mt-28">
+          {teamSlots.map((person, index) => <TeamCard key={`${person.role.ca}-${index}`} person={person} lang={lang} delay={(index % 4) * 70} />)}
         </div>
         <p className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground">{lang === "ca" ? "Fitxes preparades per incorporar els retrats, noms, càrrecs i descripcions definitius." : "Fichas preparadas para incorporar los retratos, nombres, cargos y descripciones definitivos."}</p>
       </div>
