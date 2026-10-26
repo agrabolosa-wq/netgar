@@ -146,7 +146,9 @@ export function TeamPage() {
         </Reveal>
         <div className="team-grid mt-16 md:mt-20">
           {teamSlots.map((person, index) => <Reveal key={index} delay={(index % 4) * 70} className="team-card">
-            <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>
+            {person.photo
+              ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" /></div>
+              : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
             <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
           </Reveal>)}
         </div>
