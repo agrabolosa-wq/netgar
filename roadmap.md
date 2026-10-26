@@ -7,6 +7,7 @@
 - [x] Mostrar las fotos del equipo sin opacidad desde el principio
 - [x] Poner la foto del capítulo 02 pequeña y a la izquierda, bajo el título
 - [x] Ampliar un poco el retrato de Direcció General
+- [x] Separar los tres directores en una rejilla centrada y bajar la cuarta ficha al equipo
 - [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience
