@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
 import image from "@/assets/home-office-clean.jpg";
+import bandAsset from "@/assets/netgar-oficines-sala-reunions.jpg.asset.json";
 
 const DATA: SpecializedPageData = {
   kicker: { ca: "Sectors · Oficines", es: "Sectores · Oficinas" },
@@ -8,6 +9,10 @@ const DATA: SpecializedPageData = {
   intro: { ca: "Neteja discreta i constant per a oficines, despatxos i espais corporatius: horaris flexibles, personal fix i un estàndard visible cada dia.", es: "Limpieza discreta y constante para oficinas, despachos y espacios corporativos: horarios flexibles, personal fijo y un estándar visible cada día." },
   image,
   imageAlt: { ca: "Oficina neta i lluminosa mantinguda per Netgar", es: "Oficina limpia y luminosa mantenida por Netgar" },
+  bandImage: {
+    src: bandAsset.url,
+    alt: { ca: "Sala de reunions neta i enllestida per l'equip de Netgar abans de l'inici de la jornada", es: "Sala de reuniones limpia y preparada por el equipo de Netgar antes del inicio de la jornada" },
+  },
   highlights: [
     { value: { ca: "Personal fix", es: "Personal fijo" }, label: { ca: "La mateixa persona de referència, amb suplències cobertes.", es: "La misma persona de referencia, con suplencias cubiertas." } },
     { value: { ca: "Horari flexible", es: "Horario flexible" }, label: { ca: "Abans d'obrir, en horari de migdia o després del tancament.", es: "Antes de abrir, a mediodía o después del cierre." } },
