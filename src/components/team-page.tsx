@@ -77,14 +77,14 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 ];
 
 const teamSlots = [
-  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
-  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
-  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" }, photo: team01 },
+  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" }, photo: team02 },
+  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: team03 },
   { name: "Nom i cognoms", role: { ca: "Administració", es: "Administración" } },
   { name: "Nom i cognoms", role: { ca: "Persones i PRL", es: "Personas y PRL" } },
-  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" } },
-  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
-  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
+  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" }, photo: team04 },
+  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" }, photo: team05 },
+  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" }, photo: team06 },
 ];
 
 const pillars = [
