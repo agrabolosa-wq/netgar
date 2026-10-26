@@ -57,3 +57,5 @@
 - [x] Reducir el tamaño de las dos fotos de "La nostra història" (pareja centrada y pie alineado)
 - [x] Retirar el carrusel de "La nostra història" i tornar a les dues fotos fixes
 - [x] Verificació bilingüe i responsive de les fotos fixes restaurades
+- [x] Alinear la persona del retrat de Direcció General amb l'alçada dels altres dos directors
+- [x] Eliminar la imatge de la sala de reunions de la pàgina d'Oficines
