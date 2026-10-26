@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Colocar retratos del equipo según las instrucciones de Aina (foto por foto)
+- [x] Añadir la foto DSC02206 al capítulo 02 de "La nostra història"
 - [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience

@@ -8,10 +8,14 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
+import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
+import direccioGeneral from "@/assets/netgar-team-direccio-general.jpg.asset.json";
+import adjunta1 from "@/assets/netgar-team-adjunta-1.jpg.asset.json";
+import adjunta2 from "@/assets/netgar-team-adjunta-2.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
-const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[] }[] = [
+const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]; image?: { src: string; alt: Bilingual; width: number; height: number } }[] = [
   {
     date: "1996",
     title: { ca: "Uns inicis marcats per l'esforç personal", es: "Unos inicios marcados por el esfuerzo personal" },
@@ -39,6 +43,12 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
         es: "Este proceso ha permitido que Netgar se consolide hoy como una empresa de más de 100 profesionales, con un equipo de oficinas de más de 10 personas dedicadas a la gestión, la coordinación y el apoyo continuo de los servicios. Esta evolución no solo ha significado un crecimiento cuantitativo, sino también un salto cualitativo en la forma de entender y gestionar el negocio, incorporando procesos, herramientas y criterios propios de una organización moderna y profesionalizada.",
       },
     ],
+    image: {
+      src: historia02.url,
+      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
+      width: 1920,
+      height: 1536,
+    },
   },
   {
     date: "2020—26",
@@ -71,9 +81,9 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 ];
 
 const teamSlots: { name: string; role: Bilingual; photo?: { url: string } }[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" } },
-  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
-  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral },
+  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
+  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
   { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
   { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
   { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
@@ -127,7 +137,7 @@ export function TeamPage() {
           {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
             <div className="history-date">{chapter.date}</div>
             <div><h3>{copy(chapter.title)}</h3></div>
-            <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}</div>
+            <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}{chapter.image && <div className="history-entry-image"><img src={chapter.image.src} alt={copy(chapter.image.alt)} width={chapter.image.width} height={chapter.image.height} loading="lazy" /></div>}</div>
           </Reveal>)}
         </div>
 
