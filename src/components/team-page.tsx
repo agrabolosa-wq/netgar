@@ -8,6 +8,12 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
+import team01 from "@/assets/netgar-team-01.jpg.asset.json";
+import team02 from "@/assets/netgar-team-02.jpg.asset.json";
+import team03 from "@/assets/netgar-team-03.jpg.asset.json";
+import team04 from "@/assets/netgar-team-04.jpg.asset.json";
+import team05 from "@/assets/netgar-team-05.jpg.asset.json";
+import team06 from "@/assets/netgar-team-06.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
