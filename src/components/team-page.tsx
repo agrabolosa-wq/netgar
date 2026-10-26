@@ -83,7 +83,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 type TeamSlot = { name: string; role: Bilingual; photo?: { url: string }; zoom?: number };
 
 const directionSlots: TeamSlot[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.12 },
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.22 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
 ];

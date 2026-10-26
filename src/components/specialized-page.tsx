@@ -14,6 +14,7 @@ export type SpecializedPageData = {
   intro: B;
   image: string;
   imageAlt: B;
+  bandImage?: { src: string; alt: B };
   highlights: { value: B; label: B }[];
   includes: { title: B; text: B }[];
   process: { title: B; text: B }[];
@@ -84,7 +85,13 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
             </Reveal>
           ))}
         </div>
+        {data.bandImage && (
+          <Reveal className="specialized-band">
+            <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={1280} loading="lazy" />
+          </Reveal>
+        )}
       </section>
+
 
       <section className="border-y border-border bg-surface">
         <div className="home-shell py-20 md:py-28">
