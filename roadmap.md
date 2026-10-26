@@ -5,6 +5,7 @@
 - [x] Cambiar el retrato de Direcció General por DSC02143
 - [x] Reducir el tamaño de la foto del capítulo 02
 - [ ] Mostrar las fotos del equipo sin opacidad desde el principio
+- [ ] Poner la foto del capítulo 02 pequeña y a la izquierda, bajo el título
 - [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience
