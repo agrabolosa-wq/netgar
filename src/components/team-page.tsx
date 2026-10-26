@@ -8,10 +8,12 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
+import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
+import direccioGeneral from "@/assets/netgar-team-direccio-general.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
-const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[] }[] = [
+const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]; image?: { src: string; alt: Bilingual; width: number; height: number } }[] = [
   {
     date: "1996",
     title: { ca: "Uns inicis marcats per l'esforç personal", es: "Unos inicios marcados por el esfuerzo personal" },
@@ -39,6 +41,12 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
         es: "Este proceso ha permitido que Netgar se consolide hoy como una empresa de más de 100 profesionales, con un equipo de oficinas de más de 10 personas dedicadas a la gestión, la coordinación y el apoyo continuo de los servicios. Esta evolución no solo ha significado un crecimiento cuantitativo, sino también un salto cualitativo en la forma de entender y gestionar el negocio, incorporando procesos, herramientas y criterios propios de una organización moderna y profesionalizada.",
       },
     ],
+    image: {
+      src: historia02.url,
+      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
+      width: 1920,
+      height: 1536,
+    },
   },
   {
     date: "2020—26",
@@ -71,7 +79,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 ];
 
 const teamSlots: { name: string; role: Bilingual; photo?: { url: string } }[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
   { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
