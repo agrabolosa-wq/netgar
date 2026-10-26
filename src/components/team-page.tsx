@@ -10,6 +10,8 @@ import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
 import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
 import direccioGeneral from "@/assets/netgar-team-direccio-general.jpg.asset.json";
+import adjunta1 from "@/assets/netgar-team-adjunta-1.jpg.asset.json";
+import adjunta2 from "@/assets/netgar-team-adjunta-2.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -135,7 +137,7 @@ export function TeamPage() {
           {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
             <div className="history-date">{chapter.date}</div>
             <div><h3>{copy(chapter.title)}</h3></div>
-            <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}</div>
+            <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}{chapter.image && <div className="history-entry-image"><img src={chapter.image.src} alt={copy(chapter.image.alt)} width={chapter.image.width} height={chapter.image.height} loading="lazy" /></div>}</div>
           </Reveal>)}
         </div>
 
