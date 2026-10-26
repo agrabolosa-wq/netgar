@@ -10,7 +10,7 @@
 - [x] Separar los tres directores en una rejilla centrada y bajar la cuarta ficha al equipo
 - [x] Añadir la foto de la sala de reunions a la página de Oficines
 - [x] Ampliar todavía un poco más el retrato de Direcció General
-- [ ] Hacer la foto de Oficines más pequeña, discreta e integrada en la página
+- [x] Hacer la foto de Oficines más pequeña, discreta e integrada en la página
 - [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience
