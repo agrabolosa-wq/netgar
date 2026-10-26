@@ -85,17 +85,13 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
             </Reveal>
           ))}
         </div>
+        {data.bandImage && (
+          <Reveal className="specialized-band">
+            <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={1280} loading="lazy" />
+          </Reveal>
+        )}
       </section>
 
-      {data.bandImage && (
-        <section className="home-shell py-16 md:py-24">
-          <Reveal>
-            <div className="specialized-band">
-              <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={960} loading="lazy" />
-            </div>
-          </Reveal>
-        </section>
-      )}
 
       <section className="border-y border-border bg-surface">
         <div className="home-shell py-20 md:py-28">

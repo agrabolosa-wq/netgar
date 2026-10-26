@@ -243,8 +243,9 @@
 .content-hero-media { height: clamp(25rem, 48vw, 43rem); overflow: hidden; }
 .content-hero-media img { opacity: .78; filter: contrast(.88) saturate(.76); transition: opacity 650ms, filter 650ms, transform 700ms cubic-bezier(.22,.68,.24,1); }
 .content-hero-media:hover img { opacity: 1; filter: contrast(1.08) saturate(.98); transform: scale(1.02); }
-.specialized-band { overflow: hidden; background: var(--surface); }
-.specialized-band img { display: block; width: 100%; height: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 45%; }
+.specialized-band { width: min(100%, 28rem); margin: 4rem auto 0; overflow: hidden; background: var(--surface); }
+.specialized-band img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; opacity: .8; filter: contrast(.9) saturate(.7); transition: opacity 650ms, filter 650ms, transform 700ms cubic-bezier(.22,.68,.24,1); }
+.specialized-band:hover img { opacity: 1; filter: contrast(1.02) saturate(.88); transform: scale(1.015); }
 .content-row { transition: background-color 350ms; }
 .content-row:hover { background: color-mix(in oklab, var(--background) 55%, var(--brand-soft)); }
 .accordion-item { transition: background-color 350ms; }
@@ -379,7 +380,7 @@
   .hero-wash { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 100%, transparent) 0%, color-mix(in oklab, var(--background) 80%, transparent) 55%, color-mix(in oklab, var(--background) 30%, transparent) 82%, transparent 100%); }
   .solution-band img { min-height: 19rem; }
   .content-hero-media { height: 28rem; }
-  .specialized-band img { aspect-ratio: 4 / 3; }
+  .specialized-band { width: min(100%, 20rem); margin-top: 3rem; }
   .impact-strip-inner { grid-template-columns: 1fr; }
   .impact-strip-cell { height: auto; min-height: 5.5rem; padding-block: 1.25rem; }
   .impact-strip-cell + .impact-strip-cell::after { inset-block: 0; inset-inline: 1.25rem; top: 0; left: auto; width: auto; height: 1px; }
