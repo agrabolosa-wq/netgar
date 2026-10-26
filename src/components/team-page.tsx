@@ -80,10 +80,10 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
   },
 ];
 
-type TeamSlot = { name: string; role: Bilingual; photo?: { url: string }; zoom?: number };
+type TeamSlot = { name: string; role: Bilingual; photo?: { url: string }; zoom?: number; dy?: string };
 
 const directionSlots: TeamSlot[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.22 },
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.22, dy: "0 -10%" },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
 ];
@@ -103,7 +103,7 @@ function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"
   return (
     <Reveal delay={delay} className="team-card">
       {person.photo
-        ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, transformOrigin: "center top" }} /></div>
+        ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, translate: person.dy ?? "0px 0px", transformOrigin: "center top" }} /></div>
         : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
       <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{person.role[lang]}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
     </Reveal>
