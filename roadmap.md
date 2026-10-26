@@ -1,6 +1,8 @@
 # Roadmap
 - [x] Colocar retratos del equipo según las instrucciones de Aina (foto por foto)
 - [x] Añadir la foto DSC02206 al capítulo 02 de "La nostra història"
+- [x] Reubicar la foto del capítulo 02 como banda ancha bajo el título
+- [x] Cambiar el retrato de Direcció General por DSC02143
 - [x] Complete and verify Catalan/Spanish translations across all pages and shared controls.
 - [x] Design system and branded shell
 - [x] Bilingual home experience
