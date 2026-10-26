@@ -276,6 +276,7 @@
 .history-entry-image img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; opacity: .82; filter: contrast(.92) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
 .history-entry-image:hover img { opacity: 1; filter: contrast(1.05) saturate(.92); transform: scale(1.015); }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 4rem; }
+.direction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; row-gap: 4rem; width: min(100%, 54rem); margin-inline: auto; }
 .team-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
 .team-photo img { height: 100%; width: 100%; object-fit: cover; object-position: top center; transition: transform 800ms cubic-bezier(.22,.68,.24,1); }
 .team-card:hover .team-photo img { transform: scale(1.015); }
@@ -391,6 +392,7 @@
   .history-entry-body { grid-column: 2; }
   .history-entry-image img { aspect-ratio: 4 / 3; }
   .team-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }
+  .direction-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }
   .team-card { margin-inline: auto; width: min(100%, 22rem); }
   .vision-media { aspect-ratio: 4 / 3; }
   .vision-pillars { grid-template-columns: 1fr; }
@@ -410,6 +412,7 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .home-shell { width: calc(100% - 5rem); }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .direction-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 44rem); column-gap: 1.25rem; }
   .vision-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .history-entry { grid-template-columns: 6rem minmax(12rem, .8fr) minmax(18rem, 1.2fr); gap: 2rem; }
   .iso-panel { grid-template-columns: 10rem minmax(0, 1fr); }
