@@ -9,7 +9,7 @@ import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
 import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
-import direccioGeneral from "@/assets/netgar-team-direccio-general.jpg.asset.json";
+import direccioGeneral from "@/assets/netgar-team-direccio-general-2.jpg.asset.json";
 import adjunta1 from "@/assets/netgar-team-adjunta-1.jpg.asset.json";
 import adjunta2 from "@/assets/netgar-team-adjunta-2.jpg.asset.json";
 
@@ -80,8 +80,8 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
   },
 ];
 
-const teamSlots: { name: string; role: Bilingual; photo?: { url: string } }[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral },
+const teamSlots: { name: string; role: Bilingual; photo?: { url: string }; zoom?: number }[] = [
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.12 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
   { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
   { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
@@ -136,8 +136,9 @@ export function TeamPage() {
         <div className="history-timeline mt-14 md:mt-20">
           {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
             <div className="history-date">{chapter.date}</div>
-            <div><h3>{copy(chapter.title)}</h3></div>
-            <div className="space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}{chapter.image && <div className="history-entry-image"><img src={chapter.image.src} alt={copy(chapter.image.alt)} width={chapter.image.width} height={chapter.image.height} loading="lazy" /></div>}</div>
+            <div className="history-entry-title"><h3>{copy(chapter.title)}</h3></div>
+            {chapter.image && <div className="history-entry-image"><img src={chapter.image.src} alt={copy(chapter.image.alt)} width={chapter.image.width} height={chapter.image.height} loading="lazy" /></div>}
+            <div className="history-entry-body space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}</div>
           </Reveal>)}
         </div>
 
@@ -154,7 +155,7 @@ export function TeamPage() {
         <div className="team-grid mt-16 md:mt-20">
           {teamSlots.map((person, index) => <Reveal key={index} delay={(index % 4) * 70} className="team-card">
             {person.photo
-              ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" /></div>
+              ? <div className="team-photo"><img src={person.photo.url} alt={lang === "ca" ? `Retrat professional d'un membre de l'equip de Netgar, àrea de ${person.role.ca.toLowerCase()}` : `Retrato profesional de un miembro del equipo de Netgar, área de ${person.role.es.toLowerCase()}`} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, transformOrigin: "center top" }} /></div>
               : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
             <div className="border-t border-border pt-5"><p className="text-xl font-medium">{lang === "ca" ? person.name : "Nombre y apellidos"}</p><p className="mt-1 text-sm font-semibold text-primary">{copy(person.role)}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
           </Reveal>)}
