@@ -71,6 +71,9 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
 ];
 
 const teamSlots: { name: string; role: Bilingual; photo?: { url: string } }[] = [
+  { name: "Nom i cognoms", role: { ca: "Direcció General", es: "Dirección General" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
+  { name: "Nom i cognoms", role: { ca: "Direcció adjunta", es: "Dirección adjunta" } },
   { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
   { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
   { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
