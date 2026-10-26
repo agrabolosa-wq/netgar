@@ -8,12 +8,6 @@ import { useLanguage, type Language } from "@/lib/i18n";
 import visionImage from "@/assets/netgar-vision-mujer-lis.jpg";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
-import team01 from "@/assets/netgar-team-01.jpg.asset.json";
-import team02 from "@/assets/netgar-team-02.jpg.asset.json";
-import team03 from "@/assets/netgar-team-03.jpg.asset.json";
-import team04 from "@/assets/netgar-team-04.jpg.asset.json";
-import team05 from "@/assets/netgar-team-05.jpg.asset.json";
-import team06 from "@/assets/netgar-team-06.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -76,15 +70,15 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
   },
 ];
 
-const teamSlots = [
-  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" }, photo: team01 },
-  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" }, photo: team02 },
-  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: team03 },
+const teamSlots: { name: string; role: Bilingual; photo?: { url: string } }[] = [
+  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
+  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
+  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
   { name: "Nom i cognoms", role: { ca: "Administració", es: "Administración" } },
   { name: "Nom i cognoms", role: { ca: "Persones i PRL", es: "Personas y PRL" } },
-  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" }, photo: team04 },
-  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" }, photo: team05 },
-  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" }, photo: team06 },
+  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" } },
+  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
+  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
 ];
 
 const pillars = [
