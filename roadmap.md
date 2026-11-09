@@ -59,3 +59,14 @@
 - [x] Verificació bilingüe i responsive de les fotos fixes restaurades
 - [x] Alinear la persona del retrat de Direcció General amb l'alçada dels altres dos directors
 - [x] Eliminar la imatge de la sala de reunions de la pàgina d'Oficines
+- [x] Afegir el retrat de Domniki Konstantinidou just després dels tres directors
+- [x] Posar els noms reals als tres directors: Pedro Linares, Iolanda Linares i Nil Linares
+- [ ] Posar Recepció com a càrrec de Domniki Konstantinidou
+- [x] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
+- [x] Afegir Ana Gálvez (Operacions i planificació) al costat de Natalia
+- [x] Ampliar Natalia i Ana a la mida de Domniki i posar el fons d'Ana blanc
+- [x] Afegir Aina Grabolosa (Qualitat i medi ambient) al costat d'Ana
+- [x] Fer que Ana es vegi una mica més lluny, com Domniki i Natalia
+- [x] Afegir Zou (Administració i compres) a la fila de l'equip
+- [x] Igualar els fons de Direcció General i Direcció adjunta al de Domniki i Natalia — revertit a petició de l'Aina
+- [x] Posar Marta Roma (Gestió de persones) amb la seva foto
