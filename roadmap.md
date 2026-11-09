@@ -61,3 +61,5 @@
 - [x] Eliminar la imatge de la sala de reunions de la pàgina d'Oficines
 - [x] Afegir el retrat de Domniki Konstantinidou just després dels tres directors
 - [x] Posar els noms reals als tres directors: Pedro Linares, Iolanda Linares i Nil Linares
+- [ ] Posar Recepció com a càrrec de Domniki Konstantinidou
+- [ ] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
