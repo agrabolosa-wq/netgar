@@ -19,6 +19,8 @@ import aina from "@/assets/netgar-team-aina.jpg.asset.json";
 import zou from "@/assets/netgar-team-zou.jpg.asset.json";
 import marta from "@/assets/netgar-team-marta.jpg.asset.json";
 import isabel from "@/assets/netgar-team-isabel.jpg.asset.json";
+import soledad from "@/assets/netgar-team-soledad.jpg.asset.json";
+import josep from "@/assets/netgar-team-josep.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -100,20 +102,11 @@ const directionPairSlots: TeamSlot[] = [
   { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia, zoom: 1.12 },
   { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.12 },
   { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: aina },
-  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.145 },
+  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.08 },
   { name: "Marta Roma", role: { ca: "Gestió de persones", es: "Gestión de personas" }, photo: marta, zoom: 1.061 },
-  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel, zoom: 1.075 },
-];
-
-const teamSlots: TeamSlot[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
-  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
-  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
-  { name: "Nom i cognoms", role: { ca: "Administració", es: "Administración" } },
-  { name: "Nom i cognoms", role: { ca: "Persones i PRL", es: "Personas y PRL" } },
-  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" } },
-  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
-  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
+  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel },
+  { name: "Soledad Rodríguez", role: { ca: "Encarregada d'equip", es: "Encargada de equipo" }, photo: soledad, zoom: 1.02 },
+  { name: "Josep Casado", role: { ca: "Encarregat d'equip", es: "Encargado de equipo" }, photo: josep, zoom: 1.02 },
 ];
 
 function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"; delay: number }) {
@@ -199,10 +192,6 @@ export function TeamPage() {
         <div className="direction-row mt-14 md:mt-16">
           {directionPairSlots.map((person, index) => <TeamCard key={`${person.name}-${index}`} person={person} lang={lang} delay={directionSlots.length * 70 + index * 70} />)}
         </div>
-        <div className="team-grid mt-20 md:mt-28">
-          {teamSlots.map((person, index) => <TeamCard key={`${person.role.ca}-${index}`} person={person} lang={lang} delay={(index % 4) * 70} />)}
-        </div>
-        <p className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground">{lang === "ca" ? "Fitxes preparades per incorporar els retrats, noms, càrrecs i descripcions definitius." : "Fichas preparadas para incorporar los retratos, nombres, cargos y descripciones definitivos."}</p>
       </div>
     </section>
 
