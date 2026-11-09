@@ -68,3 +68,5 @@
 - [x] Afegir Aina Grabolosa (Qualitat i medi ambient) al costat d'Ana
 - [x] Fer que Ana es vegi una mica més lluny, com Domniki i Natalia
 - [x] Afegir Zou (Administració i compres) a la fila de l'equip
+- [ ] Igualar els fons de Direcció General i Direcció adjunta al de Domniki i Natalia
+- [ ] Posar Marta Roma (Gestió de persones) — falta la seva foto
