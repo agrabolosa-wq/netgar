@@ -16,6 +16,7 @@ import domniki from "@/assets/netgar-team-domniki.jpg.asset.json";
 import natalia from "@/assets/netgar-team-natalia.jpg.asset.json";
 import ana from "@/assets/netgar-team-ana.jpg.asset.json";
 import aina from "@/assets/netgar-team-aina.jpg.asset.json";
+import zou from "@/assets/netgar-team-zou.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -97,6 +98,7 @@ const directionPairSlots: TeamSlot[] = [
   { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia, zoom: 1.12 },
   { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.12 },
   { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: aina },
+  { name: "Zou", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.145 },
 ];
 
 const teamSlots: TeamSlot[] = [
