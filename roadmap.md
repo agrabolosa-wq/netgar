@@ -76,3 +76,4 @@
 - [x] Retroceder un poco la foto de Isabel Sabariego para que se le vea el codo
 - [x] Afegir Soledad Rodríguez (Encarregada d'equip)
 - [x] Afegir Josep Casado (Encarregada d'equip) al costat de Soledad
+- [x] Agrupar las fotos del equipo en filas de tres personas
