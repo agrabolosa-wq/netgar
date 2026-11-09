@@ -109,17 +109,6 @@ const directionPairSlots: TeamSlot[] = [
   { name: "Josep Casado", role: { ca: "Encarregat d'equip", es: "Encargado de equipo" }, photo: josep, zoom: 1.02 },
 ];
 
-const teamSlots: TeamSlot[] = [
-  { name: "Nom i cognoms", role: { ca: "Direcció", es: "Dirección" } },
-  { name: "Nom i cognoms", role: { ca: "Coordinació de serveis", es: "Coordinación de servicios" } },
-  { name: "Nom i cognoms", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" } },
-  { name: "Nom i cognoms", role: { ca: "Administració", es: "Administración" } },
-  { name: "Nom i cognoms", role: { ca: "Persones i PRL", es: "Personas y PRL" } },
-  { name: "Nom i cognoms", role: { ca: "Atenció al client", es: "Atención al cliente" } },
-  { name: "Nom i cognoms", role: { ca: "Supervisió", es: "Supervisión" } },
-  { name: "Nom i cognoms", role: { ca: "Suport operatiu", es: "Apoyo operativo" } },
-];
-
 function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"; delay: number }) {
   const nameIsPlaceholder = person.name === "Nom i cognoms";
   const roleIsPlaceholder = person.role.ca === "Càrrec";
@@ -203,10 +192,6 @@ export function TeamPage() {
         <div className="direction-row mt-14 md:mt-16">
           {directionPairSlots.map((person, index) => <TeamCard key={`${person.name}-${index}`} person={person} lang={lang} delay={directionSlots.length * 70 + index * 70} />)}
         </div>
-        <div className="team-grid mt-20 md:mt-28">
-          {teamSlots.map((person, index) => <TeamCard key={`${person.role.ca}-${index}`} person={person} lang={lang} delay={(index % 4) * 70} />)}
-        </div>
-        <p className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground">{lang === "ca" ? "Fitxes preparades per incorporar els retrats, noms, càrrecs i descripcions definitius." : "Fichas preparadas para incorporar los retratos, nombres, cargos y descripciones definitivos."}</p>
       </div>
     </section>
 
