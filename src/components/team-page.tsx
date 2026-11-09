@@ -102,7 +102,7 @@ const directionPairSlots: TeamSlot[] = [
   { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia, zoom: 1.12 },
   { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.12 },
   { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: aina },
-  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.145 },
+  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.08 },
   { name: "Marta Roma", role: { ca: "Gestió de persones", es: "Gestión de personas" }, photo: marta, zoom: 1.061 },
   { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel },
   { name: "Soledad Rodríguez", role: { ca: "Encarregada d'equip", es: "Encargada de equipo" }, photo: soledad, zoom: 1.10 },

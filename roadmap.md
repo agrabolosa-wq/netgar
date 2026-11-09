@@ -78,3 +78,4 @@
 - [x] Afegir Josep Casado (Encarregada d'equip) al costat de Soledad
 - [x] Agrupar las fotos del equipo en filas de tres personas
 - [x] Alejar a Soledad y un poco a Josep para igualar la perspectiva
+- [x] Alejar un poco a Mounssef Zoubair
