@@ -75,3 +75,4 @@
 - [x] Afegir Isabel Sabariego (Supervisora de qualitat) al costat de Marta Roma
 - [x] Retroceder un poco la foto de Isabel Sabariego para que se le vea el codo
 - [x] Afegir Soledad Rodríguez (Encarregada d'equip)
+- [x] Afegir Josep Casado (Encarregada d'equip) al costat de Soledad

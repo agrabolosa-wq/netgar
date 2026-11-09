@@ -19,6 +19,7 @@ import aina from "@/assets/netgar-team-aina.jpg.asset.json";
 import zou from "@/assets/netgar-team-zou.jpg.asset.json";
 import marta from "@/assets/netgar-team-marta.jpg.asset.json";
 import isabel from "@/assets/netgar-team-isabel.jpg.asset.json";
+import soledad from "@/assets/netgar-team-soledad.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -102,7 +103,8 @@ const directionPairSlots: TeamSlot[] = [
   { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: aina },
   { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.145 },
   { name: "Marta Roma", role: { ca: "Gestió de persones", es: "Gestión de personas" }, photo: marta, zoom: 1.061 },
-  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel, zoom: 1.075 },
+  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel },
+  { name: "Soledad Rodríguez", role: { ca: "Encarregada d'equip", es: "Encargada de equipo" }, photo: soledad, zoom: 1.195 },
 ];
 
 const teamSlots: TeamSlot[] = [
