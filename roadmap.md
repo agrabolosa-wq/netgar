@@ -70,3 +70,5 @@
 - [x] Afegir Zou (Administració i compres) a la fila de l'equip
 - [x] Igualar els fons de Direcció General i Direcció adjunta al de Domniki i Natalia — revertit a petició de l'Aina
 - [x] Posar Marta Roma (Gestió de persones) amb la seva foto
+- [x] Afegir "Canal de denúncies" al peu (enllaç extern a Lapsowork)
+- [x] Afegir al peu el bloc "Amb el suport de" amb els logos de la Generalitat i la Unió Europea
