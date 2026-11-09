@@ -64,4 +64,6 @@
 - [ ] Posar Recepció com a càrrec de Domniki Konstantinidou
 - [x] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
 - [x] Afegir Ana Gálvez (Operacions i planificació) al costat de Natalia
-- [ ] Ampliar Natalia i Ana a la mida de Domniki i posar el fons d'Ana blanc
+- [x] Ampliar Natalia i Ana a la mida de Domniki i posar el fons d'Ana blanc
+- [ ] Afegir Aina Grabolosa (Qualitat i medi ambient) al costat d'Ana
+- [ ] Fer que Ana es vegi una mica més lluny, com Domniki i Natalia
