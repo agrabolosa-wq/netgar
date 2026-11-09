@@ -59,3 +59,5 @@
 - [x] Verificació bilingüe i responsive de les fotos fixes restaurades
 - [x] Alinear la persona del retrat de Direcció General amb l'alçada dels altres dos directors
 - [x] Eliminar la imatge de la sala de reunions de la pàgina d'Oficines
+- [ ] Afegir el retrat de Domniki Konstantinidou just després dels tres directors
+- [ ] Posar els noms reals als tres directors: Pedro Linares, Iolanda Linares i Nil Linares
