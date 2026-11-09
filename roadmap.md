@@ -65,5 +65,6 @@
 - [x] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
 - [x] Afegir Ana Gálvez (Operacions i planificació) al costat de Natalia
 - [x] Ampliar Natalia i Ana a la mida de Domniki i posar el fons d'Ana blanc
-- [ ] Afegir Aina Grabolosa (Qualitat i medi ambient) al costat d'Ana
-- [ ] Afegir Zou (Administració i compres) a la fila de l'equip
+- [x] Afegir Aina Grabolosa (Qualitat i medi ambient) al costat d'Ana
+- [x] Fer que Ana es vegi una mica més lluny, com Domniki i Natalia
+- [x] Afegir Zou (Administració i compres) a la fila de l'equip
