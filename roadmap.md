@@ -73,3 +73,5 @@
 - [x] Afegir "Canal de denúncies" al peu (enllaç extern a Lapsowork)
 - [x] Afegir al peu el bloc "Amb el suport de" amb els logos de la Generalitat i la Unió Europea
 - [x] Afegir Isabel Sabariego (Supervisora de qualitat) al costat de Marta Roma
+- [x] Retroceder un poco la foto de Isabel Sabariego para que se le vea el codo
+- [x] Afegir Soledad Rodríguez (Encarregada d'equip)
