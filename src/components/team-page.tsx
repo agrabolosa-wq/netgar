@@ -94,7 +94,7 @@ const directionSlots: TeamSlot[] = [
 const directionPairSlots: TeamSlot[] = [
   { name: "Domniki Konstantinidou", role: { ca: "Recepció", es: "Recepción" }, photo: domniki },
   { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia, zoom: 1.12 },
-  { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.28, dy: "2% 0%" },
+  { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.12 },
 ];
 
 const teamSlots: TeamSlot[] = [
