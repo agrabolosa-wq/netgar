@@ -72,3 +72,4 @@
 - [x] Posar Marta Roma (Gestió de persones) amb la seva foto
 - [x] Afegir "Canal de denúncies" al peu (enllaç extern a Lapsowork)
 - [x] Afegir al peu el bloc "Amb el suport de" amb els logos de la Generalitat i la Unió Europea
+- [x] Afegir Isabel Sabariego (Supervisora de qualitat) al costat de Marta Roma
