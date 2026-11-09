@@ -63,3 +63,4 @@
 - [x] Posar els noms reals als tres directors: Pedro Linares, Iolanda Linares i Nil Linares
 - [ ] Posar Recepció com a càrrec de Domniki Konstantinidou
 - [ ] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
+- [ ] Afegir Ana Gálvez (Operacions i planificació) al costat de Natalia

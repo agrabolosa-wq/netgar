@@ -14,6 +14,7 @@ import adjunta1 from "@/assets/netgar-team-adjunta-1.jpg.asset.json";
 import adjunta2 from "@/assets/netgar-team-adjunta-2.jpg.asset.json";
 import domniki from "@/assets/netgar-team-domniki.jpg.asset.json";
 import natalia from "@/assets/netgar-team-natalia.jpg.asset.json";
+import ana from "@/assets/netgar-team-ana.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
@@ -93,6 +94,7 @@ const directionSlots: TeamSlot[] = [
 const directionPairSlots: TeamSlot[] = [
   { name: "Domniki Konstantinidou", role: { ca: "Recepció", es: "Recepción" }, photo: domniki },
   { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia },
+  { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana },
 ];
 
 const teamSlots: TeamSlot[] = [
@@ -186,7 +188,7 @@ export function TeamPage() {
         <div className="direction-grid mt-16 md:mt-20">
           {directionSlots.map((person, index) => <TeamCard key={`${person.role.ca}-${index}`} person={person} lang={lang} delay={index * 70} />)}
         </div>
-        <div className="direction-pair mt-14 md:mt-16">
+        <div className="direction-row mt-14 md:mt-16">
           {directionPairSlots.map((person, index) => <TeamCard key={`${person.name}-${index}`} person={person} lang={lang} delay={directionSlots.length * 70 + index * 70} />)}
         </div>
         <div className="team-grid mt-20 md:mt-28">
