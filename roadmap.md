@@ -81,3 +81,4 @@
 - [x] Alejar un poco a Mounssef Zoubair
 - [x] Eliminar los huecos de foto sin persona
 - [x] Dejar a Josep como estaba y alejar un poco a Soledad
+- [x] Quitar la sombra detrás del pelo de Soledad
