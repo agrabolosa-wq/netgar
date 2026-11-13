@@ -1009,3 +1009,13 @@
 .admin-badge.is-descartada { color: var(--muted-foreground); }
 .admin-detail { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; font-size: 0.9rem; }
 .admin-detail dt { color: var(--muted-foreground); }
+
+/* Editorial heading refinements (OCA-inspired, quiet) */
+.section-kicker { display: inline-flex; align-items: center; gap: .75rem; letter-spacing: .14em; font-size: .7rem; }
+.section-kicker::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; flex: none; }
+.section-title { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; max-width: 46rem; }
+.page-title { font-size: clamp(2.6rem, 4.8vw, 4.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+.team-hero-title { font-size: clamp(2.2rem, 3.9vw, 3.9rem); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.history-entry h3 { letter-spacing: -.015em; }
