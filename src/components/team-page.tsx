@@ -204,8 +204,6 @@ export function TeamPage() {
           <Reveal className="md:col-span-5"><p className="section-kicker">{lang === "ca" ? "Qualitat · Entorn · Innovació" : "Calidad · Entorno · Innovación"}</p><h2 className="section-title mt-7">{lang === "ca" ? "Visió" : "Visión"}</h2></Reveal>
           <Reveal delay={100} className="md:col-span-6 md:col-start-7"><p className="vision-lead">{lang === "ca" ? "A Netgar, la nostra visió es fonamenta en quatre pilars que orienten cadascuna de les nostres decisions i accions: la millora contínua, la satisfacció del client, el respecte pel medi ambient i les persones." : "En Netgar, nuestra visión se fundamenta en cuatro pilares que orientan cada una de nuestras decisiones y acciones: la mejora continua, la satisfacción del cliente, el respeto por el medio ambiente y las personas."}</p></Reveal>
         </div>
-        <Reveal className="vision-media mt-16 md:mt-20"><img src={equipFormacio.url} alt={lang === "ca" ? "Formació interna de Netgar: una integrant de l'equip presenta els procediments i les incidències en una pissarra mentre dues companyes treballen amb ordinadors" : "Formación interna de Netgar: una integrante del equipo presenta los procedimientos y las incidencias en una pizarra mientras dos compañeras trabajan con ordenadores"} width={1280} height={1920} loading="lazy" style={{ objectPosition: "center 42%" }} /></Reveal>
-
         <div className="vision-pillars mt-12 md:mt-16">
           {pillars.map(({ icon: Icon, title, text, longText, link, linkText }, index) => (
             <Reveal key={title.ca} delay={index * 70}>
