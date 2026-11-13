@@ -39,6 +39,7 @@ import { Route as ServeisMaquinariaRouteImport } from './routes/serveis.maquinar
 import { Route as ServeisPlaquesSolarsRouteImport } from './routes/serveis.plaques-solars'
 import { Route as ServeisSalesBlanquesRouteImport } from './routes/serveis.sales-blanques'
 import { Route as ServeisTreballsAlturaRouteImport } from './routes/serveis.treballs-altura'
+import { Route as ActualitatBlogsComDimensionarPlaDeNetejaRouteImport } from './routes/actualitat.blogs_.com-dimensionar-pla-de-neteja'
 import { Route as ContactaTreballaAmbNosaltresIdRouteImport } from './routes/contacta.treballa-amb-nosaltres_.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -193,6 +194,12 @@ const ServeisTreballsAlturaRoute = ServeisTreballsAlturaRouteImport.update({
   path: '/serveis/treballs-altura',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitatBlogsComDimensionarPlaDeNetejaRoute =
+  ActualitatBlogsComDimensionarPlaDeNetejaRouteImport.update({
+    id: '/blogs_/com-dimensionar-pla-de-neteja',
+    path: '/blogs/com-dimensionar-pla-de-neteja',
+    getParentRoute: () => ActualitatRoute,
+  } as any)
 const ContactaTreballaAmbNosaltresIdRoute =
   ContactaTreballaAmbNosaltresIdRouteImport.update({
     id: '/contacta/treballa-amb-nosaltres_/$id',
@@ -231,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/actualitat/': typeof ActualitatIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
+  '/actualitat/blogs/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesByTo {
@@ -263,6 +271,7 @@ export interface FileRoutesByTo {
   '/actualitat': typeof ActualitatIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/serveis': typeof ServeisIndexRoute
+  '/actualitat/blogs/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesById {
@@ -297,6 +306,7 @@ export interface FileRoutesById {
   '/actualitat/': typeof ActualitatIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
+  '/actualitat/blogs_/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
   '/contacta/treballa-amb-nosaltres_/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRouteTypes {
@@ -332,6 +342,7 @@ export interface FileRouteTypes {
     | '/actualitat/'
     | '/sectors/'
     | '/serveis/'
+    | '/actualitat/blogs/com-dimensionar-pla-de-neteja'
     | '/contacta/treballa-amb-nosaltres/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/actualitat'
     | '/sectors'
     | '/serveis'
+    | '/actualitat/blogs/com-dimensionar-pla-de-neteja'
     | '/contacta/treballa-amb-nosaltres/$id'
   id:
     | '__root__'
@@ -397,6 +409,7 @@ export interface FileRouteTypes {
     | '/actualitat/'
     | '/sectors/'
     | '/serveis/'
+    | '/actualitat/blogs_/com-dimensionar-pla-de-neteja'
     | '/contacta/treballa-amb-nosaltres_/$id'
   fileRoutesById: FileRoutesById
 }
@@ -641,6 +654,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServeisTreballsAlturaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualitat/blogs_/com-dimensionar-pla-de-neteja': {
+      id: '/actualitat/blogs_/com-dimensionar-pla-de-neteja'
+      path: '/blogs/com-dimensionar-pla-de-neteja'
+      fullPath: '/actualitat/blogs/com-dimensionar-pla-de-neteja'
+      preLoaderRoute: typeof ActualitatBlogsComDimensionarPlaDeNetejaRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
     '/contacta/treballa-amb-nosaltres_/$id': {
       id: '/contacta/treballa-amb-nosaltres_/$id'
       path: '/contacta/treballa-amb-nosaltres/$id'
@@ -657,6 +677,7 @@ interface ActualitatRouteChildren {
   ActualitatGuiesRoute: typeof ActualitatGuiesRoute
   ActualitatNoticiesRoute: typeof ActualitatNoticiesRoute
   ActualitatIndexRoute: typeof ActualitatIndexRoute
+  ActualitatBlogsComDimensionarPlaDeNetejaRoute: typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
 }
 
 const ActualitatRouteChildren: ActualitatRouteChildren = {
@@ -665,6 +686,8 @@ const ActualitatRouteChildren: ActualitatRouteChildren = {
   ActualitatGuiesRoute: ActualitatGuiesRoute,
   ActualitatNoticiesRoute: ActualitatNoticiesRoute,
   ActualitatIndexRoute: ActualitatIndexRoute,
+  ActualitatBlogsComDimensionarPlaDeNetejaRoute:
+    ActualitatBlogsComDimensionarPlaDeNetejaRoute,
 }
 
 const ActualitatRouteWithChildren = ActualitatRoute._addFileChildren(

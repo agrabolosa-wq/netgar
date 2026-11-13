@@ -21,7 +21,8 @@ const DATA: ResourcePageData = {
         ca: "Metres quadrats, persones, usos i franges horàries: les dades que determinen hores, freqüències i productes.",
         es: "Metros cuadrados, personas, usos y franjas horarias: los datos que determinan horas, frecuencias y productos.",
       },
-      to: "/metode-netgar",
+      to: "/actualitat/blogs/com-dimensionar-pla-de-neteja",
+      label: { ca: "Llegir l'article", es: "Leer el artículo" },
     },
     {
       title: { ca: "Anàlisi microbiològic: què es mesura i per què", es: "Análisis microbiológico: qué se mide y por qué" },
