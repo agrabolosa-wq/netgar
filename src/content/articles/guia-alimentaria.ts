@@ -23,7 +23,7 @@ export const guiaAlimentaria: ArticleData = {
         [{ ca: "Amb què", es: "Con qué" }, { ca: "Productes aptes per a ús alimentari, dosi i temps de contacte", es: "Productos aptos para uso alimentario, dosis y tiempo de contacto" }],
         [{ ca: "Quan", es: "Cuándo" }, { ca: "Freqüència: en acabar la producció, diària, setmanal…", es: "Frecuencia: al terminar la producción, diaria, semanal…" }],
         [{ ca: "Qui", es: "Quién" }, { ca: "Persona responsable i persona que verifica", es: "Persona responsable y persona que verifica" }]] },
-      refs: [3] },
+      refs: [2, 5] },
     { id: "punts", h: { ca: "Punts crítics que no es poden oblidar", es: "Puntos críticos que no se pueden olvidar" },
       p: [{ ca: "A més de les superfícies de contacte amb aliments, hi ha zones on la brutícia s'acumula sense que es vegi.", es: "Además de las superficies de contacto con alimentos, hay zonas donde la suciedad se acumula sin que se vea." }],
       list: [{ ca: "Desguassos, canals i juntes de paviment.", es: "Desagües, canaletas y juntas de pavimento." }, { ca: "Parts internes de cintes, talladores i maquinària desmuntable.", es: "Partes internas de cintas, cortadoras y maquinaria desmontable." }, { ca: "Cambres frigorífiques, evaporadors i ventiladors.", es: "Cámaras frigoríficas, evaporadores y ventiladores." }, { ca: "Instal·lacions d'aigua amb risc de legionel·la.", es: "Instalaciones de agua con riesgo de legionela." }],
@@ -41,7 +41,7 @@ export const guiaAlimentaria: ArticleData = {
   ],
   references: [REF.r852, REF.aesan, REF.en13697, REF.rd487, REF.r528],
   related: [
-    { to: "/sectors/industria-alimentaria", label: { ca: "Sector alimentari", es: "Sector alimentario" } },
+    { to: "/sectors/industries", label: { ca: "Sector indústria", es: "Sector industria" } },
     { to: "/actualitat/blogs/netejar-desinfectar-esterilitzar", label: { ca: "Netejar, desinfectar o esterilitzar", es: "Limpiar, desinfectar o esterilizar" } },
     { to: "/consultoria", label: { ca: "Consultoria i auditories", es: "Consultoría y auditorías" } },
   ],
