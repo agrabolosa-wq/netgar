@@ -91,3 +91,4 @@
 - [ ] Cambiar la imagen de la sección Visión por DSC02293.jpg
 - [ ] Pie de página: que quede bien compensado y ordenado
 - [ ] Foto de grupo: más lejos y transición más suave al siguiente bloque
+- [ ] Foto de Visión: que quede integrada
