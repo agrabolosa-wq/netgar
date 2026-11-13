@@ -31,7 +31,7 @@ export function ScrollMotion() {
         entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("motion-in"); io.unobserve(e.target); } });
       }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
       targets.forEach((el, i) => {
-        if (el.closest(".reveal-ready, header, .hero-line") || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+        if (el.closest("header, .hero-line, .hero-support") || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
         el.classList.add("motion-item");
         const siblings = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : i;
         el.style.setProperty("--motion-delay", `${Math.min(siblings, 5) * 70}ms`);
