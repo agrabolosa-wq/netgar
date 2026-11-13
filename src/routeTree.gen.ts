@@ -22,6 +22,8 @@ import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
+import { Route as ActualitatBlogsRouteImport } from './routes/actualitat.blogs'
+import { Route as ActualitatGuiesRouteImport } from './routes/actualitat.guies'
 import { Route as ContactaTreballaAmbNosaltresRouteImport } from './routes/contacta.treballa-amb-nosaltres'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.equipaments-publics'
@@ -101,6 +103,16 @@ const SostenibilitatRoute = SostenibilitatRouteImport.update({
   path: '/sostenibilitat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitatBlogsRoute = ActualitatBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => ActualitatRoute,
+} as any)
+const ActualitatGuiesRoute = ActualitatGuiesRouteImport.update({
+  id: '/guies',
+  path: '/guies',
+  getParentRoute: () => ActualitatRoute,
+} as any)
 const ContactaTreballaAmbNosaltresRoute =
   ContactaTreballaAmbNosaltresRouteImport.update({
     id: '/contacta/treballa-amb-nosaltres',
@@ -172,7 +184,7 @@ const ContactaTreballaAmbNosaltresIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/actualitat': typeof ActualitatRoute
+  '/actualitat': typeof ActualitatRouteWithChildren
   '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
@@ -184,6 +196,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/guies': typeof ActualitatGuiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -200,7 +214,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/actualitat': typeof ActualitatRoute
+  '/actualitat': typeof ActualitatRouteWithChildren
   '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
@@ -212,6 +226,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/guies': typeof ActualitatGuiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -229,7 +245,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/actualitat': typeof ActualitatRoute
+  '/actualitat': typeof ActualitatRouteWithChildren
   '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
@@ -241,6 +257,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
+  '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/guies': typeof ActualitatGuiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -271,6 +289,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/actualitat/blogs'
+    | '/actualitat/guies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -299,6 +319,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/actualitat/blogs'
+    | '/actualitat/guies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -327,6 +349,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solucions'
     | '/sostenibilitat'
+    | '/actualitat/blogs'
+    | '/actualitat/guies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -344,7 +368,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ActualitatRoute: typeof ActualitatRoute
+  ActualitatRoute: typeof ActualitatRouteWithChildren
   AdminRoute: typeof AdminRoute
   AvisLegalRoute: typeof AvisLegalRoute
   ConsultoriaRoute: typeof ConsultoriaRoute
@@ -464,6 +488,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SostenibilitatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualitat/blogs': {
+      id: '/actualitat/blogs'
+      path: '/blogs'
+      fullPath: '/actualitat/blogs'
+      preLoaderRoute: typeof ActualitatBlogsRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
+    '/actualitat/guies': {
+      id: '/actualitat/guies'
+      path: '/guies'
+      fullPath: '/actualitat/guies'
+      preLoaderRoute: typeof ActualitatGuiesRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
     '/contacta/treballa-amb-nosaltres': {
       id: '/contacta/treballa-amb-nosaltres'
       path: '/contacta/treballa-amb-nosaltres'
@@ -558,9 +596,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ActualitatRouteChildren {
+  ActualitatBlogsRoute: typeof ActualitatBlogsRoute
+  ActualitatGuiesRoute: typeof ActualitatGuiesRoute
+}
+
+const ActualitatRouteChildren: ActualitatRouteChildren = {
+  ActualitatBlogsRoute: ActualitatBlogsRoute,
+  ActualitatGuiesRoute: ActualitatGuiesRoute,
+}
+
+const ActualitatRouteWithChildren = ActualitatRoute._addFileChildren(
+  ActualitatRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ActualitatRoute: ActualitatRoute,
+  ActualitatRoute: ActualitatRouteWithChildren,
   AdminRoute: AdminRoute,
   AvisLegalRoute: AvisLegalRoute,
   ConsultoriaRoute: ConsultoriaRoute,
