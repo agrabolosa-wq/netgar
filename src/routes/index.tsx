@@ -111,7 +111,7 @@ function HomePage() {
     <ImageSequence ca={ca} />
 
     <section className="home-intro-band">
-      <div className="home-shell grid gap-10 md:grid-cols-12 md:items-end">
+      <div className="home-shell grid gap-10 md:grid-cols-12 md:items-center">
         <Reveal className="md:col-span-4"><p className="section-kicker">{ca ? "Una visió completa" : "Una visión completa"}</p><DrawLine shape="curve" /><figure className="home-intro-media"><img src={brandWallImage.url} alt={ca ? "Rètol de Netgar a la seu de l'empresa" : "Rótulo de Netgar en la sede de la empresa"} width={1280} height={1707} loading="lazy" /></figure></Reveal>
         <Reveal delay={100} className="md:col-span-7 md:col-start-6"><h2 className="section-title">{ca ? "Tot el que necessita un espai per funcionar bé, sota una mateixa mirada." : "Todo lo que necesita un espacio para funcionar bien, bajo una misma mirada."}</h2></Reveal>
       </div>
