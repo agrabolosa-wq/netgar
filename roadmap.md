@@ -90,6 +90,6 @@
 - [x] Pie de página: certificados ISO 9001 y ISO 14001 junto a «Amb el suport de»
 - [ ] Cambiar la imagen de la sección Visión por DSC02293.jpg
 - [ ] Pie de página: que quede bien compensado y ordenado
-- [ ] Foto de grupo: más lejos y transición más suave al siguiente bloque
-- [ ] Foto de Visión: que quede integrada
+- [x] Foto de grupo: más lejos y transición más suave al siguiente bloque
+- [x] Foto de Visión: que quede integrada
 - [x] Fondo de la foto de grupo: totalmente integrado con la página
