@@ -13,7 +13,6 @@ import teamJoinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
 import solutionsImage from "@/assets/netgar-lab-mujer-lis.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
-import brandWallImage from "@/assets/netgar-brand-wall.jpg.asset.json";
 
 
 export const Route = createFileRoute("/")({
