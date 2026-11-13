@@ -40,6 +40,8 @@ import { Route as ServeisPlaquesSolarsRouteImport } from './routes/serveis.plaqu
 import { Route as ServeisSalesBlanquesRouteImport } from './routes/serveis.sales-blanques'
 import { Route as ServeisTreballsAlturaRouteImport } from './routes/serveis.treballs-altura'
 import { Route as ActualitatBlogsComDimensionarPlaDeNetejaRouteImport } from './routes/actualitat.blogs_.com-dimensionar-pla-de-neteja'
+import { Route as ActualitatBlogsNetejarDesinfectarEsterilitzarRouteImport } from './routes/actualitat.blogs_.netejar-desinfectar-esterilitzar'
+import { Route as ActualitatGuiesNetejaIndustriaAlimentariaRouteImport } from './routes/actualitat.guies_.neteja-industria-alimentaria'
 import { Route as ContactaTreballaAmbNosaltresIdRouteImport } from './routes/contacta.treballa-amb-nosaltres_.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -200,6 +202,18 @@ const ActualitatBlogsComDimensionarPlaDeNetejaRoute =
     path: '/blogs/com-dimensionar-pla-de-neteja',
     getParentRoute: () => ActualitatRoute,
   } as any)
+const ActualitatBlogsNetejarDesinfectarEsterilitzarRoute =
+  ActualitatBlogsNetejarDesinfectarEsterilitzarRouteImport.update({
+    id: '/blogs_/netejar-desinfectar-esterilitzar',
+    path: '/blogs/netejar-desinfectar-esterilitzar',
+    getParentRoute: () => ActualitatRoute,
+  } as any)
+const ActualitatGuiesNetejaIndustriaAlimentariaRoute =
+  ActualitatGuiesNetejaIndustriaAlimentariaRouteImport.update({
+    id: '/guies_/neteja-industria-alimentaria',
+    path: '/guies/neteja-industria-alimentaria',
+    getParentRoute: () => ActualitatRoute,
+  } as any)
 const ContactaTreballaAmbNosaltresIdRoute =
   ContactaTreballaAmbNosaltresIdRouteImport.update({
     id: '/contacta/treballa-amb-nosaltres_/$id',
@@ -239,6 +253,8 @@ export interface FileRoutesByFullPath {
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
   '/actualitat/blogs/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
+  '/actualitat/blogs/netejar-desinfectar-esterilitzar': typeof ActualitatBlogsNetejarDesinfectarEsterilitzarRoute
+  '/actualitat/guies/neteja-industria-alimentaria': typeof ActualitatGuiesNetejaIndustriaAlimentariaRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesByTo {
@@ -272,6 +288,8 @@ export interface FileRoutesByTo {
   '/sectors': typeof SectorsIndexRoute
   '/serveis': typeof ServeisIndexRoute
   '/actualitat/blogs/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
+  '/actualitat/blogs/netejar-desinfectar-esterilitzar': typeof ActualitatBlogsNetejarDesinfectarEsterilitzarRoute
+  '/actualitat/guies/neteja-industria-alimentaria': typeof ActualitatGuiesNetejaIndustriaAlimentariaRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesById {
@@ -307,6 +325,8 @@ export interface FileRoutesById {
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
   '/actualitat/blogs_/com-dimensionar-pla-de-neteja': typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
+  '/actualitat/blogs_/netejar-desinfectar-esterilitzar': typeof ActualitatBlogsNetejarDesinfectarEsterilitzarRoute
+  '/actualitat/guies_/neteja-industria-alimentaria': typeof ActualitatGuiesNetejaIndustriaAlimentariaRoute
   '/contacta/treballa-amb-nosaltres_/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRouteTypes {
@@ -343,6 +363,8 @@ export interface FileRouteTypes {
     | '/sectors/'
     | '/serveis/'
     | '/actualitat/blogs/com-dimensionar-pla-de-neteja'
+    | '/actualitat/blogs/netejar-desinfectar-esterilitzar'
+    | '/actualitat/guies/neteja-industria-alimentaria'
     | '/contacta/treballa-amb-nosaltres/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -376,6 +398,8 @@ export interface FileRouteTypes {
     | '/sectors'
     | '/serveis'
     | '/actualitat/blogs/com-dimensionar-pla-de-neteja'
+    | '/actualitat/blogs/netejar-desinfectar-esterilitzar'
+    | '/actualitat/guies/neteja-industria-alimentaria'
     | '/contacta/treballa-amb-nosaltres/$id'
   id:
     | '__root__'
@@ -410,6 +434,8 @@ export interface FileRouteTypes {
     | '/sectors/'
     | '/serveis/'
     | '/actualitat/blogs_/com-dimensionar-pla-de-neteja'
+    | '/actualitat/blogs_/netejar-desinfectar-esterilitzar'
+    | '/actualitat/guies_/neteja-industria-alimentaria'
     | '/contacta/treballa-amb-nosaltres_/$id'
   fileRoutesById: FileRoutesById
 }
@@ -661,6 +687,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActualitatBlogsComDimensionarPlaDeNetejaRouteImport
       parentRoute: typeof ActualitatRoute
     }
+    '/actualitat/blogs_/netejar-desinfectar-esterilitzar': {
+      id: '/actualitat/blogs_/netejar-desinfectar-esterilitzar'
+      path: '/blogs/netejar-desinfectar-esterilitzar'
+      fullPath: '/actualitat/blogs/netejar-desinfectar-esterilitzar'
+      preLoaderRoute: typeof ActualitatBlogsNetejarDesinfectarEsterilitzarRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
+    '/actualitat/guies_/neteja-industria-alimentaria': {
+      id: '/actualitat/guies_/neteja-industria-alimentaria'
+      path: '/guies/neteja-industria-alimentaria'
+      fullPath: '/actualitat/guies/neteja-industria-alimentaria'
+      preLoaderRoute: typeof ActualitatGuiesNetejaIndustriaAlimentariaRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
     '/contacta/treballa-amb-nosaltres_/$id': {
       id: '/contacta/treballa-amb-nosaltres_/$id'
       path: '/contacta/treballa-amb-nosaltres/$id'
@@ -678,6 +718,8 @@ interface ActualitatRouteChildren {
   ActualitatNoticiesRoute: typeof ActualitatNoticiesRoute
   ActualitatIndexRoute: typeof ActualitatIndexRoute
   ActualitatBlogsComDimensionarPlaDeNetejaRoute: typeof ActualitatBlogsComDimensionarPlaDeNetejaRoute
+  ActualitatBlogsNetejarDesinfectarEsterilitzarRoute: typeof ActualitatBlogsNetejarDesinfectarEsterilitzarRoute
+  ActualitatGuiesNetejaIndustriaAlimentariaRoute: typeof ActualitatGuiesNetejaIndustriaAlimentariaRoute
 }
 
 const ActualitatRouteChildren: ActualitatRouteChildren = {
@@ -688,6 +730,10 @@ const ActualitatRouteChildren: ActualitatRouteChildren = {
   ActualitatIndexRoute: ActualitatIndexRoute,
   ActualitatBlogsComDimensionarPlaDeNetejaRoute:
     ActualitatBlogsComDimensionarPlaDeNetejaRoute,
+  ActualitatBlogsNetejarDesinfectarEsterilitzarRoute:
+    ActualitatBlogsNetejarDesinfectarEsterilitzarRoute,
+  ActualitatGuiesNetejaIndustriaAlimentariaRoute:
+    ActualitatGuiesNetejaIndustriaAlimentariaRoute,
 }
 
 const ActualitatRouteWithChildren = ActualitatRoute._addFileChildren(
