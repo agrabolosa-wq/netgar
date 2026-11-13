@@ -1,0 +1,73 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ResourcePage, type ResourcePageData } from "@/components/resource-page";
+import facadeImage from "@/assets/netgar-seu-fachada.jpg.asset.json";
+
+const DATA: ResourcePageData = {
+  kicker: { ca: "Actualitat · Notícies", es: "Actualidad · Noticias" },
+  title: {
+    ca: "Què passa a Netgar.",
+    es: "Qué pasa en Netgar.",
+  },
+  intro: {
+    ca: "Novetats de l'empresa, nous serveis, certificacions i projectes en marxa.",
+    es: "Novedades de la empresa, nuevos servicios, certificaciones y proyectos en marcha.",
+  },
+  image: facadeImage.url,
+  imageAlt: { ca: "Fachada de la seu de Netgar a Olot", es: "Fachada de la sede de Netgar en Olot" },
+  items: [
+    {
+      title: { ca: "Nous serveis tècnics especialitzats", es: "Nuevos servicios técnicos especializados" },
+      text: {
+        ca: "Ampliem l'oferta amb sales blanques, treballs en alçada, espais confinats i neteja amb maquinària especialitzada.",
+        es: "Ampliamos la oferta con salas blancas, trabajos en altura, espacios confinados y limpieza con maquinaria especializada.",
+      },
+      to: "/serveis",
+    },
+    {
+      title: { ca: "Anàlisi microbiològic dins la consultoria", es: "Análisis microbiológico dentro de la consultoría" },
+      text: {
+        ca: "Incorporem controls de superfícies, aigua i aire amb informe de resultats per a cada espai.",
+        es: "Incorporamos controles de superficies, agua y aire con informe de resultados para cada espacio.",
+      },
+      to: "/consultoria",
+    },
+    {
+      title: { ca: "Zones de servei: Osona se suma a l'àmbit de Girona", es: "Zonas de servicio: Osona se suma al ámbito de Girona" },
+      text: {
+        ca: "Cobrim Olot, la Garrotxa, Girona i les comarques veïnes, i ara també Osona.",
+        es: "Cubrimos Olot, la Garrotxa, Girona y las comarcas vecinas, y ahora también Osona.",
+      },
+      to: "/contacte",
+      hash: "zones-servei",
+    },
+    {
+      title: { ca: "Treballa amb nosaltres: nou espai de candidatures", es: "Trabaja con nosotros: nuevo espacio de candidaturas" },
+      text: {
+        ca: "Obrim un formulari per rebre candidatures i publicar ofertes obertes.",
+        es: "Abrimos un formulario para recibir candidaturas y publicar ofertas abiertas.",
+      },
+      to: "/contacta/treballa-amb-nosaltres",
+    },
+  ],
+  note: {
+    ca: "Vols rebre les novetats de Netgar? Escriu-nos i t'afegim als avisos.",
+    es: "¿Quieres recibir las novedades de Netgar? Escríbenos y te añadimos a los avisos.",
+  },
+};
+
+export const Route = createFileRoute("/actualitat/noticies")({
+  staticData: { sitemap: true },
+  head: () => ({
+    meta: [
+      { title: "Notícies i novetats de Netgar | Netgar" },
+      { name: "description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
+      { property: "og:title", content: "Notícies i novetats de Netgar | Netgar" },
+      { property: "og:description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
+      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat/noticies" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat/noticies" }],
+  }),
+  component: () => <ResourcePage data={DATA} />,
+});

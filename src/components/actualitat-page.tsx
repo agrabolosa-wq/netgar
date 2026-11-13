@@ -21,7 +21,6 @@ const categories = [
   { id: "guies", label: { ca: "Guies", es: "Guías" } },
   { id: "blogs", label: { ca: "Blogs", es: "Blogs" } },
   { id: "casos-exit", label: { ca: "Casos d'èxit", es: "Casos de éxito" } },
-  { id: "sostenibilitat", label: { ca: "Sostenibilitat i medi ambient", es: "Sostenibilidad y medio ambiente" } },
 ];
 
 export function ActualitatPage() {

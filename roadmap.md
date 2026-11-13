@@ -86,3 +86,4 @@
 - [ ] Menú "Actualitat": desplegable amb Blogs, Recursos, Guies, Notícies i actualitat, Casos d'èxit
 - [ ] Treure "Sostenibilitat" del menú principal (de moment)
 - [ ] Verificació bilingüe i responsive del nou menú
+- [ ] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
