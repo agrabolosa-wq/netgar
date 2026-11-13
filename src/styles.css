@@ -298,7 +298,6 @@
 .vision-section::before { content: ""; position: absolute; top: 0; right: 0; width: min(34vw, 32rem); height: min(34vw, 32rem); opacity: .35; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 2rem 2rem; mask-image: linear-gradient(135deg, transparent, black); pointer-events: none; }
 .vision-section .home-shell { position: relative; }
 .vision-lead { max-width: 48rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.25vw, 2rem); font-weight: 520; line-height: 1.4; }
-.vision-lead { }
 .vision-pillars { display: grid; gap: 1.25rem; }
 .vision-pillar { position: relative; display: flex; height: 100%; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 2rem; text-decoration: none; transition: border-color 350ms ease, transform 350ms ease, box-shadow 350ms ease, background-color 350ms ease; }
 .vision-pillar:hover { z-index: 1; border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); background: color-mix(in srgb, var(--background) 92%, var(--brand-soft)); transform: translateY(-5px); box-shadow: 0 22px 48px -20px color-mix(in srgb, var(--primary) 14%, var(--foreground)); }
@@ -406,7 +405,6 @@
   .direction-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }
   .direction-row { grid-template-columns: 1fr; }
   .team-card { margin-inline: auto; width: min(100%, 22rem); }
-  .vision-lead { }
   .vision-pillars { grid-template-columns: 1fr; }
   .vision-pillar { padding: 1.75rem; }
   .sustainability-hero-image { width: min(78vw, 18rem); aspect-ratio: 4 / 5; }
