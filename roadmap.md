@@ -92,4 +92,4 @@
 - [ ] Pie de página: que quede bien compensado y ordenado
 - [ ] Foto de grupo: más lejos y transición más suave al siguiente bloque
 - [ ] Foto de Visión: que quede integrada
-- [ ] Fondo de la foto de grupo: totalmente integrado con la página
+- [x] Fondo de la foto de grupo: totalmente integrado con la página
