@@ -22,8 +22,11 @@ import { Route as QuiSomRouteImport } from './routes/qui-som'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucionsRouteImport } from './routes/solucions'
 import { Route as SostenibilitatRouteImport } from './routes/sostenibilitat'
+import { Route as ActualitatIndexRouteImport } from './routes/actualitat.index'
 import { Route as ActualitatBlogsRouteImport } from './routes/actualitat.blogs'
+import { Route as ActualitatCasosExitRouteImport } from './routes/actualitat.casos-exit'
 import { Route as ActualitatGuiesRouteImport } from './routes/actualitat.guies'
+import { Route as ActualitatNoticiesRouteImport } from './routes/actualitat.noticies'
 import { Route as ContactaTreballaAmbNosaltresRouteImport } from './routes/contacta.treballa-amb-nosaltres'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as SectorsEquipamentsPublicsRouteImport } from './routes/sectors.equipaments-publics'
@@ -103,14 +106,29 @@ const SostenibilitatRoute = SostenibilitatRouteImport.update({
   path: '/sostenibilitat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitatIndexRoute = ActualitatIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ActualitatRoute,
+} as any)
 const ActualitatBlogsRoute = ActualitatBlogsRouteImport.update({
   id: '/blogs',
   path: '/blogs',
   getParentRoute: () => ActualitatRoute,
 } as any)
+const ActualitatCasosExitRoute = ActualitatCasosExitRouteImport.update({
+  id: '/casos-exit',
+  path: '/casos-exit',
+  getParentRoute: () => ActualitatRoute,
+} as any)
 const ActualitatGuiesRoute = ActualitatGuiesRouteImport.update({
   id: '/guies',
   path: '/guies',
+  getParentRoute: () => ActualitatRoute,
+} as any)
+const ActualitatNoticiesRoute = ActualitatNoticiesRouteImport.update({
+  id: '/noticies',
+  path: '/noticies',
   getParentRoute: () => ActualitatRoute,
 } as any)
 const ContactaTreballaAmbNosaltresRoute =
@@ -197,7 +215,9 @@ export interface FileRoutesByFullPath {
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/casos-exit': typeof ActualitatCasosExitRoute
   '/actualitat/guies': typeof ActualitatGuiesRoute
+  '/actualitat/noticies': typeof ActualitatNoticiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -208,13 +228,13 @@ export interface FileRoutesByFullPath {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/actualitat/': typeof ActualitatIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/actualitat': typeof ActualitatRouteWithChildren
   '/admin': typeof AdminRoute
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
@@ -227,7 +247,9 @@ export interface FileRoutesByTo {
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/casos-exit': typeof ActualitatCasosExitRoute
   '/actualitat/guies': typeof ActualitatGuiesRoute
+  '/actualitat/noticies': typeof ActualitatNoticiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -238,6 +260,7 @@ export interface FileRoutesByTo {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/actualitat': typeof ActualitatIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/serveis': typeof ServeisIndexRoute
   '/contacta/treballa-amb-nosaltres/$id': typeof ContactaTreballaAmbNosaltresIdRoute
@@ -258,7 +281,9 @@ export interface FileRoutesById {
   '/solucions': typeof SolucionsRoute
   '/sostenibilitat': typeof SostenibilitatRoute
   '/actualitat/blogs': typeof ActualitatBlogsRoute
+  '/actualitat/casos-exit': typeof ActualitatCasosExitRoute
   '/actualitat/guies': typeof ActualitatGuiesRoute
+  '/actualitat/noticies': typeof ActualitatNoticiesRoute
   '/contacta/treballa-amb-nosaltres': typeof ContactaTreballaAmbNosaltresRoute
   '/sectors/equipaments-publics': typeof SectorsEquipamentsPublicsRoute
   '/sectors/establiments': typeof SectorsEstablimentsRoute
@@ -269,6 +294,7 @@ export interface FileRoutesById {
   '/serveis/plaques-solars': typeof ServeisPlaquesSolarsRoute
   '/serveis/sales-blanques': typeof ServeisSalesBlanquesRoute
   '/serveis/treballs-altura': typeof ServeisTreballsAlturaRoute
+  '/actualitat/': typeof ActualitatIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/serveis/': typeof ServeisIndexRoute
   '/contacta/treballa-amb-nosaltres_/$id': typeof ContactaTreballaAmbNosaltresIdRoute
@@ -290,7 +316,9 @@ export interface FileRouteTypes {
     | '/solucions'
     | '/sostenibilitat'
     | '/actualitat/blogs'
+    | '/actualitat/casos-exit'
     | '/actualitat/guies'
+    | '/actualitat/noticies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -301,13 +329,13 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/actualitat/'
     | '/sectors/'
     | '/serveis/'
     | '/contacta/treballa-amb-nosaltres/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/actualitat'
     | '/admin'
     | '/avis-legal'
     | '/consultoria'
@@ -320,7 +348,9 @@ export interface FileRouteTypes {
     | '/solucions'
     | '/sostenibilitat'
     | '/actualitat/blogs'
+    | '/actualitat/casos-exit'
     | '/actualitat/guies'
+    | '/actualitat/noticies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -331,6 +361,7 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/actualitat'
     | '/sectors'
     | '/serveis'
     | '/contacta/treballa-amb-nosaltres/$id'
@@ -350,7 +381,9 @@ export interface FileRouteTypes {
     | '/solucions'
     | '/sostenibilitat'
     | '/actualitat/blogs'
+    | '/actualitat/casos-exit'
     | '/actualitat/guies'
+    | '/actualitat/noticies'
     | '/contacta/treballa-amb-nosaltres'
     | '/sectors/equipaments-publics'
     | '/sectors/establiments'
@@ -361,6 +394,7 @@ export interface FileRouteTypes {
     | '/serveis/plaques-solars'
     | '/serveis/sales-blanques'
     | '/serveis/treballs-altura'
+    | '/actualitat/'
     | '/sectors/'
     | '/serveis/'
     | '/contacta/treballa-amb-nosaltres_/$id'
@@ -488,6 +522,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SostenibilitatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualitat/': {
+      id: '/actualitat/'
+      path: '/'
+      fullPath: '/actualitat/'
+      preLoaderRoute: typeof ActualitatIndexRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
     '/actualitat/blogs': {
       id: '/actualitat/blogs'
       path: '/blogs'
@@ -495,11 +536,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActualitatBlogsRouteImport
       parentRoute: typeof ActualitatRoute
     }
+    '/actualitat/casos-exit': {
+      id: '/actualitat/casos-exit'
+      path: '/casos-exit'
+      fullPath: '/actualitat/casos-exit'
+      preLoaderRoute: typeof ActualitatCasosExitRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
     '/actualitat/guies': {
       id: '/actualitat/guies'
       path: '/guies'
       fullPath: '/actualitat/guies'
       preLoaderRoute: typeof ActualitatGuiesRouteImport
+      parentRoute: typeof ActualitatRoute
+    }
+    '/actualitat/noticies': {
+      id: '/actualitat/noticies'
+      path: '/noticies'
+      fullPath: '/actualitat/noticies'
+      preLoaderRoute: typeof ActualitatNoticiesRouteImport
       parentRoute: typeof ActualitatRoute
     }
     '/contacta/treballa-amb-nosaltres': {
@@ -598,12 +653,18 @@ declare module '@tanstack/react-router' {
 
 interface ActualitatRouteChildren {
   ActualitatBlogsRoute: typeof ActualitatBlogsRoute
+  ActualitatCasosExitRoute: typeof ActualitatCasosExitRoute
   ActualitatGuiesRoute: typeof ActualitatGuiesRoute
+  ActualitatNoticiesRoute: typeof ActualitatNoticiesRoute
+  ActualitatIndexRoute: typeof ActualitatIndexRoute
 }
 
 const ActualitatRouteChildren: ActualitatRouteChildren = {
   ActualitatBlogsRoute: ActualitatBlogsRoute,
+  ActualitatCasosExitRoute: ActualitatCasosExitRoute,
   ActualitatGuiesRoute: ActualitatGuiesRoute,
+  ActualitatNoticiesRoute: ActualitatNoticiesRoute,
+  ActualitatIndexRoute: ActualitatIndexRoute,
 }
 
 const ActualitatRouteWithChildren = ActualitatRoute._addFileChildren(
