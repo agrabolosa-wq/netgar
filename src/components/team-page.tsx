@@ -6,7 +6,7 @@ import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import equipGrup from "@/assets/netgar-equip-grup.jpg.asset.json";
-import equipFormacio from "@/assets/netgar-equip-formacio.jpg.asset.json";
+import equipFormacio from "@/assets/netgar-formacio-procediments.jpg.asset.json";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
 import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
@@ -204,7 +204,7 @@ export function TeamPage() {
           <Reveal className="md:col-span-5"><p className="section-kicker">{lang === "ca" ? "Qualitat · Entorn · Innovació" : "Calidad · Entorno · Innovación"}</p><h2 className="section-title mt-7">{lang === "ca" ? "Visió" : "Visión"}</h2></Reveal>
           <Reveal delay={100} className="md:col-span-6 md:col-start-7"><p className="vision-lead">{lang === "ca" ? "A Netgar, la nostra visió es fonamenta en quatre pilars que orienten cadascuna de les nostres decisions i accions: la millora contínua, la satisfacció del client, el respecte pel medi ambient i les persones." : "En Netgar, nuestra visión se fundamenta en cuatro pilares que orientan cada una de nuestras decisiones y acciones: la mejora continua, la satisfacción del cliente, el respeto por el medio ambiente y las personas."}</p></Reveal>
         </div>
-        <Reveal className="vision-media mt-16 md:mt-20"><img src={equipFormacio.url} alt={lang === "ca" ? "Formació interna de l'equip de Netgar en una sala de reunions amb pissarra i ordinadors" : "Formación interna del equipo de Netgar en una sala de reuniones con pizarra y ordenadores"} width={1920} height={1280} loading="lazy" style={{ objectPosition: "center 30%" }} /></Reveal>
+        <Reveal className="vision-media mt-16 md:mt-20"><img src={equipFormacio.url} alt={lang === "ca" ? "Formació interna de Netgar: una integrant de l'equip presenta els procediments i les incidències en una pissarra mentre dues companyes treballen amb ordinadors" : "Formación interna de Netgar: una integrante del equipo presenta los procedimientos y las incidencias en una pizarra mientras dos compañeras trabajan con ordenadores"} width={1280} height={1920} loading="lazy" style={{ objectPosition: "center 42%" }} /></Reveal>
 
         <div className="vision-pillars mt-12 md:mt-16">
           {pillars.map(({ icon: Icon, title, text, longText, link, linkText }, index) => (
