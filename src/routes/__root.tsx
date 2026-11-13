@@ -16,6 +16,7 @@ import { LanguageProvider, useLanguage } from "../lib/i18n";
 import { Button } from "../components/ui/button";
 import { Header, Footer } from "../components/site-shell";
 import { CookieConsent } from "../components/cookie-consent";
+import { ScrollMotion } from "../components/scroll-motion";
 
 function NotFoundComponent() {
   const { lang } = useLanguage();
@@ -154,6 +155,6 @@ function RootComponent() {
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
 
   return (
-    <QueryClientProvider client={queryClient}><LanguageProvider>{isAdmin ? <Outlet /> : <><Header/><main><Outlet /></main><Footer/><CookieConsent/></>}</LanguageProvider></QueryClientProvider>
+    <QueryClientProvider client={queryClient}><LanguageProvider>{isAdmin ? <Outlet /> : <><ScrollMotion/><Header/><main><Outlet /></main><Footer/><CookieConsent/></>}</LanguageProvider></QueryClientProvider>
   );
 }
