@@ -93,3 +93,4 @@
 - [x] Foto de grupo: más lejos y transición más suave al siguiente bloque
 - [x] Foto de Visión: que quede integrada
 - [x] Fondo de la foto de grupo: totalmente integrado con la página
+- [ ] Foto de grupo: personas un poco más cerca y título un poco más pequeño
