@@ -6,7 +6,6 @@ import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import equipGrup from "@/assets/netgar-equip-grup.jpg.asset.json";
-import equipFormacio from "@/assets/netgar-formacio-procediments.jpg.asset.json";
 import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
 import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
 import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
