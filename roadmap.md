@@ -82,3 +82,7 @@
 - [x] Eliminar los huecos de foto sin persona
 - [x] Dejar a Josep como estaba y alejar un poco a Soledad
 - [x] Quitar la sombra detrás del pelo de Soledad
+
+- [ ] Menú "Actualitat": desplegable amb Blogs, Recursos, Guies, Notícies i actualitat, Casos d'èxit
+- [ ] Treure "Sostenibilitat" del menú principal (de moment)
+- [ ] Verificació bilingüe i responsive del nou menú
