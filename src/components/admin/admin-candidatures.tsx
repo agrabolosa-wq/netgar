@@ -65,7 +65,7 @@ export function AdminCandidatures() {
 
   return (
     <section>
-      <h1 className="text-2xl font-medium">Candidatures</h1>
+      <h1 className="title-sm">Candidatures</h1>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FILTERS.map(({ key, label }) => (
           <label key={key} className="admin-field">{label}

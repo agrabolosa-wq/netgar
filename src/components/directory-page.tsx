@@ -42,7 +42,7 @@ export function DirectoryPage({ kicker, title, intro, entries }: { kicker: B; ti
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <h2 className="flex items-start justify-between gap-4 text-xl font-medium leading-snug transition-colors group-hover:text-primary md:text-2xl">
+                  <h2 className="title-sm flex items-start justify-between gap-4 transition-colors group-hover:text-primary">
                     {t(entry.title, lang)}
                     <ArrowUpRight className="mt-1 size-4 flex-none text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </h2>

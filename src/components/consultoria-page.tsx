@@ -168,7 +168,7 @@ export function ConsultoriaPage() {
           {VALUE_POINTS.map(({ icon: Icon, title, text }, index) => (
             <Reveal key={title} delay={index * 70} className="consultoria-value">
               <span className="consultoria-card-icon"><Icon aria-hidden="true" /></span>
-              <h3 className="mt-5 text-lg font-medium">{title}</h3>
+              <h3 className="title-xs mt-5">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
             </Reveal>
           ))}
@@ -215,7 +215,7 @@ export function ConsultoriaPage() {
         >
           <div className="grid gap-10 md:grid-cols-12 md:gap-14">
             <div className="md:col-span-5">
-              <h3 className="text-2xl font-medium md:text-3xl">{active.label}</h3>
+              <h3 className="title-md">{active.label}</h3>
               <p className="mt-5 leading-8 text-muted-foreground">{active.lead}</p>
               <p className="consultoria-deliverable mt-8">{active.deliverable}</p>
             </div>
@@ -242,7 +242,7 @@ export function ConsultoriaPage() {
           {PHASES.map(({ step, title, text }, index) => (
             <Reveal key={step} delay={index * 80} className="consultoria-phase">
               <span className="consultoria-phase-step">{step}</span>
-              <h3 className="mt-5 text-lg font-medium">{title}</h3>
+              <h3 className="title-xs mt-5">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
             </Reveal>
           ))}
@@ -260,7 +260,7 @@ export function ConsultoriaPage() {
           {SERVICE_ITEMS.map(({ icon: Icon, title, text, featured }, index) => (
             <Reveal key={title} delay={index * 70} className={cn("consultoria-service-card", featured && "consultoria-service-card--featured")}>
               <span className="consultoria-card-icon"><Icon aria-hidden="true" /></span>
-              <h3 className="mt-6 text-xl font-medium">{title}</h3>
+              <h3 className="title-xs mt-6">{title}</h3>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p>
             </Reveal>
           ))}
@@ -318,7 +318,7 @@ export function ConsultoriaPage() {
     <section className="consultoria-final">
       <div className="home-shell py-24 text-center md:py-32">
         <Reveal className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-medium leading-tight md:text-5xl">{copy("Parlem del que necessita la teva empresa", "Hablemos de lo que necesita tu empresa")}</h2>
+          <h2 className="title-md">{copy("Parlem del que necessita la teva empresa", "Hablemos de lo que necesita tu empresa")}</h2>
           <p className="mt-8 text-lg leading-8 opacity-85">{copy("Cada empresa té reptes diferents. Contacta amb nosaltres i t'ajudarem a trobar la solució de consultoria que millor s'adapti a les teves necessitats.", "Cada empresa tiene retos diferentes. Contacta con nosotros y te ayudaremos a encontrar la solución de consultoría que mejor se adapte a tus necesidades.")}</p>
           <Button asChild size="lg" className="consultoria-final-cta mt-12">
             <Link to="/contacte">{copy("Contacta amb nosaltres", "Contacta con nosotros")}<ArrowRight /></Link>

@@ -89,7 +89,7 @@ export function OfertaDetailPage({ offer }: { offer: JobOffer }) {
           <h1 className="page-title mt-6">{offer.title[lang]}</h1>
           <p className="mt-9 max-w-xl whitespace-pre-line text-lg leading-8 text-muted-foreground">{offer.text[lang]}</p>
           {offer.requisits[lang] && <>
-            <h2 className="mt-12 text-xl font-medium">{ca ? "Què busquem" : "Qué buscamos"}</h2>
+            <h2 className="title-xs mt-12">{ca ? "Què busquem" : "Qué buscamos"}</h2>
             <p className="mt-4 max-w-xl whitespace-pre-line leading-8 text-muted-foreground">{offer.requisits[lang]}</p>
           </>}
         </Reveal>

@@ -15,7 +15,7 @@ export function PageCta() {
             <p className="text-xs font-medium uppercase tracking-widest text-primary">
               {ca ? "Netgar · Olot" : "Netgar · Olot"}
             </p>
-            <h2 className="mt-2 max-w-2xl text-2xl font-medium leading-snug md:text-3xl">
+            <h2 className="title-md mt-2 max-w-2xl">
               {ca
                 ? "Cuidem el teu espai. Parlem?"
                 : "Cuidamos tu espacio. ¿Hablamos?"}

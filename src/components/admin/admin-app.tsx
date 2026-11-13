@@ -72,7 +72,7 @@ function AdminLogin() {
       <form onSubmit={onSubmit} className="w-full max-w-sm space-y-6">
         <div>
           <p className="section-kicker">Netgar</p>
-          <h1 className="mt-3 text-2xl font-medium">Accés a l'administració</h1>
+          <h1 className="title-sm mt-3">Accés a l'administració</h1>
         </div>
         <label className="admin-field">Correu electrònic<input name="email" type="email" required autoComplete="username" className="form-field" /></label>
         <label className="admin-field">Contrasenya<input name="password" type="password" required autoComplete="current-password" className="form-field" /></label>

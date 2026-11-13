@@ -78,7 +78,7 @@ function Article() {
           <p className="mt-9 text-lg leading-8 text-muted-foreground md:text-xl">{c.lead}</p>
           {c.sections.map((s) => (
             <section key={s.h} className="mt-12 border-t border-border pt-8">
-              <h2 className="text-xl font-medium leading-snug md:text-2xl">{s.h}</h2>
+              <h2 className="title-sm">{s.h}</h2>
               {s.p.map((p) => <p key={p} className="mt-4 leading-8 text-muted-foreground">{p}</p>)}
               {s.list && (
                 <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-muted-foreground marker:text-primary">

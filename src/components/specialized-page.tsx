@@ -68,7 +68,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
       <section className="home-shell py-20 md:py-28">
         <Reveal>
           <p className="section-kicker">{ca ? "Què inclou" : "Qué incluye"}</p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-medium leading-tight md:text-4xl">
+          <h2 className="title-md mt-3 max-w-3xl">
             {ca ? "Un servei dissenyat per a les teves exigències." : "Un servicio diseñado para tus exigencias."}
           </h2>
         </Reveal>
@@ -78,7 +78,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
               <div className="flex items-start gap-4">
                 <Check className="mt-1 size-4 flex-none text-primary" />
                 <div>
-                  <h3 className="text-lg font-medium leading-snug md:text-xl">{t(item.title, lang)}</h3>
+                  <h3 className="title-xs">{t(item.title, lang)}</h3>
                   <p className="mt-3 leading-7 text-muted-foreground">{t(item.text, lang)}</p>
                 </div>
               </div>
@@ -102,7 +102,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
             {data.process.map((step, i) => (
               <Reveal key={i} delay={i * 60} className="grid gap-6 py-10 md:grid-cols-12 md:items-start">
                 <span className="text-sm font-semibold text-primary md:col-span-2">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-2xl font-medium leading-tight md:col-span-4 md:text-3xl">{t(step.title, lang)}</h3>
+                <h3 className="title-md md:col-span-4">{t(step.title, lang)}</h3>
                 <p className="max-w-xl leading-7 text-muted-foreground md:col-span-5 md:col-start-8">{t(step.text, lang)}</p>
               </Reveal>
             ))}
