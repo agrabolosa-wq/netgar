@@ -257,6 +257,8 @@
 .form-field:focus { border-color: var(--primary); }
 
 .team-hero { background: var(--background); }
+.footer-cert img { opacity: .82; transition: opacity .5s ease, transform .5s ease; }
+.footer-cert:hover img, .footer-cert:focus-visible img { opacity: 1; transform: translateY(-2px); }
 .team-hero-media { margin-top: clamp(2.5rem, 5vw, 4rem); width: min(100%, 64rem); margin-inline: auto; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .team-hero-media img { display: block; width: 100%; height: auto; opacity: .9; filter: saturate(.82) contrast(.95); transition: opacity .7s ease, filter .7s ease; }
 .team-hero-media:hover img { opacity: 1; filter: saturate(.95) contrast(1.02); }
