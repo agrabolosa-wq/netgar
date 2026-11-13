@@ -149,7 +149,7 @@ export function TeamPage() {
       <div className="home-shell relative z-10 grid gap-10 py-20 md:grid-cols-12 md:py-28 lg:py-36">
         <Reveal className="md:col-span-10 lg:col-span-9">
           <p className="section-kicker">Netgar · {lang === "ca" ? "Des de 1996" : "Desde 1996"}</p>
-          <h1 className="page-title mt-8">{lang === "ca" ? "Una empresa que creix amb les persones." : "Una empresa que crece con las personas."}</h1>
+          <h1 className="page-title team-hero-title mt-8">{lang === "ca" ? "Una empresa que creix amb les persones." : "Una empresa que crece con las personas."}</h1>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:ml-auto md:text-xl">{lang === "ca" ? "Tres dècades d'ofici, proximitat i evolució constant. Aquesta és la història de l'equip que fa possible Netgar." : "Tres décadas de oficio, proximidad y evolución constante. Esta es la historia del equipo que hace posible Netgar."}</p>
         </Reveal>
       </div>
