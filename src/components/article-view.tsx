@@ -42,11 +42,11 @@ export function ArticleView({ data }: { data: ArticleData }) {
       <article>
         <header className="home-shell pt-16 md:pt-24">
           <Reveal className="max-w-4xl">
-            <Link to={backTo} className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary">
+            <Link to={backTo} className="flex w-fit items-center gap-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary">
               <ChevronLeft className="size-3.5" />
               {data.kind === "blog" ? (ca ? "Tornar als blogs" : "Volver a los blogs") : (ca ? "Tornar a les guies" : "Volver a las guías")}
             </Link>
-            <p className="section-kicker mt-8">{c(data.kicker)}</p>
+            <p className="section-kicker mt-8 flex w-fit">{c(data.kicker)}</p>
             <h1 className="page-title mt-5">{c(data.title)}</h1>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
               <span>Netgar</span><span>{date}</span><span>{ca ? `Lectura de ${data.minutes} minuts` : `Lectura de ${data.minutes} minutos`}</span><span>{data.references.length} {ca ? "fonts citades" : "fuentes citadas"}</span>
