@@ -61,7 +61,7 @@
 - [x] Eliminar la imatge de la sala de reunions de la pàgina d'Oficines
 - [x] Afegir el retrat de Domniki Konstantinidou just després dels tres directors
 - [x] Posar els noms reals als tres directors: Pedro Linares, Iolanda Linares i Nil Linares
-- [ ] Posar Recepció com a càrrec de Domniki Konstantinidou
+- [x] Posar Recepció com a càrrec de Domniki Konstantinidou
 - [x] Afegir Natalia Kozoriz (Operacions i planificació) al costat de Domniki
 - [x] Afegir Ana Gálvez (Operacions i planificació) al costat de Natalia
 - [x] Ampliar Natalia i Ana a la mida de Domniki i posar el fons d'Ana blanc
@@ -88,3 +88,8 @@
 - [x] Verificació bilingüe i responsive del nou menú
 - [x] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
 - [x] Pie de página: certificados ISO 9001 y ISO 14001 junto a «Amb el suport de»
+- [x] Cambiar la imagen de la sección Visión por DSC02293.jpg
+- [x] Pie de página: que quede bien compensado y ordenado
+- [x] Foto de grupo: más lejos y transición más suave al siguiente bloque
+- [x] Foto de Visión: que quede integrada
+- [x] Fondo de la foto de grupo: totalmente integrado con la página
