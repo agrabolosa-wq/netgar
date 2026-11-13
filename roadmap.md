@@ -95,3 +95,4 @@
 - [x] Fondo de la foto de grupo: totalmente integrado con la página
 - [x] Foto de grupo: personas un poco más cerca y título un poco más pequeño
 - [x] Eliminar la imagen de la sección Visión
+- [ ] Eliminar la foto del rótulo de Netgar de la portada
