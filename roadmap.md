@@ -89,7 +89,7 @@
 - [x] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
 - [x] Pie de página: certificados ISO 9001 y ISO 14001 junto a «Amb el suport de»
 - [ ] Cambiar la imagen de la sección Visión por DSC02293.jpg
-- [ ] Pie de página: que quede bien compensado y ordenado
+- [x] Pie de página: que quede bien compensado y ordenado
 - [x] Foto de grupo: más lejos y transición más suave al siguiente bloque
 - [x] Foto de Visión: que quede integrada
 - [x] Fondo de la foto de grupo: totalmente integrado con la página
