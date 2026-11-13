@@ -33,7 +33,7 @@ export function ContentPage({ data, expandable = false }: { data: PageData; expa
         const text = t(s.text, lang);
         const isOpen = open.has(i);
         if (!expandable) {
-          return <Reveal key={i} delay={i*70} className="content-row grid gap-8 py-14 md:grid-cols-12 md:items-start md:py-20"><span className="text-sm font-semibold text-primary md:col-span-2">{String(i+1).padStart(2,"0")}</span><h2 className="text-3xl font-medium leading-tight md:col-span-4 md:text-4xl">{title}</h2><p className="max-w-xl leading-7 text-muted-foreground md:col-span-5 md:col-start-8">{text}</p></Reveal>;
+          return <Reveal key={i} delay={i*70} className="content-row grid gap-8 py-14 md:grid-cols-12 md:items-start md:py-20"><span className="text-sm font-semibold text-primary md:col-span-2">{String(i+1).padStart(2,"0")}</span><h2 className="title-md md:col-span-4">{title}</h2><p className="max-w-xl leading-7 text-muted-foreground md:col-span-5 md:col-start-8">{text}</p></Reveal>;
         }
         return <Reveal key={i} delay={i*70} className="accordion-item border-b border-border last:border-b-0">
           <button

@@ -24,7 +24,7 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">{ca ? "Pàgina no trobada" : "Página no encontrada"}</h2>
+        <h2 className="title-xs mt-4 text-foreground">{ca ? "Pàgina no trobada" : "Página no encontrada"}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {ca ? "La pàgina que busques no existeix o s'ha mogut." : "La página que buscas no existe o se ha movido."}
         </p>
@@ -53,7 +53,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="title-xs text-foreground">
           {ca ? "No s'ha pogut carregar la pàgina" : "No se ha podido cargar la página"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">

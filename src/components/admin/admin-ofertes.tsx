@@ -59,7 +59,7 @@ export function AdminOfertes() {
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-medium">Ofertes</h1>
+        <h1 className="title-sm">Ofertes</h1>
         <Button variant="editorial" onClick={() => setEditing("new")}><Plus />Nova oferta</Button>
       </div>
       <div className="admin-table-wrap mt-8">
