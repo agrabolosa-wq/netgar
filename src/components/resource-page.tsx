@@ -51,7 +51,7 @@ function ItemLink({ item, ca }: { item: ResourceItem; ca: boolean }) {
   }
 
   return (
-    <Link to={item.to ?? "/actualitat"} hash={item.hash} className={className}>
+    <Link to={item.to ?? "/actualitat"} {...(item.hash ? { hash: item.hash } : {})} className={className}>
       {inner}
     </Link>
   );
