@@ -9,7 +9,7 @@ import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import qualityMeeting from "@/assets/netgar-reunio-calidad.png.asset.json";
-import continuityImage from "@/assets/netgar-method-continuity.jpg";
+import meetingRoomImage from "@/assets/netgar-sala-reunions-oficines.jpg.asset.json";
 import iso9001Seal from "@/assets/iso-9001-sgs-transparent.png.asset.json";
 import iso9001Ca from "@/assets/netgar-iso-9001-ca.pdf.asset.json";
 import iso9001Es from "@/assets/netgar-iso-9001-es.pdf.asset.json";
@@ -149,7 +149,7 @@ export function MetodeNetgarPage() {
     <section className="bg-surface py-24 md:py-36">
       <div className="home-shell grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
         <Reveal><p className="section-kicker">04 · {lang === "ca" ? "Continuïtat i resposta" : "Continuidad y respuesta"}</p><h2 className="section-title mt-5">{lang === "ca" ? "Que hi hagi un canvi no vol dir que el servei hagi de canviar." : "Que haya un cambio no significa que el servicio tenga que cambiar."}</h2><p className="mt-7 text-lg leading-8 text-muted-foreground">{lang === "ca" ? "Estandarditzem processos i formem el personal en el Mètode Netgar perquè una substitució o un imprevist no afecti l’experiència del client. Els protocols, les instruccions i la informació crítica no depenen d’una sola persona." : "Estandarizamos procesos y formamos al personal en el Método Netgar para que una sustitución o un imprevisto no afecte a la experiencia del cliente. Los protocolos, las instrucciones y la información crítica no dependen de una sola persona."}</p><div className="method-response-grid mt-10"><div><GraduationCap/><strong>{lang === "ca" ? "Mètode compartit" : "Método compartido"}</strong><p>{lang === "ca" ? "Equips formats i instruccions accessibles." : "Equipos formados e instrucciones accesibles."}</p></div><div><Clock3/><strong>{lang === "ca" ? "Resposta immediata" : "Respuesta inmediata"}</strong><p>{lang === "ca" ? "Atenció àgil davant incidències i urgències." : "Atención ágil ante incidencias y urgencias."}</p></div><div><Headphones/><strong>{lang === "ca" ? "Seguiment proper" : "Seguimiento cercano"}</strong><p>{lang === "ca" ? "Comunicació directa fins al tancament." : "Comunicación directa hasta el cierre."}</p></div></div></Reveal>
-        <Reveal delay={100}><div className="method-photo method-photo-tall"><img src={continuityImage} alt={lang === "ca" ? "Material de neteja professional ordenat per garantir la continuïtat del servei" : "Material de limpieza profesional ordenado para garantizar la continuidad del servicio"} width={1600} height={1072} loading="lazy" /></div></Reveal>
+        <Reveal delay={100}><div className="method-photo"><img src={meetingRoomImage.url} alt={lang === "ca" ? "Sala de reunions de Netgar amb taula blanca, cadires, persianes baixades i un mobiliari impecable" : "Sala de reuniones de Netgar con mesa blanca, sillas, persianas bajadas y un mobiliario impecable"} width={1920} height={1280} loading="lazy" style={{ objectPosition: "center 55%" }} /></div></Reveal>
       </div>
     </section>
 
