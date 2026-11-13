@@ -464,9 +464,7 @@
 .home-sequence-controls button { min-width: 2.75rem; min-height: 2.75rem; background: color-mix(in srgb, var(--background) 92%, transparent); color: var(--primary); backdrop-filter: blur(10px); }
 
 .home-intro-band { padding-block: clamp(6.5rem, 11vw, 10rem); background: var(--background); }
-.home-intro-media { margin-top: clamp(2.5rem, 5vw, 4rem); overflow: hidden; border: 1px solid var(--border); background: var(--surface); aspect-ratio: 3 / 4; }
-.home-intro-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; opacity: .88; filter: saturate(.8) contrast(.95); transition: opacity .7s ease, filter .7s ease, transform .9s ease; }
-.home-intro-media:hover img { opacity: 1; filter: saturate(.95) contrast(1.02); transform: scale(1.015); }
+/* home intro band */
 .home-editorial-band { position: relative; overflow: hidden; padding-block: clamp(6.5rem, 10vw, 9rem); }
 .home-band-grid { display: grid; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
 .home-band-copy { position: relative; }
@@ -968,7 +966,6 @@
   .home-band-number { margin-bottom: .6rem; }
 
   .home-solutions-image { width: min(72vw, 17rem); }
-  .home-intro-media { width: min(100%, 20rem); }
 
   .page-hero, .contact-hero, .content-hero { padding-block: 2.5rem; }
   .contact-path { padding: 1.2rem; }
