@@ -96,3 +96,4 @@
 - [x] Foto de grupo: personas un poco más cerca y título un poco más pequeño
 - [x] Eliminar la imagen de la sección Visión
 - [x] Eliminar la foto del rótulo de Netgar de la portada
+- [ ] Poner la foto de reunión de calidad junto al certificado de calidad
