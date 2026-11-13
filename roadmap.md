@@ -88,3 +88,4 @@
 - [x] Verificació bilingüe i responsive del nou menú
 - [x] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
 - [x] Pie de página: certificados ISO 9001 y ISO 14001 junto a «Amb el suport de»
+- [ ] Cambiar la imagen de la sección Visión por DSC02293.jpg
