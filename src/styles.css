@@ -271,8 +271,7 @@
 .history-image-secondary { aspect-ratio: 2 / 3; }
 .history-image img { height: 100%; width: 100%; object-fit: cover; opacity: .82; filter: contrast(.92) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
 .history-image:hover img { opacity: 1; filter: contrast(1.05) saturate(.92); transform: scale(1.015); }
-.vision-media img { height: 100%; width: 100%; object-fit: cover; opacity: .82; filter: contrast(.92) saturate(.72); transition: opacity 650ms, filter 650ms, transform 800ms cubic-bezier(.22,.68,.24,1); }
-.vision-media:hover img { opacity: 1; filter: contrast(1.05) saturate(.92); transform: scale(1.015); }
+/* vision media styling lives next to the .vision-media rule */
 .history-timeline { border-top: 1px solid var(--border); }
 .history-entry { display: grid; grid-template-columns: 8rem minmax(14rem, .8fr) minmax(20rem, 1.2fr); gap: 3rem; border-bottom: 1px solid var(--border); padding-block: 4.5rem; }
 .history-date { color: var(--primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; }
