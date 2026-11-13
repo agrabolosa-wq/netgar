@@ -11,6 +11,7 @@ export type ResourceItem = {
   title: B;
   text: B;
   to?: string;
+  hash?: string;
   href?: string;
   download?: string;
   label?: B;
@@ -50,7 +51,7 @@ function ItemLink({ item, ca }: { item: ResourceItem; ca: boolean }) {
   }
 
   return (
-    <Link to={item.to ?? "/actualitat"} className={className}>
+    <Link to={item.to ?? "/actualitat"} hash={item.hash} className={className}>
       {inner}
     </Link>
   );
