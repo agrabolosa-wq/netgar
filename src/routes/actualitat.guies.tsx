@@ -17,6 +17,14 @@ const DATA: ResourcePageData = {
   imageAlt: { ca: "Supervisió de qualitat amb llista de verificació", es: "Supervisión de calidad con lista de verificación" },
   items: [
     {
+      title: { ca: "Guia de neteja i desinfecció a la indústria alimentària", es: "Guía de limpieza y desinfección en la industria alimentaria" },
+      text: {
+        ca: "Normativa, contingut del pla, punts crítics i registres, amb les fonts oficials citades.",
+        es: "Normativa, contenido del plan, puntos críticos y registros, con las fuentes oficiales citadas.",
+      },
+      to: "/actualitat/guies/neteja-industria-alimentaria",
+    },
+    {
       title: { ca: "Què ha d'incloure un pla de neteja", es: "Qué debe incluir un plan de limpieza" },
       text: {
         ca: "Abast, freqüències, productes, substitucions i indicadors de seguiment: els punts que han de quedar escrits.",

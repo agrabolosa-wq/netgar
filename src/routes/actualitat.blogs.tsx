@@ -25,6 +25,14 @@ const DATA: ResourcePageData = {
       label: { ca: "Llegir l'article", es: "Leer el artículo" },
     },
     {
+      title: { ca: "Netejar, desinfectar o esterilitzar: no és el mateix", es: "Limpiar, desinfectar o esterilizar: no es lo mismo" },
+      text: {
+        ca: "Tres nivells d'higiene, quan cal cadascun i com es verifica, amb la normativa europea de biocides.",
+        es: "Tres niveles de higiene, cuándo hace falta cada uno y cómo se verifica, con la normativa europea de biocidas.",
+      },
+      to: "/actualitat/blogs/netejar-desinfectar-esterilitzar",
+    },
+    {
       title: { ca: "Anàlisi microbiològic: què es mesura i per què", es: "Análisis microbiológico: qué se mide y por qué" },
       text: {
         ca: "Superfícies, aigua i aire. El control que converteix una neteja aparent en un resultat verificable.",
