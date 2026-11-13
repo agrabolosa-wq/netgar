@@ -83,7 +83,7 @@
 - [x] Dejar a Josep como estaba y alejar un poco a Soledad
 - [x] Quitar la sombra detrás del pelo de Soledad
 
-- [ ] Menú "Actualitat": desplegable amb Blogs, Recursos, Guies, Notícies i actualitat, Casos d'èxit
-- [ ] Treure "Sostenibilitat" del menú principal (de moment)
-- [ ] Verificació bilingüe i responsive del nou menú
-- [ ] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
+- [x] Menú "Actualitat": desplegable amb Blogs, Recursos, Guies, Notícies i actualitat, Casos d'èxit
+- [x] Treure "Sostenibilitat" del menú principal (de moment)
+- [x] Verificació bilingüe i responsive del nou menú
+- [x] Revisar les dues fotos noves (DSC02263, DSC02286) i canviar-ne o afegir-les a l'equip
