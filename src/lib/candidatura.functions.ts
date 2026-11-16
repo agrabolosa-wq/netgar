@@ -38,7 +38,7 @@ export const submitCandidatura = createServerFn({ method: "POST" })
     const path = `candidatures/${crypto.randomUUID()}.${ext}`;
     const up = await supabaseAdmin.storage
       .from("cvs")
-      .upload(path, await cv.arrayBuffer(), { contentType: CV_TYPES[ext], upsert: false });
+      .upload(path, await cv.arrayBuffer(), { contentType: CV_TYPES[ext] ?? "application/octet-stream", upsert: false });
     if (up.error) {
       console.error("CV upload failed", up.error.message);
       return { ok: false as const };
