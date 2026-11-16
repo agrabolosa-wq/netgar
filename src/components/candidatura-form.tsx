@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Reveal } from "@/components/reveal";
 import { useLanguage } from "@/lib/i18n";
-import { supabase } from "@/integrations/supabase/client";
+import { submitCandidatura } from "@/lib/candidatura.functions";
 
 const MAX_CV = 5 * 1024 * 1024;
 const CV_EXT = ["pdf", "doc", "docx"];
@@ -63,21 +63,11 @@ export function CandidaturaForm({ oferta, title, text, className }: Props) {
     if (Object.keys(next).length || !parsed.success || !(cv instanceof File)) return;
 
     setSending(true);
-    const ext = cv.name.split(".").pop()!.toLowerCase();
-    const path = `candidatures/${crypto.randomUUID()}.${ext}`;
-    const upload = await supabase.storage.from("cvs").upload(path, cv, { contentType: cv.type || "application/octet-stream", upsert: false });
-    if (upload.error) {
-      setSending(false);
-      setErrors({ form: ca ? "No hem pogut pujar el CV. Torna-ho a provar." : "No hemos podido subir el CV. Vuelve a intentarlo." });
-      return;
-    }
-    const d = parsed.data;
-    const { error } = await supabase.from("candidatures").insert({
-      nom: d.nom, telefon: d.telefon, email: d.email, poblacio: d.poblacio, area: d.area,
-      disponibilitat: d.disponibilitat, experiencia: d.missatge, oferta: d.oferta, cv_path: path, privacitat_acceptada: true,
-    });
+    fd.set("privacitat", "true");
+    let ok = false;
+    try { ok = (await submitCandidatura({ data: fd })).ok; } catch { ok = false; }
     setSending(false);
-    if (error) {
+    if (!ok) {
       setErrors({ form: ca ? "No hem pogut enviar la candidatura. Torna-ho a provar." : "No hemos podido enviar la candidatura. Vuelve a intentarlo." });
       return;
     }
