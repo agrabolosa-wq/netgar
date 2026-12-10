@@ -1,13 +1,10 @@
-<!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+> Hosting: Netlify (project `netgar`, Netgar team), deployed from `main` on every push.
+> Database: Supabase project `zypyjbtucqglfdtretsj` (Netgar organization).
+> Lovable is no longer used. Images and PDFs live in `public/media/`; the
+> `src/assets/*.asset.json` files point there.
+> Commits must be authored as agrabolosa-wq <agrabolosa@netgar.com>, otherwise
+> Netlify's free plan blocks the deploy.
 
 - Keep all visitor-facing copy, image descriptions, and accessibility labels bilingual through the existing LanguageProvider; this keeps language switching consistent across pages.
 - Keep generic image sizing resets in the CSS base layer so component and utility dimensions remain authoritative for logos and photographs.
