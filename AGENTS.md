@@ -1,5 +1,7 @@
 > [!IMPORTANT]
 > Hosting: Netlify (project `netgar`, Netgar team), deployed from `main` on every push.
+> Every production deploy costs Netlify credits (free plan): work on the `cambios`
+> branch (not built) and merge into `main` only when the user asks to publish.
 > Database: Supabase project `zypyjbtucqglfdtretsj` (Netgar organization).
 > Lovable is no longer used. Images and PDFs live in `public/media/`; the
 > `src/assets/*.asset.json` files point there.
