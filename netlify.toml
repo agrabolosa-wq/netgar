@@ -1,0 +1,136 @@
+# Configuración de Netlify para www.netgar.com
+# (Build: lo define la interfaz de Netlify — bun run build → dist.)
+
+# ── Redirecciones 301 de la web antigua (WordPress) ──────────────────────────
+# Mantienen el posicionamiento en Google de las páginas que ya estaban indexadas.
+# Netlify trata igual la ruta con y sin barra final.
+
+# Castellano de la web antigua (/es/...) → páginas nuevas (la web nueva es bilingüe en la misma URL)
+[[redirects]]
+  from = "/es"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/quienes-somos"
+  to = "/qui-som"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/contacto"
+  to = "/contacte"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/empresa"
+  to = "/sectors/oficines"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/industrial"
+  to = "/sectors/industries"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/particulares"
+  to = "/solucions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/desinfeccion"
+  to = "/solucions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/cristales"
+  to = "/serveis/treballs-altura"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/certificaciones"
+  to = "/metode-netgar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/*"
+  to = "/"
+  status = 301
+  force = true
+
+# Catalán de la web antigua → páginas nuevas
+[[redirects]]
+  from = "/empresa"
+  to = "/sectors/oficines"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industrial"
+  to = "/sectors/industries"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/particulars"
+  to = "/solucions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/desinfeccio"
+  to = "/solucions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vidres"
+  to = "/serveis/treballs-altura"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/certificacions"
+  to = "/metode-netgar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/politica-privacitat"
+  to = "/privacitat"
+  status = 301
+  force = true
+
+# PDF de la política de calidad enlazado desde la web antigua
+[[redirects]]
+  from = "/wp-content/uploads/2025/08/POLITICA-DE-CALIDAD.pdf"
+  to = "/media/politica-qualitat.pdf"
+  status = 301
+  force = true
+
+# Resto de rutas de WordPress (adjuntos, plantillas, admin) → inicio
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/"
+  status = 301
+  force = true

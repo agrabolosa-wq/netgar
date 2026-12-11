@@ -132,10 +132,30 @@ export function ContactePage() {
   const [tab, setTab] = useState<"visita" | "consultoria">("visita");
   const [sent, setSent] = useState<string | null>(null);
 
-  const submit = (key: string) => (event: React.FormEvent<HTMLFormElement>) => {
+  const [sending, setSending] = useState<string | null>(null);
+  const [mailFallback, setMailFallback] = useState<string | null>(null);
+
+  // Sends the request through Netlify Forms (definition in public/__forms.html, notifications
+  // configured in Netlify). If that fails, falls back to opening the visitor's mail client.
+  const submit = (key: string) => async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    setSending(key);
+    try {
+      const body = new URLSearchParams();
+      body.set("form-name", key);
+      for (const [name, value] of data.entries()) if (typeof value === "string") body.set(name, value.trim());
+      const response = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.reset();
+      setMailFallback(null);
+      setSent(key);
+      setSending(null);
+      return;
+    } catch {
+      setSending(null);
+    }
     const labels: Record<string, string> = {
       nom: ca ? "Nom i cognoms" : "Nombre y apellidos",
       empresa: ca ? "Empresa o entitat" : "Empresa o entidad",
@@ -162,6 +182,7 @@ export function ContactePage() {
     const subject = `${subjects[key] ?? "Netgar"} — ${String(data.get("nom") ?? "")}`.trim();
     const href = `mailto:netgar@netgar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     window.location.href = href;
+    setMailFallback(key);
     setSent(key);
   };
 
@@ -289,8 +310,8 @@ export function ContactePage() {
                 <label className="contact-form-full">{ca ? "Què vols resoldre?" : "¿Qué quieres resolver?"}<textarea required rows={4} className="form-field resize-none" name="missatge" /></label>
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
-                  <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar visita" : "Solicitar visita"}<ArrowUpRight /></Button>
-                  {sent === "visita" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla."}</p>}
+                  <Button variant="editorial" size="lg" type="submit" disabled={sending === "visita"}>{ca ? "Sol·licitar visita" : "Solicitar visita"}<ArrowUpRight /></Button>
+                  {sent === "visita" && <p className="contact-sent" role="status">{mailFallback === "visita" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
             ) : (
@@ -316,8 +337,8 @@ export function ContactePage() {
                 <label className="contact-form-full">{ca ? "Context i objectius" : "Contexto y objetivos"}<textarea required rows={4} className="form-field resize-none" name="missatge" /></label>
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
-                  <Button variant="editorial" size="lg" type="submit">{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight /></Button>
-                  {sent === "consultoria" && <p className="contact-sent" role="status">{ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla."}</p>}
+                  <Button variant="editorial" size="lg" type="submit" disabled={sending === "consultoria"}>{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight /></Button>
+                  {sent === "consultoria" && <p className="contact-sent" role="status">{mailFallback === "consultoria" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
             )}
