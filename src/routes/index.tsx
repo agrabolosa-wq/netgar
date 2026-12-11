@@ -9,7 +9,7 @@ import heroImage from "@/assets/home-office-clean.jpg";
 import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
 import teamImage from "@/assets/netgar-history-growth-mujer-lis.jpg";
-import teamJoinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
+const teamJoinImage = "/media/real/netgar-equip-logo.jpg";
 import solutionsImage from "@/assets/netgar-lab-mujer-lis.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
@@ -164,7 +164,7 @@ function HomePage() {
       <div className="home-shell relative z-10">
         <div className="home-contact-closing">
           <Reveal className="home-contact-closing-media">
-            <img src={teamJoinImage} alt={ca ? "Equip Netgar preparat per atendre" : "Equipo Netgar preparado para atender"} width={1600} height={1072} loading="lazy" />
+            <img src={teamJoinImage} alt={ca ? "Logotip de Netgar a les oficines, amb una companya treballant en primer pla" : "Logotipo de Netgar en las oficinas, con una compañera trabajando en primer plano"} width={1717} height={1287} loading="lazy" />
           </Reveal>
           <Reveal delay={100} className="home-contact-closing-copy">
             <span className="home-band-number">06</span>

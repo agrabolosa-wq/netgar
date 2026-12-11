@@ -6,8 +6,8 @@ import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
 import { useLanguage, type Language } from "@/lib/i18n";
 import equipGrup from "@/assets/netgar-equip-grup.jpg.asset.json";
-import seuFacana from "@/assets/netgar-seu-fachada.jpg.asset.json";
-import operariaTerra from "@/assets/netgar-operaria-terra.jpg.asset.json";
+const seuFacana = { url: "/media/real/netgar-seu-facana.jpg" };
+const logoRecepcio = { url: "/media/real/netgar-logo-recepcio.jpg" };
 import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
@@ -152,8 +152,8 @@ export function TeamPage() {
         </div>
 
         <div className="history-image-pair mt-10 md:mt-14">
-          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar Neteges Garrotxa amb entrada de vidre, rètol corporatiu i porta blanca de garatge" : "Fachada de la sede de Netgar Limpiezas Garrotxa con entrada acristalada, rótulo corporativo y puerta blanca de garaje"} width={1920} height={1440} loading="lazy" /></Reveal>
-          <Reveal delay={120} className="history-image history-image-secondary"><img src={operariaTerra.url} alt={lang === "ca" ? "Treballadora de Netgar amb uniforme corporatiu utilitzant una màquina rotativa abrillantadora en un magatzem de neteja professional" : "Trabajadora de Netgar con uniforme corporativo manejando una máquina rotativa abrillantadora en un almacén de limpieza profesional"} width={421} height={603} loading="lazy" /></Reveal>
+          <Reveal className="history-image history-image-primary"><img src={seuFacana.url} alt={lang === "ca" ? "Façana de la seu de Netgar a Olot, amb el rètol corporatiu, les oficines a la planta superior i l\'accés lila" : "Fachada de la sede de Netgar en Olot, con el rótulo corporativo, las oficinas en la planta superior y el acceso lila"} width={1920} height={1440} loading="lazy" /></Reveal>
+          <Reveal delay={120} className="history-image history-image-secondary"><img src={logoRecepcio.url} alt={lang === "ca" ? "Logotip de Netgar en relleu a la paret de l'entrada de la seu, amb la barana lila de l'escala" : "Logotipo de Netgar en relieve en la pared de la entrada de la sede, con la barandilla lila de la escalera"} width={421} height={603} loading="lazy" /></Reveal>
         </div>
 
         <div className="history-timeline mt-14 md:mt-20">

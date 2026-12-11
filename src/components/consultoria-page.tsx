@@ -22,7 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
-import auditImage from "@/assets/netgar-consultoria-auditoria.jpg.asset.json";
+const auditImage = { url: "/media/real/netgar-oficines-equip.jpg" };
 
 export function ConsultoriaPage() {
   const { lang } = useLanguage();
@@ -135,7 +135,7 @@ export function ConsultoriaPage() {
       <div className="home-shell grid items-center gap-12 md:grid-cols-12 md:gap-16">
         <Reveal className="md:col-span-6">
           <div className="consultoria-media">
-            <img src={auditImage.url} alt={copy("Documentació d'auditoria sobre una taula amb lupa i tauleta en un espai net i lluminós", "Documentación de auditoría sobre una mesa con lupa y tableta en un espacio limpio y luminoso")} width={1536} height={1024} loading="lazy" className="photo-reveal h-full w-full object-cover" />
+            <img src={auditImage.url} alt={copy("Equip d\'oficines de Netgar treballant a la seu d\'Olot", "Equipo de oficinas de Netgar trabajando en la sede de Olot")} width={1536} height={1024} loading="lazy" className="photo-reveal h-full w-full object-cover" />
           </div>
         </Reveal>
         <Reveal delay={120} className="md:col-span-5 md:col-start-8">

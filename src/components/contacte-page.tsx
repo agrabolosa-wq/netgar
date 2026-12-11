@@ -22,8 +22,8 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor } from "@/components/ambient-decor";
 import { CandidaturaForm } from "@/components/candidatura-form";
 import { useLanguage, type Language } from "@/lib/i18n";
-import heroImage from "@/assets/netgar-contact-hero.jpg";
-import joinImage from "@/assets/netgar-team-join-mujer-lis.jpg";
+const heroImage = "/media/real/netgar-recepcio.jpg";
+const joinImage = "/media/real/netgar-equip-logo.jpg";
 
 type Bilingual = Record<Language, string>;
 
@@ -193,7 +193,7 @@ export function ContactePage() {
         </Reveal>
         <Reveal delay={120} className="md:col-span-6">
           <figure className="contact-hero-media">
-            <img src={heroImage} alt={ca ? "Recepció lluminosa i neta d'un espai corporatiu" : "Recepción luminosa y limpia de un espacio corporativo"} width={1536} height={1024} fetchPriority="high" />
+            <img src={heroImage} alt={ca ? "Recepció de la seu de Netgar a Olot, amb el taulell lila i dues companyes atenent" : "Recepción de la sede de Netgar en Olot, con el mostrador lila y dos compañeras atendiendo"} width={1718} height={1145} fetchPriority="high" />
           </figure>
         </Reveal>
       </div>
@@ -345,7 +345,7 @@ export function ContactePage() {
           </Reveal>
           <Reveal delay={120} className="md:col-span-6">
             <figure className="contact-join-media">
-              <img src={joinImage} alt={ca ? "Dos professionals de neteja de Netgar conversant en un passadís lluminós" : "Dos profesionales de limpieza de Netgar conversando en un pasillo luminoso"} width={1536} height={1024} loading="lazy" />
+              <img src={joinImage} alt={ca ? "Logotip de Netgar a la paret de les oficines, amb una companya treballant en primer pla" : "Logotipo de Netgar en la pared de las oficinas, con una compañera trabajando en primer plano"} width={1717} height={1287} loading="lazy" />
             </figure>
           </Reveal>
         </div>
