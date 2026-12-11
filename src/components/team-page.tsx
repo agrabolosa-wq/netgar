@@ -89,24 +89,24 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
   },
 ];
 
-type TeamSlot = { name: string; role: Bilingual; photo?: { url: string }; zoom?: number; dy?: string };
+type TeamSlot = { name: string; role: Bilingual; desc?: Bilingual; photo?: { url: string }; zoom?: number; dy?: string };
 
 const directionSlots: TeamSlot[] = [
-  { name: "Pedro Linares", role: { ca: "Direcció General", es: "Dirección General" }, photo: direccioGeneral, zoom: 1.22, dy: "0 -10%" },
-  { name: "Iolanda Linares", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta1 },
-  { name: "Nil Linares", role: { ca: "Direcció adjunta", es: "Dirección adjunta" }, photo: adjunta2 },
+  { name: "Pedro Linares", role: { ca: "Membre del Consell Directiu", es: "Miembro del Consejo Directivo" }, desc: { ca: "Fundador de Netgar l'any 1996. Des del Consell Directiu aporta la visió i l'experiència de gairebé trenta anys d'ofici que han fet créixer l'empresa.", es: "Fundador de Netgar en 1996. Desde el Consejo Directivo aporta la visión y la experiencia de casi treinta años de oficio que han hecho crecer la empresa." }, photo: direccioGeneral, zoom: 1.22, dy: "0 -10%" },
+  { name: "Iolanda Linares", role: { ca: "Directora", es: "Directora" }, desc: { ca: "Dirigeix Netgar al costat d'en Nil: estratègia, relació amb els clients i coordinació de tots els departaments perquè cada servei respongui al que s'ha compromès.", es: "Dirige Netgar junto a Nil: estrategia, relación con los clientes y coordinación de todos los departamentos para que cada servicio responda a lo comprometido." }, photo: adjunta1 },
+  { name: "Nil Linares", role: { ca: "Director", es: "Director" }, desc: { ca: "Dirigeix l'empresa amb la Iolanda i impulsa el creixement de Netgar, els nous serveis i una organització preparada per a la propera etapa.", es: "Dirige la empresa con Iolanda e impulsa el crecimiento de Netgar, los nuevos servicios y una organización preparada para la próxima etapa." }, photo: adjunta2 },
 ];
 
 const directionPairSlots: TeamSlot[] = [
-  { name: "Domniki Konstantinidou", role: { ca: "Recepció", es: "Recepción" }, photo: domniki },
-  { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: natalia, zoom: 1.12 },
-  { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, photo: ana, zoom: 1.12 },
-  { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, photo: aina },
-  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, photo: zou, zoom: 1.08 },
-  { name: "Marta Roma", role: { ca: "Gestió de persones", es: "Gestión de personas" }, photo: marta, zoom: 1.061 },
-  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, photo: isabel },
-  { name: "Soledad Rodríguez", role: { ca: "Encarregada d'equip", es: "Encargada de equipo" }, photo: soledad },
-  { name: "Josep Casado", role: { ca: "Encarregat d'equip", es: "Encargado de equipo" }, photo: josep, zoom: 1.02 },
+  { name: "Domniki Konstantinidou", role: { ca: "Recepció", es: "Recepción" }, desc: { ca: "Primer punt de contacte de Netgar. Atén clients, proveïdors i visites, gestiona trucades i sol·licituds i dona suport a la resta de departaments.", es: "Primer punto de contacto de Netgar. Atiende a clientes, proveedores y visitas, gestiona llamadas y solicitudes y da soporte al resto de departamentos." }, photo: domniki },
+  { name: "Natalia Kozoriz", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, desc: { ca: "Planifica els serveis perquè cada equip sigui on toca i quan toca: horaris, rutes i agendes coordinades amb les necessitats de cada client.", es: "Planifica los servicios para que cada equipo esté donde toca y cuando toca: horarios, rutas y agendas coordinadas con las necesidades de cada cliente." }, photo: natalia, zoom: 1.12 },
+  { name: "Ana Gálvez", role: { ca: "Operacions i planificació", es: "Operaciones y planificación" }, desc: { ca: "Organitza el dia a dia operatiu: programació de serveis, gestió d'horaris i rutes, i ajustos ràpids quan un client necessita un canvi.", es: "Organiza el día a día operativo: programación de servicios, gestión de horarios y rutas, y ajustes rápidos cuando un cliente necesita un cambio." }, photo: ana, zoom: 1.12 },
+  { name: "Aina Grabolosa", role: { ca: "Qualitat i medi ambient", es: "Calidad y medio ambiente" }, desc: { ca: "Responsable del sistema de gestió integrat ISO 9001 i ISO 14001: procediments, indicadors, auditories i millora contínua de tota l'organització.", es: "Responsable del sistema de gestión integrado ISO 9001 e ISO 14001: procedimientos, indicadores, auditorías y mejora continua de toda la organización." }, photo: aina },
+  { name: "Mounssef Zoubair", role: { ca: "Administració i compres", es: "Administración y compras" }, desc: { ca: "Gestiona l'administració, la facturació i les compres, i és l'interlocutor amb els proveïdors perquè als equips no els falti mai material ni producte.", es: "Gestiona la administración, la facturación y las compras, y es el interlocutor con los proveedores para que a los equipos nunca les falte material ni producto." }, photo: zou, zoom: 1.08 },
+  { name: "Marta Roma", role: { ca: "Gestió de persones", es: "Gestión de personas" }, desc: { ca: "Acompanya les persones de Netgar en tot el seu recorregut: selecció, incorporació, contractació i benestar de l'equip.", es: "Acompaña a las personas de Netgar en todo su recorrido: selección, incorporación, contratación y bienestar del equipo." }, photo: marta, zoom: 1.061 },
+  { name: "Isabel Sabariego", role: { ca: "Supervisora de qualitat", es: "Supervisora de calidad" }, desc: { ca: "Supervisa els serveis sobre el terreny i vetlla perquè la feina diària compleixi els estàndards de qualitat i els requisits ISO 9001 i ISO 14001.", es: "Supervisa los servicios sobre el terreno y vela por que el trabajo diario cumpla los estándares de calidad y los requisitos ISO 9001 e ISO 14001." }, photo: isabel },
+  { name: "Soledad Rodríguez", role: { ca: "Encarregada d'equip", es: "Encargada de equipo" }, desc: { ca: "Coordina i gestiona els equips de neteja, n'organitza la formació i és el referent directe del personal en el dia a dia del servei.", es: "Coordina y gestiona los equipos de limpieza, organiza su formación y es la referencia directa del personal en el día a día del servicio." }, photo: soledad },
+  { name: "Josep Casado", role: { ca: "Encarregat d'equip", es: "Encargado de equipo" }, desc: { ca: "Coordina equips i formació i lidera els serveis tècnics: treballs en altura, neteja de vidres i intervencions puntuals.", es: "Coordina equipos y formación y lidera los servicios técnicos: trabajos en altura, limpieza de cristales e intervenciones puntuales." }, photo: josep, zoom: 1.02 },
 ];
 
 function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"; delay: number }) {
@@ -123,7 +123,7 @@ function TeamCard({ person, lang, delay }: { person: TeamSlot; lang: "ca" | "es"
       {person.photo
         ? <div className="team-photo"><img src={person.photo.url} alt={alt} width={1280} height={1920} loading="lazy" style={{ scale: person.zoom ?? 1, translate: person.dy ?? "0px 0px", transformOrigin: "center top" }} /></div>
         : <div className="team-photo-placeholder"><ImagePlus aria-hidden="true" /><span>{lang === "ca" ? "Afegir retrat" : "Añadir retrato"}</span></div>}
-      <div className="border-t border-border pt-5"><p className="text-xl font-medium">{name}</p><p className="mt-1 text-sm font-semibold text-primary">{person.role[lang]}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo."}</p></div>
+      <div className="border-t border-border pt-5"><p className="text-xl font-medium">{name}</p><p className="mt-1 text-sm font-semibold text-primary">{person.role[lang]}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{person.desc ? person.desc[lang] : (lang === "ca" ? "Breu descripció de la persona, la seva experiència i la responsabilitat que assumeix dins l'equip." : "Breve descripción de la persona, su experiencia y la responsabilidad que asume dentro del equipo.")}</p></div>
     </Reveal>
   );
 }
