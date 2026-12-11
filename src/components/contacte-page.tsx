@@ -345,7 +345,7 @@ export function ContactePage() {
           </Reveal>
           <Reveal delay={120} className="md:col-span-6">
             <figure className="contact-join-media">
-              <img src={joinImage} alt={ca ? "Logotip de Netgar a la paret de les oficines, amb una companya treballant en primer pla" : "Logotipo de Netgar en la pared de las oficinas, con una compañera trabajando en primer plano"} width={1717} height={1287} loading="lazy" />
+              <img src={joinImage} alt={ca ? "Logotip de Netgar en relleu a la paret de les oficines de la seu" : "Logotipo de Netgar en relieve en la pared de las oficinas de la sede"} width={1600} height={1200} loading="lazy" />
             </figure>
           </Reveal>
         </div>

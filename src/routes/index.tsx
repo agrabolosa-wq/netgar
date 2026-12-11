@@ -164,7 +164,7 @@ function HomePage() {
       <div className="home-shell relative z-10">
         <div className="home-contact-closing">
           <Reveal className="home-contact-closing-media">
-            <img src={teamJoinImage} alt={ca ? "Logotip de Netgar a les oficines, amb una companya treballant en primer pla" : "Logotipo de Netgar en las oficinas, con una compañera trabajando en primer plano"} width={1717} height={1287} loading="lazy" />
+            <img src={teamJoinImage} alt={ca ? "Logotip de Netgar en relleu a la paret de les oficines de la seu" : "Logotipo de Netgar en relieve en la pared de las oficinas de la sede"} width={1600} height={1200} loading="lazy" />
           </Reveal>
           <Reveal delay={100} className="home-contact-closing-copy">
             <span className="home-band-number">06</span>
