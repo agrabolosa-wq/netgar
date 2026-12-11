@@ -13,7 +13,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
 import heroImage from "@/assets/netgar-sustainability-hero-mujer-lis.jpg";
-import purposeImage from "@/assets/netgar-sustainability-purpose-zone.jpg";
+const purposeImage = "/media/real/netgar-flota-electric.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
 import certificateEs from "@/assets/iso-14001-es.pdf.asset.json";
@@ -130,7 +130,7 @@ export function SustainabilityPage() {
           <p className="purpose-copy mt-10">{copy(purpose)}</p>
         </Reveal>
         <Reveal delay={100} className="purpose-media">
-          <img src={purposeImage} alt={lang === "ca" ? "Zona d'instal·lació neta i lluminosa amb llum natural, plantes i carro de neteja professional" : "Zona de instalación limpia y luminosa con luz natural, plantas y carro de limpieza profesional"} width={1536} height={768} loading="lazy" />
+          <img src={purposeImage} alt={lang === "ca" ? "Flota de vehicles de Netgar, amb un cotxe elèctric en primer pla, a la nau de la seu" : "Flota de vehículos de Netgar, con un coche eléctrico en primer plano, en la nave de la sede"} width={1800} height={900} loading="lazy" />
         </Reveal>
       </div>
     </section>

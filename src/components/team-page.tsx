@@ -41,10 +41,10 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
       },
     ],
     image: {
-      src: historia02.url,
-      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
-      width: 1920,
-      height: 1536,
+      src: "/media/real/netgar-flota.jpg",
+      alt: { ca: "Flota de vehicles de Netgar amb els colors corporatius, aparcada a la nau de la seu", es: "Flota de vehículos de Netgar con los colores corporativos, aparcada en la nave de la sede" },
+      width: 1440,
+      height: 1080,
     },
   },
   {
@@ -60,6 +60,12 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
         es: "Estas certificaciones no representan únicamente un reconocimiento externo, sino la traducción de una forma de entender el negocio orientada a la mejora continua de los procesos, a la reducción del impacto ambiental de la actividad y a la satisfacción efectiva del cliente en cada uno de los servicios prestados.",
       },
     ],
+    image: {
+      src: historia02.url,
+      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
+      width: 1920,
+      height: 1536,
+    },
   },
   {
     date: "30",
