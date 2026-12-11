@@ -39,10 +39,10 @@ export const Route = createFileRoute("/serveis/plaques-solars")({
       { name: "description", content: "Neteja professional de plaques solars amb aigua osmotitzada, sense abrasius i amb treball segur en altura a Girona." },
       { property: "og:title", content: "Neteja de plaques solars | Netgar" },
       { property: "og:description", content: "Recupera rendiment fotovoltaic amb neteja tècnica, informe fotogràfic i pla anual." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis/plaques-solars" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/serveis/plaques-solars" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis/plaques-solars" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/serveis/plaques-solars" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

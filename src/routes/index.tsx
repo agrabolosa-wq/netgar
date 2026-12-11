@@ -24,10 +24,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Netgar | Espais cuidats, empreses tranquil·les" },
       { property: "og:description", content: "Neteja professional planificada, supervisada i adaptada a cada empresa." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/" },
+      { property: "og:url", content: "https://www.netgar.com/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/" }],
   }),
   component: HomePage,
 });

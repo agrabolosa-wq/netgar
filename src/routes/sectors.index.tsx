@@ -20,10 +20,10 @@ export const Route = createFileRoute("/sectors/")({
       { name: "description", content: "Solucions de neteja per a indústries, oficines, establiments comercials i equipaments públics a Olot i Girona." },
       { property: "og:title", content: "Sectors de neteja professional | Netgar" },
       { property: "og:description", content: "Cada sector té les seves exigències: indústria, oficines, comerç i equipaments públics." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/sectors" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/sectors" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/sectors" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/sectors" }],
   }),
   component: () => (
     <DirectoryPage

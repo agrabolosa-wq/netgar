@@ -39,10 +39,10 @@ export const Route = createFileRoute("/sectors/establiments")({
       { name: "description", content: "Neteja i desinfecció de botigues, restaurants i cadenes compatible amb APPCC, fora de l'horari de públic." },
       { property: "og:title", content: "Neteja d'establiments comercials i restauració | Netgar" },
       { property: "og:description", content: "Protocols APPCC, servei en pre-obertura i registres llestos per inspecció." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/sectors/establiments" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/sectors/establiments" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/sectors/establiments" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/sectors/establiments" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

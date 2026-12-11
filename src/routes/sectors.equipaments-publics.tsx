@@ -39,10 +39,10 @@ export const Route = createFileRoute("/sectors/equipaments-publics")({
       { name: "description", content: "Neteja d'escoles, poliesportius, edificis administratius i espais culturals amb traçabilitat i compliment de plecs." },
       { property: "og:title", content: "Neteja d'equipaments públics | Netgar" },
       { property: "og:description", content: "Protocols documentats, memòries tècniques i control per a contractes públics." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/sectors/equipaments-publics" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/sectors/equipaments-publics" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/sectors/equipaments-publics" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/sectors/equipaments-publics" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

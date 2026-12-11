@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contacta/treballa-amb-nosaltres_/$id")({
   head: ({ loaderData, params }) => {
     const title = loaderData ? `${loaderData.offer.title.ca} | Treballa amb Netgar` : "Oferta de feina | Netgar";
     const description = loaderData?.offer.text.ca.slice(0, 160) || "Oferta de feina a Netgar, neteja professional a Olot, Girona.";
-    const url = `https://netgar-clean-control.lovable.app/contacta/treballa-amb-nosaltres/${params.id}`;
+    const url = `https://www.netgar.com/contacta/treballa-amb-nosaltres/${params.id}`;
     return {
       meta: [
         { title },

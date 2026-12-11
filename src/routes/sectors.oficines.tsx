@@ -39,10 +39,10 @@ export const Route = createFileRoute("/sectors/oficines")({
       { name: "description", content: "Neteja professional d'oficines a Olot i Girona: personal fix, horaris flexibles, consumibles i neteges periòdiques." },
       { property: "og:title", content: "Neteja d'oficines i espais corporatius | Netgar" },
       { property: "og:description", content: "Personal fix, horaris flexibles i un estàndard de neteja visible cada dia." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/sectors/oficines" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/sectors/oficines" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/sectors/oficines" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/sectors/oficines" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

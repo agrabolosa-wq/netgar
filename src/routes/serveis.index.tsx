@@ -22,10 +22,10 @@ export const Route = createFileRoute("/serveis/")({
       { name: "description", content: "Sales blanques, plaques solars, treballs en altura, espais confinats i maquinària especialitzada amb protocols i seguretat." },
       { property: "og:title", content: "Serveis tècnics de neteja | Netgar" },
       { property: "og:description", content: "Intervencions tècniques amb personal format, procediments escrits i informes de servei." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/serveis" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/serveis" }],
   }),
   component: () => (
     <DirectoryPage

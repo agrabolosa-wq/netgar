@@ -78,11 +78,11 @@ export const Route = createFileRoute("/actualitat/casos-exit")({
       { name: "description", content: "Entorns reals on Netgar intervé cada dia: indústria, oficines, comerç, equipaments públics i cobertes solars." },
       { property: "og:title", content: "Casos d'èxit de neteja professional | Netgar" },
       { property: "og:description", content: "Entorns reals on Netgar intervé cada dia: indústria, oficines, comerç, equipaments públics i cobertes solars." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat/casos-exit" },
+      { property: "og:url", content: "https://www.netgar.com/actualitat/casos-exit" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat/casos-exit" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/actualitat/casos-exit" }],
   }),
   component: () => <ResourcePage data={DATA} />,
 });

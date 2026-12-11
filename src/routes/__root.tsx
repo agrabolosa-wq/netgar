@@ -97,10 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Netgar",
           description:
             "Empresa de neteja professional i consultoria d'higiene industrial amb seu a Olot, Girona.",
-          url: "https://netgar-clean-control.lovable.app",
+          url: "https://www.netgar.com",
           telephone: "+34972266129",
           email: "netgar@netgar.com",
-          image: "https://netgar-clean-control.lovable.app/favicon.png",
+          image: "https://www.netgar.com/favicon.png",
           address: {
             "@type": "PostalAddress",
             streetAddress: "C/ Terrassa 31",

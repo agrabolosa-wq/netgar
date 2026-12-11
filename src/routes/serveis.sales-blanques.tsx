@@ -39,10 +39,10 @@ export const Route = createFileRoute("/serveis/sales-blanques")({
       { name: "description", content: "Neteja GMP de sales blanques per a indústria farmacèutica, veterinària i laboratoris, amb POEs, rotació de desinfectants i registres." },
       { property: "og:title", content: "Neteja de sales blanques | Netgar" },
       { property: "og:description", content: "Personal format en gowning, material dedicat per zones i traçabilitat completa." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/serveis/sales-blanques" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/serveis/sales-blanques" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/serveis/sales-blanques" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/serveis/sales-blanques" }],
   }),
   component: () => <SpecializedPage data={DATA} />,
 });

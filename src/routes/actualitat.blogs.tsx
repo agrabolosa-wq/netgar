@@ -71,11 +71,11 @@ export const Route = createFileRoute("/actualitat/blogs")({
       { name: "description", content: "Articles curts i pràctics sobre plans de neteja, controls microbiològics i manteniment d'espais." },
       { property: "og:title", content: "Blogs de neteja professional | Netgar" },
       { property: "og:description", content: "Articles curts i pràctics sobre plans de neteja, controls microbiològics i manteniment d'espais." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat/blogs" },
+      { property: "og:url", content: "https://www.netgar.com/actualitat/blogs" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat/blogs" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/actualitat/blogs" }],
   }),
   component: () => <ResourcePage data={DATA} />,
 });

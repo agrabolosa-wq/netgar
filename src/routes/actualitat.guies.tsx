@@ -73,11 +73,11 @@ export const Route = createFileRoute("/actualitat/guies")({
       { name: "description", content: "Guies i fitxes de treball per contractar i supervisar un servei de neteja professional." },
       { property: "og:title", content: "Guies de neteja professional i qualitat | Netgar" },
       { property: "og:description", content: "Guies i fitxes de treball per contractar i supervisar un servei de neteja professional." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat/guies" },
+      { property: "og:url", content: "https://www.netgar.com/actualitat/guies" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat/guies" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/actualitat/guies" }],
   }),
   component: () => <ResourcePage data={DATA} />,
 });

@@ -9,10 +9,10 @@ export const Route = createFileRoute("/actualitat/")({
       { name: "description", content: "Coneixement pràctic sobre higiene, normativa, qualitat i gestió ambiental." },
       { property: "og:title", content: "Actualitat | Netgar" },
       { property: "og:description", content: "Coneixement pràctic sobre higiene, normativa, qualitat i gestió ambiental." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat" }, { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.netgar.com/actualitat" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/actualitat" }],
   }),
   component: ActualitatPage,
 });

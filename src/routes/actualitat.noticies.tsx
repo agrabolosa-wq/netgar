@@ -63,11 +63,11 @@ export const Route = createFileRoute("/actualitat/noticies")({
       { name: "description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
       { property: "og:title", content: "Notícies i novetats de Netgar | Netgar" },
       { property: "og:description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
-      { property: "og:url", content: "https://netgar-clean-control.lovable.app/actualitat/noticies" },
+      { property: "og:url", content: "https://www.netgar.com/actualitat/noticies" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://netgar-clean-control.lovable.app/actualitat/noticies" }],
+    links: [{ rel: "canonical", href: "https://www.netgar.com/actualitat/noticies" }],
   }),
   component: () => <ResourcePage data={DATA} />,
 });
