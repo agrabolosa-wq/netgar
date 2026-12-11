@@ -26,6 +26,12 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
         es: "Poco después, la incorporación de su esposa a la actividad diaria supuso un primer paso en la consolidación del proyecto. Trabajando codo con codo, ampliaron progresivamente la cartera de servicios y lograron ganarse la confianza de algunos de los clientes más relevantes de la zona, sentando las bases de lo que con los años se convertiría en una empresa de referencia en el sector de la limpieza profesional.",
       },
     ],
+    image: {
+      src: "/media/real/netgar-historia-vidres.jpg",
+      alt: { ca: "Dos treballadors de Netgar netejant vidres des d'una plataforma elevadora, en els primers anys de l'empresa", es: "Dos trabajadores de Netgar limpiando cristales desde una plataforma elevadora, en los primeros años de la empresa" },
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     date: "02",
@@ -41,10 +47,10 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
       },
     ],
     image: {
-      src: "/media/real/netgar-flota.jpg",
-      alt: { ca: "Flota de vehicles de Netgar amb els colors corporatius, aparcada a la nau de la seu", es: "Flota de vehículos de Netgar con los colores corporativos, aparcada en la nave de la sede" },
-      width: 1440,
-      height: 1080,
+      src: historia02.url,
+      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
+      width: 1920,
+      height: 1536,
     },
   },
   {
@@ -61,10 +67,10 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
       },
     ],
     image: {
-      src: historia02.url,
-      alt: { ca: "Tres membres de l'equip de Netgar davant del rètol corporatiu de la marca", es: "Tres miembros del equipo de Netgar ante el rótulo corporativo de la marca" },
-      width: 1920,
-      height: 1536,
+      src: "/media/real/netgar-flota.jpg",
+      alt: { ca: "Flota de vehicles de Netgar amb els colors corporatius, aparcada a la nau de la seu", es: "Flota de vehículos de Netgar con los colores corporativos, aparcada en la nave de la sede" },
+      width: 1440,
+      height: 1080,
     },
   },
   {
