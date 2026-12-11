@@ -180,7 +180,7 @@ export function ContactePage() {
       lines.push(`${labels[name] ?? name}: ${value.trim()}`);
     }
     const subject = `${subjects[key] ?? "Netgar"} — ${String(data.get("nom") ?? "")}`.trim();
-    const href = `mailto:netgar@netgar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const href = `mailto:agrabolosa@netgar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     window.location.href = href;
     setMailFallback(key);
     setSent(key);
@@ -311,7 +311,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit" disabled={sending === "visita"}>{ca ? "Sol·licitar visita" : "Solicitar visita"}<ArrowUpRight /></Button>
-                  {sent === "visita" && <p className="contact-sent" role="status">{mailFallback === "visita" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
+                  {sent === "visita" && <p className="contact-sent" role="status">{mailFallback === "visita" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
             ) : (
@@ -338,7 +338,7 @@ export function ContactePage() {
                 <label className="contact-check"><Checkbox required className="mt-0.5" />{privacy}</label>
                 <div className="contact-form-footer">
                   <Button variant="editorial" size="lg" type="submit" disabled={sending === "consultoria"}>{ca ? "Sol·licitar consultoria" : "Solicitar consultoría"}<ArrowUpRight /></Button>
-                  {sent === "consultoria" && <p className="contact-sent" role="status">{mailFallback === "consultoria" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a netgar@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia netgar@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
+                  {sent === "consultoria" && <p className="contact-sent" role="status">{mailFallback === "consultoria" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
             )}
