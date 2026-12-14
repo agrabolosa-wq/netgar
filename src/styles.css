@@ -1039,3 +1039,10 @@ main article:hover, main .team-card:hover { transform: translateY(-4px); }
 main article, main .team-card { transition: transform 450ms cubic-bezier(.22,.68,.24,1); }
 main a[class*="bg-primary"]:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--primary) 60%, transparent); }
 @media (prefers-reduced-motion: reduce) { .motion-item, img.motion-item { opacity: 1 !important; transform: none !important; clip-path: none !important; } [data-parallax] > img { translate: none !important; scale: 1 !important; } }
+
+/* Confirmation shown in place of a form after sending */
+.form-success { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding: 3rem 1.5rem; text-align: center; border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent); background: color-mix(in oklab, var(--primary) 6%, var(--background)); outline: none; }
+.form-success-icon { width: 3rem; height: 3rem; color: var(--primary); }
+.form-success-title { font-size: 1.5rem; font-weight: 600; color: var(--foreground); }
+.form-success-text { max-width: 32rem; color: var(--muted-foreground); line-height: 1.6; }
+.form-success-again { margin-top: .5rem; font-size: .85rem; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }

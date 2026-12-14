@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Users } from "lucide-react";
+import { FormSuccess } from "@/components/form-success";
 import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -85,6 +86,9 @@ export function CandidaturaForm({ oferta, title, text, className }: Props) {
         <h3>{title ?? (ca ? "Envia'ns la teva candidatura" : "Envíanos tu candidatura")}</h3>
         <p>{text ?? (ca ? "Guardem totes les candidatures i et contactem quan hi ha una vacant que encaixa amb el teu perfil i la teva zona." : "Guardamos todas las candidaturas y te contactamos cuando hay una vacante que encaja con tu perfil y tu zona.")}</p>
       </div>
+      {sent ? (
+        <FormSuccess title={ca ? "Candidatura enviada" : "Candidatura enviada"} text={ca ? "Gràcies per l'interès en Netgar! Hem rebut la teva candidatura i el teu CV, i et contactarem quan hi hagi una vacant que encaixi amb el teu perfil." : "¡Gracias por tu interés en Netgar! Hemos recibido tu candidatura y tu CV, y te contactaremos cuando haya una vacante que encaje con tu perfil."} againLabel={ca ? "Enviar una altra candidatura" : "Enviar otra candidatura"} onAgain={() => setSent(false)} />
+      ) : (
       <form className="contact-form" onSubmit={onSubmit} noValidate>
         <input type="hidden" name="oferta" value={ofertaValue} />
         <div className="contact-form-grid">
@@ -134,6 +138,7 @@ export function CandidaturaForm({ oferta, title, text, className }: Props) {
           {err("form")}
         </div>
       </form>
+      )}
     </Reveal>
   );
 }

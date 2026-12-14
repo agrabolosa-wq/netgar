@@ -21,6 +21,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor } from "@/components/ambient-decor";
 import { CandidaturaForm } from "@/components/candidatura-form";
+import { FormSuccess } from "@/components/form-success";
 import { useLanguage, type Language } from "@/lib/i18n";
 const heroImage = "/media/real/netgar-recepcio.jpg";
 const joinImage = "/media/real/netgar-equip-logo.jpg";
@@ -286,7 +287,9 @@ export function ContactePage() {
               </button>
             </div>
 
-            {tab === "visita" ? (
+            {tab === "visita" ? (sent === "visita" && !mailFallback ? (
+              <FormSuccess title={ca ? "Sol·licitud enviada" : "Solicitud enviada"} text={ca ? "Gràcies! Hem rebut la teva sol·licitud i et contactarem al més aviat possible." : "¡Gracias! Hemos recibido tu solicitud y te contactaremos lo antes posible."} againLabel={ca ? "Enviar una altra sol·licitud" : "Enviar otra solicitud"} onAgain={() => setSent(null)} />
+            ) : (
               <form className="contact-form" onSubmit={submit("visita")}>
                 <p className="contact-form-lead">{ca ? "Visitem l'espai, prenem mides i et lliurem una proposta de servei clara." : "Visitamos el espacio, tomamos medidas y te entregamos una propuesta de servicio clara."}</p>
                 <div className="contact-form-grid">
@@ -314,6 +317,8 @@ export function ContactePage() {
                   {sent === "visita" && <p className="contact-sent" role="status">{mailFallback === "visita" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
+            )) : (sent === "consultoria" && !mailFallback ? (
+              <FormSuccess title={ca ? "Sol·licitud enviada" : "Solicitud enviada"} text={ca ? "Gràcies! Hem rebut la teva sol·licitud i et contactarem al més aviat possible." : "¡Gracias! Hemos recibido tu solicitud y te contactaremos lo antes posible."} againLabel={ca ? "Enviar una altra sol·licitud" : "Enviar otra solicitud"} onAgain={() => setSent(null)} />
             ) : (
               <form className="contact-form" onSubmit={submit("consultoria")}>
                 <p className="contact-form-lead">{ca ? "Auditem el servei actual, mesurem els resultats i et proposem un pla de millora." : "Auditamos el servicio actual, medimos los resultados y te proponemos un plan de mejora."}</p>
@@ -341,7 +346,7 @@ export function ContactePage() {
                   {sent === "consultoria" && <p className="contact-sent" role="status">{mailFallback === "consultoria" ? (ca ? "S'ha obert el teu gestor de correu amb la sol·licitud cap a agrabolosa@netgar.com. Envia-la per completar-la." : "Se ha abierto tu gestor de correo con la solicitud hacia agrabolosa@netgar.com. Envíala para completarla.") : (ca ? "Hem rebut la teva sol·licitud. Et contactarem ben aviat." : "Hemos recibido tu solicitud. Te contactaremos muy pronto.")}</p>}
                 </div>
               </form>
-            )}
+            ))}
           </div>
         </Reveal>
       </div>
