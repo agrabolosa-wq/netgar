@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.netgar.com/sitemap.xml
+Sitemap: https://netgar.com/sitemap.xml
