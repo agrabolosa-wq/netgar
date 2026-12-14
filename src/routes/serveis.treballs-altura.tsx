@@ -3,7 +3,7 @@ import { SpecializedPage, type SpecializedPageData } from "@/components/speciali
 import image from "@/assets/home-technical-clean.jpg";
 
 const DATA: SpecializedPageData = {
-  kicker: { ca: "Serveis tècnics · Serveis d'altura", es: "Servicios técnicos · Servicios de alturas" },
+  kicker: { ca: "Serveis tècnics · Vidres i treballs en altura", es: "Servicios técnicos · Cristales y trabajos en altura" },
   title: { ca: "Arribem on no arriba una escala.", es: "Llegamos donde no llega una escalera." },
   intro: { ca: "Neteja de façanes, vidres, sostres tècnics i estructures elevades amb tècniques verticals, plataformes i personal certificat en treballs en altura.", es: "Limpieza de fachadas, cristales, techos técnicos y estructuras elevadas con técnicas verticales, plataformas y personal certificado en trabajos en altura." },
   image,
@@ -35,9 +35,9 @@ export const Route = createFileRoute("/serveis/treballs-altura")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Neteja en altura: façanes, vidres i estructures | Netgar" },
-      { name: "description", content: "Serveis de neteja en altura amb tècnics certificats: façanes, murs cortina, cobertes, encavallades i estructures industrials." },
-      { property: "og:title", content: "Serveis de neteja en altura | Netgar" },
+      { title: "Neteja de vidres i treballs en altura a Girona | Netgar" },
+      { name: "description", content: "Neteja de vidres, aparadors i murs cortina, i treballs en altura amb tècnics certificats: façanes, cobertes i estructures industrials." },
+      { property: "og:title", content: "Neteja de vidres i treballs en altura | Netgar" },
       { property: "og:description", content: "Tècniques verticals i plataformes amb pla de seguretat i informe tècnic." },
       { property: "og:url", content: "https://netgar.com/serveis/treballs-altura" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
