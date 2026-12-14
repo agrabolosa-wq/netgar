@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Netgar | Neteja professional per a empreses" },
-      { name: "description", content: "Solucions de neteja professional B2B amb qualitat certificada, seguiment i resposta a Girona." },
+      { name: "description", content: "Neteja professional per a empreses amb qualitat certificada, seguiment i resposta a Girona." },
       { property: "og:title", content: "Netgar | Espais cuidats, empreses tranquil·les" },
       { property: "og:description", content: "Neteja professional planificada, supervisada i adaptada a cada empresa." },
       { property: "og:type", content: "website" },
@@ -97,7 +97,7 @@ function HomePage() {
       <img src={heroImage} alt={ca ? "Recepció corporativa lluminosa, neta i integrada amb vegetació" : "Recepción corporativa luminosa, limpia e integrada con vegetación"} width={1536} height={864} fetchPriority="high" />
       <div className="home-opening-wash" />
       <div className="home-shell home-opening-content">
-        <p className="section-kicker">Netgar · {ca ? "Neteja professional B2B" : "Limpieza profesional B2B"}</p>
+        <p className="section-kicker">Netgar · {ca ? "Neteja professional per a empreses" : "Limpieza profesional para empresas"}</p>
         <h1>{ca ? <>Espais cuidats.<br/><span>Empreses tranquil·les.</span></> : <>Espacios cuidados.<br/><span>Empresas tranquilas.</span></>}</h1>
         <p className="home-opening-lead">{ca ? "Planifiquem, executem i supervisem cada servei perquè la neteja deixi de ser una preocupació." : "Planificamos, ejecutamos y supervisamos cada servicio para que la limpieza deje de ser una preocupación."}</p>
         <div className="home-opening-actions">
