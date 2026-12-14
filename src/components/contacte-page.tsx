@@ -360,8 +360,8 @@ export function ContactePage() {
             <h2 className="section-title mt-6">{ca ? "Aquí la feina té nom i cara." : "Aquí el trabajo tiene nombre y cara."}</h2>
             <p className="mt-8 text-base leading-8 text-muted-foreground">
               {ca
-                ? "Netgar som més de cent persones que cada dia deixen un espai millor del que se l'han trobat. No busquem mans: busquem criteri, cura i ganes de fer les coses bé."
-                : "Netgar somos más de cien personas que cada día dejan un espacio mejor del que encontraron. No buscamos manos: buscamos criterio, cuidado y ganas de hacer las cosas bien."}
+                ? "Netgar som més de 110 persones que cada dia deixen un espai millor del que se l'han trobat. No busquem mans: busquem criteri, cura i ganes de fer les coses bé."
+                : "Netgar somos más de 110 personas que cada día dejan un espacio mejor del que encontraron. No buscamos manos: buscamos criterio, cuidado y ganas de hacer las cosas bien."}
             </p>
             <p className="mt-6 text-base leading-8 text-muted-foreground">
               {ca

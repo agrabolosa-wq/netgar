@@ -23,8 +23,8 @@ export function TreballaAmbNosaltresPage({ offers }: { offers: JobOffer[] }) {
           </h1>
           <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">
             {ca
-              ? "Som més de cent persones que cada dia deixem un espai millor del que ens hem trobat. Si t'agrada l'ofici, aquí hi ha lloc per a tu."
-              : "Somos más de cien personas que cada día dejan un espacio mejor del que encontraron. Si te gusta el oficio, aquí hay sitio para ti."}
+              ? "Som més de 110 persones que cada dia deixem un espai millor del que ens hem trobat. Si t'agrada l'ofici, aquí hi ha lloc per a tu."
+              : "Somos más de 110 personas que cada día dejan un espacio mejor del que encontraron. Si te gusta el oficio, aquí hay sitio para ti."}
           </p>
         </Reveal>
       </div>
