@@ -7,9 +7,14 @@ export function ScrollMotion() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    let lastY = window.scrollY;
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
+      // Parallax only while scrolling down: going up, the photos stay still.
+      const goingUp = window.scrollY < lastY;
+      lastY = window.scrollY;
+      if (goingUp) return;
       document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
         const r = el.getBoundingClientRect();
         const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.03;
