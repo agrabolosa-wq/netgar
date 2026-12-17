@@ -15,7 +15,7 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
           to: "/qui-som" as const,
         },
         {
-          number: "+110",
+          number: "120",
           label: "Professionals",
           description: "Un equip estable, format i coordinat per garantir la qualitat de cada intervenció.",
           cta: "Mètode Netgar",
@@ -45,7 +45,7 @@ export function ImpactNumbers({ ca }: ImpactNumbersProps) {
           to: "/qui-som" as const,
         },
         {
-          number: "+110",
+          number: "120",
           label: "Profesionales",
           description: "Un equipo estable, formado y coordinado para garantizar la calidad de cada intervención.",
           cta: "Método Netgar",
