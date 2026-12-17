@@ -8,7 +8,7 @@ import { useLanguage } from "@/lib/i18n";
 import heroImage from "@/assets/home-office-clean.jpg";
 import technicalImage from "@/assets/home-technical-clean.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
-import teamImage from "@/assets/netgar-history-growth-mujer-lis.jpg";
+const teamImage = "/media/real/netgar-30-anys-equip.jpg";
 const teamJoinImage = "/media/real/netgar-equip-logo.jpg";
 import solutionsImage from "@/assets/netgar-lab-mujer-lis.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
@@ -121,7 +121,7 @@ function HomePage() {
       <AmbientDecor />
       <div className="home-shell home-band-grid relative z-10">
         <Reveal className="home-band-copy"><span className="home-band-number">01</span><p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p><h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2><p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p><EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink></Reveal>
-        <Reveal delay={100} className="home-band-media"><img src={teamImage} alt={ca ? "Trajectòria i creixement de l'equip Netgar" : "Trayectoria y crecimiento del equipo Netgar"} width={1600} height={1072} loading="lazy" /></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={teamImage} alt={ca ? "L'equip complet de Netgar, amb les mans enlaire, en una trobada a l'aire lliure per celebrar els 30 anys de l'empresa" : "El equipo completo de Netgar, con las manos en alto, en un encuentro al aire libre para celebrar los 30 años de la empresa"} width={1600} height={1067} loading="lazy" /></Reveal>
       </div>
     </section>
 

@@ -86,6 +86,12 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
         es: "Hoy, Netgar afronta el futuro con la misma determinación con la que afrontó sus inicios, aplicando la experiencia acumulada a lo largo de tres décadas para seguir ofreciendo un servicio de excelencia, adaptado a las necesidades de cada cliente y comprometido con los más altos estándares de calidad, profesionalidad y responsabilidad medioambiental.",
       },
     ],
+    image: {
+      src: "/media/real/netgar-30-anys-photocall.jpg",
+      alt: { ca: "Photocall de la celebració dels 30 anys de Netgar, amb el logotip i les dates 1996–2026 entre globus morats i daurats", es: "Photocall de la celebración de los 30 años de Netgar, con el logotipo y las fechas 1996–2026 entre globos morados y dorados" },
+      width: 1920,
+      height: 1280,
+    },
   },
 ];
 
