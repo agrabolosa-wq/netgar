@@ -44,7 +44,7 @@ function ImageSequence({ ca }: { ca: boolean }) {
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (query.matches) return;
-    const timer = window.setInterval(() => setActive((value) => (value + 1) % SLIDES.length), 5200);
+    const timer = window.setInterval(() => setActive((value) => (value + 1) % SLIDES.length), 8000);
     return () => window.clearInterval(timer);
   }, []);
 

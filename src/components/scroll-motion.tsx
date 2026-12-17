@@ -12,7 +12,7 @@ export function ScrollMotion() {
       setProgress(max > 0 ? window.scrollY / max : 0);
       document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
         const r = el.getBoundingClientRect();
-        const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.06;
+        const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.03;
         el.style.setProperty("--parallax", `${offset.toFixed(1)}px`);
       });
     };

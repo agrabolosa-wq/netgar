@@ -449,7 +449,7 @@
 
 .home-sequence { padding: clamp(1rem, 2vw, 1.75rem); background: var(--background); }
 .home-sequence-visual { position: relative; height: min(31svh, 19rem); min-height: 14rem; overflow: hidden; background: var(--muted); }
-.home-sequence-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.018); transition: opacity 1.2s ease, transform 5.2s ease; }
+.home-sequence-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.018); transition: opacity 2s ease, transform 8s ease; }
 .home-sequence-visual > img.is-active { opacity: 1; transform: scale(1); }
 .home-sequence-caption { position: absolute; left: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 3vw, 2.25rem); display: flex; align-items: center; gap: 1.25rem; background: color-mix(in srgb, var(--background) 90%, transparent); padding: .8rem 1rem; backdrop-filter: blur(10px); }
 .home-sequence-caption span { color: var(--primary); font-size: .68rem; font-weight: 750; }
@@ -1016,11 +1016,11 @@ p { text-wrap: pretty; }
 /* Site-wide motion */
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 2px; background: var(--primary); transform-origin: left; pointer-events: none; }
 .motion-item { opacity: 0; transform: translateY(28px); transition: opacity 800ms cubic-bezier(.22,.68,.24,1) var(--motion-delay, 0ms), transform 900ms cubic-bezier(.22,.68,.24,1) var(--motion-delay, 0ms); }
-img.motion-item { transform: scale(1.06); clip-path: inset(6% 0 0 0); transition: opacity 900ms ease, transform 1400ms cubic-bezier(.22,.68,.24,1), clip-path 1100ms cubic-bezier(.22,.68,.24,1); }
+img.motion-item { transform: scale(1.04); clip-path: inset(6% 0 0 0); transition: opacity 1400ms ease, transform 2200ms cubic-bezier(.22,.68,.24,1), clip-path 1800ms cubic-bezier(.22,.68,.24,1); }
 .motion-item.motion-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 img.motion-item.motion-in { transform: scale(1); }
 [data-parallax] { overflow: hidden; }
-[data-parallax] > img.motion-in { translate: 0 var(--parallax, 0); scale: 1.06; transition: translate 120ms linear, opacity 900ms ease, transform 1400ms cubic-bezier(.22,.68,.24,1), clip-path 1100ms; }
+[data-parallax] > img.motion-in { translate: 0 var(--parallax, 0); scale: 1.06; transition: translate 600ms cubic-bezier(.22,.68,.24,1), opacity 1400ms ease, transform 2200ms cubic-bezier(.22,.68,.24,1), clip-path 1800ms; }
 main a, main button { transition: color 300ms, background-color 300ms, border-color 300ms, transform 350ms cubic-bezier(.22,.68,.24,1), box-shadow 350ms; }
 main article:hover, main .team-card:hover { transform: translateY(-4px); }
 main article, main .team-card { transition: transform 450ms cubic-bezier(.22,.68,.24,1); }
@@ -1036,8 +1036,8 @@ main a[class*="bg-primary"]:hover { transform: translateY(-2px); box-shadow: 0 1
 
 /* Fotos: color real sempre; només un zoom suau en passar el ratolí */
 .content-hero-media, .specialized-band, .history-image, .history-entry-image, .sustainability-hero-image, .purpose-media, .home-band-media, .home-solutions-image, .home-contact-closing-media, .method-photo, .contact-hero-media, .contact-join-media { overflow: hidden; }
-.content-hero-media img, .specialized-band img, .history-image img, .history-entry-image img, .sustainability-hero-image img, .purpose-media img, .home-band-media img, .home-solutions-image img, .home-contact-closing-media img, .method-photo img, .contact-hero-media img, .contact-join-media img { transition: transform 1.1s cubic-bezier(.22,.68,.24,1); }
+.content-hero-media img, .specialized-band img, .history-image img, .history-entry-image img, .sustainability-hero-image img, .purpose-media img, .home-band-media img, .home-solutions-image img, .home-contact-closing-media img, .method-photo img, .contact-hero-media img, .contact-join-media img { transition: transform 1.8s cubic-bezier(.22,.68,.24,1); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .content-hero-media:hover img, .specialized-band:hover img, .history-image:hover img, .history-entry-image:hover img, .sustainability-hero-image:hover img, .purpose-media:hover img, .home-band-media:hover img, .home-solutions-image:hover img, .home-contact-closing-media:hover img, .method-photo:hover img, .contact-hero-media:hover img, .contact-join-media:hover img { transform: scale(1.035); }
+  .content-hero-media:hover img, .specialized-band:hover img, .history-image:hover img, .history-entry-image:hover img, .sustainability-hero-image:hover img, .purpose-media:hover img, .home-band-media:hover img, .home-solutions-image:hover img, .home-contact-closing-media:hover img, .method-photo:hover img, .contact-hero-media:hover img, .contact-join-media:hover img { transform: scale(1.025); }
 }
 .home-method-media img.motion-item, .home-method-media img.motion-in { opacity: .24; }
