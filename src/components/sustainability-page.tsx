@@ -88,7 +88,6 @@ export function SustainabilityPage() {
         <Reveal delay={120} className="md:col-span-4 lg:col-span-3 lg:col-start-10">
           <figure className="sustainability-hero-image">
             <img src={heroImage} alt={lang === "ca" ? "Professional de Netgar netejant un espai de treball amb productes sostenibles i llum natural" : "Profesional de Netgar limpiando un espacio de trabajo con productos sostenibles y luz natural"} width={1024} height={1280} fetchPriority="high" />
-            <span aria-hidden="true"><Leaf /></span>
           </figure>
         </Reveal>
       </div>

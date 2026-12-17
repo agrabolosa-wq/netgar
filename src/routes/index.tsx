@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
+import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
@@ -115,9 +115,8 @@ function HomePage() {
     <ImageSequence ca={ca} />
 
     <section className="home-intro-band">
-      <div className="home-shell grid gap-10 md:grid-cols-12 md:items-center">
-        <Reveal className="md:col-span-4"><p className="section-kicker">{ca ? "Una visió completa" : "Una visión completa"}</p><DrawLine shape="curve" /></Reveal>
-        <Reveal delay={100} className="md:col-span-7 md:col-start-6"><h2 className="section-title">{ca ? "Tot el que necessita un espai per funcionar bé, sota una mateixa mirada." : "Todo lo que necesita un espacio para funcionar bien, bajo una misma mirada."}</h2></Reveal>
+      <div className="home-shell">
+        <Reveal className="home-intro-copy"><p className="section-kicker">{ca ? "Una visió completa" : "Una visión completa"}</p><h2 className="section-title">{ca ? "Tot el que necessita un espai per funcionar bé, sota una mateixa mirada." : "Todo lo que necesita un espacio para funcionar bien, bajo una misma mirada."}</h2></Reveal>
       </div>
     </section>
 
