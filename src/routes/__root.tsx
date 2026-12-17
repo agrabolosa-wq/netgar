@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           telephone: "+34972266129",
           email: "netgar@netgar.com",
           image: "https://netgar.com/media/netgar-logo.png",
-          logo: "https://netgar.com/icon-512.png",
+          logo: "https://netgar.com/media/netgar-logo.png",
           address: {
             "@type": "PostalAddress",
             streetAddress: "C/ Terrassa 31",
