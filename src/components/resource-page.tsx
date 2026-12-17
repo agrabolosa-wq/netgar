@@ -2,7 +2,6 @@ import { ArrowUpRight, ChevronLeft, FileText } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
-import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, t, type Language } from "@/lib/i18n";
 
 type B = Record<Language, string>;
@@ -63,32 +62,18 @@ export function ResourcePage({ data }: { data: ResourcePageData }) {
 
   return (
     <>
-      <section className="content-hero relative overflow-hidden">
-        <AmbientDecor />
-        <div className="home-shell relative z-10 grid gap-12 py-20 md:grid-cols-12 md:py-28 lg:py-32">
-          <Reveal className="md:col-span-7">
-            <Link
-              to="/actualitat"
-              className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
-            >
+      <section className="resource-hero">
+        <img src={data.image} alt={t(data.imageAlt, lang)} width={1600} height={1067} className="resource-hero-bg" fetchPriority="high" />
+        <div className="resource-hero-shade" aria-hidden="true" />
+        <div className="home-shell resource-hero-content">
+          <Reveal>
+            <Link to="/actualitat" className="resource-hero-back">
               <ChevronLeft className="size-3.5" />
               {ca ? "Tornar a Actualitat" : "Volver a Actualidad"}
             </Link>
-            <p className="section-kicker mt-8">{t(data.kicker, lang)}</p>
-            <DrawLine className="mt-2 max-w-[14rem]" />
+            <p className="section-kicker mt-10">{t(data.kicker, lang)}</p>
             <h1 className="page-title mt-4">{t(data.title, lang)}</h1>
-            <p className="mt-9 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">{t(data.intro, lang)}</p>
-          </Reveal>
-          <Reveal delay={120} className="md:col-span-5 md:pt-14">
-            <div className="content-hero-media">
-              <img
-                src={data.image}
-                alt={t(data.imageAlt, lang)}
-                width={1600}
-                height={1067}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <p className="resource-hero-intro">{t(data.intro, lang)}</p>
           </Reveal>
         </div>
       </section>
