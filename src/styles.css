@@ -998,8 +998,7 @@
 .admin-detail dt { color: var(--muted-foreground); }
 
 /* Editorial heading refinements (OCA-inspired, quiet) */
-.section-kicker { display: inline-flex; align-items: center; gap: .75rem; letter-spacing: .14em; font-size: .7rem; }
-.section-kicker::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; flex: none; }
+.section-kicker { display: block; letter-spacing: .08em; font-size: .72rem; }
 .section-title { font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; max-width: 46rem; }
 .page-title { font-size: clamp(2.6rem, 4.8vw, 4.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
 .team-hero-title { font-size: clamp(2.2rem, 3.9vw, 3.9rem); }
@@ -1041,3 +1040,9 @@ main a[class*="bg-primary"]:hover { transform: translateY(-2px); box-shadow: 0 1
   .content-hero-media:hover img, .specialized-band:hover img, .history-image:hover img, .history-entry-image:hover img, .sustainability-hero-image:hover img, .purpose-media:hover img, .home-band-media:hover img, .home-solutions-image:hover img, .home-contact-closing-media:hover img, .method-photo:hover img, .contact-hero-media:hover img, .contact-join-media:hover img { transform: scale(1.025); }
 }
 .home-method-media img.motion-item, .home-method-media img.motion-in { opacity: .24; }
+
+/* Capçaleres de la portada més netes: sense numeració de seccions, etiqueta i títol junts */
+.home-redesign .home-band-number { display: none; }
+.home-band-copy h2, .home-method-band h2, .home-news-band h2, .home-contact-band h2, .home-solutions-heading h2 { margin-top: .9rem; font-size: clamp(2.1rem, 3.4vw, 3.3rem); line-height: 1.12; }
+.home-band-copy > p:not(.section-kicker), .home-method-band p, .home-news-band p, .home-contact-band p, .home-solutions-heading > p { margin-top: 1.25rem; }
+.home-method-media img { display: none; }
