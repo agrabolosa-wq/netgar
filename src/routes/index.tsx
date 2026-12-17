@@ -92,6 +92,10 @@ function HomePage() {
     ? [["Sales blanques", "sales-blanques"], ["Plaques solars", "plaques-solars"], ["Vidres i treballs en altura", "treballs-altura"], ["Espais confinats", "espais-confinats"], ["Maquinària especialitzada", "maquinaria"]]
     : [["Salas blancas", "sales-blanques"], ["Placas solares", "plaques-solars"], ["Cristales y trabajos en altura", "treballs-altura"], ["Espacios confinados", "espais-confinats"], ["Maquinaria especializada", "maquinaria"]];
 
+  const consultingLinks: ReadonlyArray<string> = ca
+    ? ["Plans de neteja", "Protocols de treball", "Formació d'equips", "Licitacions i auditories"]
+    : ["Planes de limpieza", "Protocolos de trabajo", "Formación de equipos", "Licitaciones y auditorías"];
+
   return <div className="home-redesign">
     <section className="home-opening">
       <img src={heroImage} alt={ca ? "Recepció corporativa lluminosa, neta i integrada amb vegetació" : "Recepción corporativa luminosa, limpia e integrada con vegetación"} width={1536} height={864} fetchPriority="high" />
@@ -132,7 +136,7 @@ function HomePage() {
         <div className="home-solutions-columns">
           <Reveal><div className="home-solution-column"><span>01</span><h3>{ca ? "Sectors" : "Sectores"}</h3><p>{ca ? "Solucions adaptades al ritme i a les exigències de cada activitat." : "Soluciones adaptadas al ritmo y a las exigencias de cada actividad."}</p><nav aria-label={ca ? "Sectors" : "Sectores"}>{sectorLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
           <Reveal delay={80}><div className="home-solution-column"><span>02</span><h3>{ca ? "Serveis tècnics" : "Servicios técnicos"}</h3><p>{ca ? "Intervencions especialitzades per als espais que requereixen més control." : "Intervenciones especializadas para los espacios que requieren mayor control."}</p><nav aria-label={ca ? "Serveis tècnics" : "Servicios técnicos"}>{technicalLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
-          <Reveal delay={160}><div className="home-solution-column home-solution-consulting"><span>03</span><h3>{ca ? "Consultoria" : "Consultoría"}</h3><p>{ca ? "Plans de neteja, protocols, formació i criteri tècnic per preparar licitacions, auditories i inspeccions." : "Planes de limpieza, protocolos, formación y criterio técnico para preparar licitaciones, auditorías e inspecciones."}</p><EditorialLink to="/consultoria" ca={ca}>{ca ? "Explora la consultoria" : "Explora la consultoría"}</EditorialLink></div></Reveal>
+          <Reveal delay={160}><div className="home-solution-column home-solution-consulting"><span>03</span><h3>{ca ? "Consultoria" : "Consultoría"}</h3><p>{ca ? "Criteri tècnic per preparar licitacions, auditories i inspeccions amb garanties." : "Criterio técnico para preparar licitaciones, auditorías e inspecciones con garantías."}</p><nav aria-label={ca ? "Consultoria" : "Consultoría"}>{consultingLinks.map((label) => <Link key={label} to="/consultoria">{label}<ArrowRight /></Link>)}</nav></div></Reveal>
         </div>
         <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
       </div>
