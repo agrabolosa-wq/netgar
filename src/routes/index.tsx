@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Leaf, Newspaper, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
@@ -144,22 +144,21 @@ function HomePage() {
 
     <section className="home-editorial-band home-sustainability-band">
       <div className="home-shell home-band-grid home-band-grid-reverse">
-        <Reveal className="home-band-copy"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><Leaf aria-hidden="true" className="home-band-icon"/><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
+        <Reveal className="home-band-copy"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
         <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai professional amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} loading="lazy" /></Reveal>
       </div>
     </section>
 
     <section className="home-method-band">
       <div className="home-shell grid gap-14 lg:grid-cols-12 lg:items-center">
-        <Reveal className="lg:col-span-5"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Mètode Netgar" : "Método Netgar"}</p><ShieldCheck aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Escoltar. Planificar. Resoldre." : "Escuchar. Planificar. Resolver."}</h2><p>{ca ? "Un sistema de treball certificat amb ISO 9001 que estandarditza els processos, supervisa els resultats i respon davant qualsevol incidència." : "Un sistema de trabajo certificado con ISO 9001 que estandariza los procesos, supervisa los resultados y responde ante cualquier incidencia."}</p><EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix el nostre mètode" : "Descubre nuestro método"}</EditorialLink></Reveal>
+        <Reveal className="lg:col-span-5"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Mètode Netgar" : "Método Netgar"}</p><h2>{ca ? "Escoltar. Planificar. Resoldre." : "Escuchar. Planificar. Resolver."}</h2><p>{ca ? "Un sistema de treball certificat amb ISO 9001 que estandarditza els processos, supervisa els resultats i respon davant qualsevol incidència." : "Un sistema de trabajo certificado con ISO 9001 que estandariza los procesos, supervisa los resultados y responde ante cualquier incidencia."}</p><EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix el nostre mètode" : "Descubre nuestro método"}</EditorialLink></Reveal>
         <Reveal delay={100} className="home-method-media lg:col-span-6 lg:col-start-7"><img src={methodImage} alt={ca ? "Control de qualitat aplicat al servei de neteja" : "Control de calidad aplicado al servicio de limpieza"} width={1536} height={1024} loading="lazy"/><ol>{(ca ? ["Escoltem", "Planifiquem", "Executem", "Supervisem", "Millorem"] : ["Escuchamos", "Planificamos", "Ejecutamos", "Supervisamos", "Mejoramos"]).map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></Reveal>
       </div>
     </section>
 
     <section className="home-news-band">
-      <div className="home-shell grid gap-12 md:grid-cols-12 md:items-center">
-        <Reveal className="md:col-span-7"><span className="home-band-number">05</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><Newspaper aria-hidden="true" className="home-band-icon"/><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2></Reveal>
-        <Reveal delay={100} className="md:col-span-4 md:col-start-9"><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
+      <div className="home-shell">
+        <Reveal className="home-band-copy home-news-copy"><span className="home-band-number">05</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
       </div>
     </section>
 
