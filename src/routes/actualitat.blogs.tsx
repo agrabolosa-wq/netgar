@@ -16,6 +16,15 @@ const DATA: ResourcePageData = {
   imageAlt: { ca: "Tècnica de Netgar amb mostres de control", es: "Técnica de Netgar con muestras de control" },
   items: [
     {
+      title: { ca: "30 anys de Netgar: d'un petit despatx a Olot a un equip de 120 persones", es: "30 años de Netgar: de un pequeño despacho en Olot a un equipo de 120 personas" },
+      text: {
+        ca: "El relleu generacional, l'especialització B2B, la tecnologia i la consultoria, arran del reportatge del Diari de Girona.",
+        es: "El relevo generacional, la especialización B2B, la tecnología y la consultoría, a raíz del reportaje del Diari de Girona.",
+      },
+      to: "/actualitat/blogs/netgar-30-anys",
+      label: { ca: "Llegir l'article", es: "Leer el artículo" },
+    },
+    {
       title: { ca: "Com es dimensiona un pla de neteja", es: "Cómo se dimensiona un plan de limpieza" },
       text: {
         ca: "Metres quadrats, persones, usos i franges horàries: les dades que determinen hores, freqüències i productes.",

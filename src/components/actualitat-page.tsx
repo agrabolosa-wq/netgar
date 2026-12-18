@@ -27,6 +27,7 @@ const categories = [
 
 
 const entries = [
+  { cat: "blogs", to: "/actualitat/blogs/netgar-30-anys", type: { ca: "Article", es: "Artículo" }, title: { ca: "30 anys de Netgar", es: "30 años de Netgar" }, text: { ca: "De pares a fills: la trajectòria que recull el Diari de Girona.", es: "De padres a hijos: la trayectoria que recoge el Diari de Girona." } },
   { cat: "blogs", to: "/actualitat/blogs/com-dimensionar-pla-de-neteja", type: { ca: "Article", es: "Artículo" }, title: { ca: "Com es dimensiona un pla de neteja professional", es: "Cómo se dimensiona un plan de limpieza profesional" }, text: { ca: "Els cinc factors que determinen freqüències, hores i recursos d'un servei.", es: "Los cinco factores que determinan frecuencias, horas y recursos de un servicio." } },
   { cat: "blogs", to: "/actualitat/blogs/netejar-desinfectar-esterilitzar", type: { ca: "Article", es: "Artículo" }, title: { ca: "Netejar, desinfectar o esterilitzar: no és el mateix", es: "Limpiar, desinfectar o esterilizar: no es lo mismo" }, text: { ca: "Tres nivells d'higiene i com es verifica cadascun.", es: "Tres niveles de higiene y cómo se verifica cada uno." } },
   { cat: "guies", to: "/actualitat/guies/neteja-industria-alimentaria", type: { ca: "Guia", es: "Guía" }, title: { ca: "Neteja i desinfecció a la indústria alimentària", es: "Limpieza y desinfección en la industria alimentaria" }, text: { ca: "Normativa, pla, punts crítics i registres.", es: "Normativa, plan, puntos críticos y registros." } },

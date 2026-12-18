@@ -16,6 +16,14 @@ const DATA: ResourcePageData = {
   imageAlt: { ca: "Fachada de la seu de Netgar a Olot", es: "Fachada de la sede de Netgar en Olot" },
   items: [
     {
+      title: { ca: "Netgar celebra 30 anys", es: "Netgar celebra 30 años" },
+      text: {
+        ca: "El Diari de Girona repassa la nostra trajectòria. Ho expliquem en un article al blog.",
+        es: "El Diari de Girona repasa nuestra trayectoria. Lo contamos en un artículo en el blog.",
+      },
+      to: "/actualitat/blogs/netgar-30-anys",
+    },
+    {
       title: { ca: "Nous serveis tècnics especialitzats", es: "Nuevos servicios técnicos especializados" },
       text: {
         ca: "Ampliem l'oferta amb sales blanques, treballs en alçada, espais confinats i neteja amb maquinària especialitzada.",
