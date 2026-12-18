@@ -91,7 +91,7 @@ export const trentaAnys: ArticleData = {
         { ca: "Compres i atenció al client.", es: "Compras y atención al cliente." },
       ],
       figure: {
-        src: "/media/real/netgar-recepcio.jpg",
+        src: "/media/real/netgar-recepcio-30-anys.jpg",
         alt: {
           ca: "Recepció de les oficines de Netgar a Olot, amb el taulell morat i dues persones de l'equip",
           es: "Recepción de las oficinas de Netgar en Olot, con el mostrador morado y dos personas del equipo",
