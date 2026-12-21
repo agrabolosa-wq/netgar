@@ -47,12 +47,6 @@ const gallery: { src: string; alt: B }[] = [
   { src: "/media/real/netgar-altura-vidres-torre.jpg", alt: { ca: "Operari de Netgar netejant una franja vertical de vidres des de la cistella d'un braç ploma", es: "Operario de Netgar limpiando una franja vertical de cristales desde la cesta de un brazo pluma" } },
 ];
 
-const steps: { title: B; text: B }[] = [
-  { title: { ca: "Visita i mesurament", es: "Visita y medición" }, text: { ca: "Veiem l'edifici, l'alçada, els accessos i l'espai disponible, i triem el mitjà d'elevació adequat.", es: "Vemos el edificio, la altura, los accesos y el espacio disponible, y elegimos el medio de elevación adecuado." } },
-  { title: { ca: "Pla de treball i CAE", es: "Plan de trabajo y CAE" }, text: { ca: "Avaluem els riscos, acordem l'horari i tanquem la coordinació d'activitats empresarials amb el teu equip.", es: "Evaluamos los riesgos, acordamos el horario y cerramos la coordinación de actividades empresariales con tu equipo." } },
-  { title: { ca: "Execució", es: "Ejecución" }, text: { ca: "Equip mínim de dues persones, zona senyalitzada i supervisió durant tota la intervenció.", es: "Equipo mínimo de dos personas, zona señalizada y supervisión durante toda la intervención." } },
-  { title: { ca: "Revisió i lliurament", es: "Revisión y entrega" }, text: { ca: "Revisem el resultat amb tu i, si cal, programem les properes neteges.", es: "Revisamos el resultado contigo y, si hace falta, programamos las próximas limpiezas." } },
-];
 
 function CheckList({ items, lang }: { items: { title: B; text: B }[]; lang: Language }) {
   return (
@@ -206,23 +200,6 @@ export function AlturaPage() {
               <img src={photo.src} alt={t(photo.alt, lang)} width={1205} height={1600} loading="lazy" />
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-surface">
-        <div className="home-shell py-20 md:py-28">
-          <Reveal>
-            <p className="section-kicker">{ca ? "Com treballem" : "Cómo trabajamos"}</p>
-          </Reveal>
-          <div className="mt-10 divide-y divide-border">
-            {steps.map((step, i) => (
-              <Reveal key={i} delay={i * 60} className="grid gap-6 py-10 md:grid-cols-12 md:items-start">
-                <span className="text-sm font-semibold text-primary md:col-span-2">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="title-md md:col-span-4">{t(step.title, lang)}</h3>
-                <p className="max-w-xl leading-7 text-muted-foreground md:col-span-5 md:col-start-8">{t(step.text, lang)}</p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
