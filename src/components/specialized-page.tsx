@@ -93,7 +93,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
       </section>
 
 
-      <section className="border-y border-border bg-surface">
+      {data.process.length > 0 && <section className="border-y border-border bg-surface">
         <div className="home-shell py-20 md:py-28">
           <Reveal>
             <p className="section-kicker">{ca ? "Com treballem" : "Cómo trabajamos"}</p>
@@ -108,7 +108,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {data.note && (
         <section className="home-shell py-20 md:py-28">

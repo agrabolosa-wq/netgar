@@ -12,6 +12,7 @@ const ENTRIES: DirectoryEntry[] = [
   { to: "/serveis/treballs-altura", image: altura, title: { ca: "Vidres i treballs en altura", es: "Cristales y trabajos en altura" }, text: { ca: "Façanes, vidres i murs amb grues, braços ploma i plataformes elevadores, personal format i CAE en regla.", es: "Fachadas, cristales y muros con grúas, brazos pluma y plataformas elevadoras, personal formado y CAE en regla." } },
   { to: "/serveis/espais-confinats", image: confinats, title: { ca: "Espais confinats", es: "Espacios confinados" }, text: { ca: "Dipòsits, sitges i fosses amb permís d'entrada, mesurament i vigilància exterior.", es: "Depósitos, silos y fosos con permiso de entrada, medición y vigilancia exterior." } },
   { to: "/serveis/maquinaria", image: maquinaria, title: { ca: "Maquinària especialitzada", es: "Maquinaria especializada" }, text: { ca: "Fregadores, hidropressió, aspiració industrial i tractament de paviments.", es: "Fregadoras, hidropresión, aspiración industrial y tratamiento de pavimentos." } },
+  { to: "/serveis/garatges", image: "/media/real/netgar-garatge-porta.jpg", title: { ca: "Garatges i aparcaments soterranis", es: "Garajes y aparcamientos subterráneos" }, text: { ca: "Fregadores, hidropressió i tractament de taques d'oli, per zones i sense tancar l'accés.", es: "Fregadoras, hidropresión y tratamiento de manchas de aceite, por zonas y sin cerrar el acceso." } },
 ];
 
 export const Route = createFileRoute("/serveis/")({
