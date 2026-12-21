@@ -1195,3 +1195,7 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 @media (max-width: 900px) {
   .service-hero-integrated-media::after { background: linear-gradient(0deg, var(--background) 0%, color-mix(in oklab, var(--background) 50%, transparent) 18%, transparent 45%); }
 }
+
+/* Inici amb capçalera integrada */
+.home-hero-integrated .service-hero-integrated-media { max-width: 58%; }
+.home-trust { margin-top: 0; }

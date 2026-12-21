@@ -32,6 +32,19 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const HOME_SERVICES = [
+  { to: "/sectors/oficines", ca: "Oficines", es: "Oficinas", dca: "Espais de treball, recepcions i zones comunes.", des: "Espacios de trabajo, recepciones y zonas comunes." },
+  { to: "/sectors/industries", ca: "Indústria", es: "Industria", dca: "Naus, línies de producció i magatzems.", des: "Naves, líneas de producción y almacenes." },
+  { to: "/sectors/establiments", ca: "Comerços i alimentació", es: "Comercios y alimentación", dca: "Botigues, obradors i espais amb control higiènic.", des: "Tiendas, obradores y espacios con control higiénico." },
+  { to: "/sectors/equipaments-publics", ca: "Equipaments públics", es: "Equipamientos públicos", dca: "Escoles, centres cívics i instal·lacions municipals.", des: "Escuelas, centros cívicos e instalaciones municipales." },
+  { to: "/serveis/sales-blanques", ca: "Sales blanques", es: "Salas blancas", dca: "Entorns controlats amb protocol i traçabilitat.", des: "Entornos controlados con protocolo y trazabilidad." },
+  { to: "/serveis/treballs-altura", ca: "Treballs en altura", es: "Trabajos en altura", dca: "Façanes, vidres i murs amb grues i plataformes.", des: "Fachadas, cristales y muros con grúas y plataformas." },
+  { to: "/serveis/maquinaria", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores i equips per a grans superfícies.", des: "Fregadoras y equipos para grandes superficies." },
+  { to: "/serveis/garatges", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés.", des: "Aparcamientos limpios sin cerrar el acceso." },
+  { to: "/serveis/espais-confinats", ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits i sitges amb personal format.", des: "Depósitos y silos con personal formado." },
+  { to: "/serveis/plaques-solars", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
+] as const;
+
 const SLIDES = [
   { image: heroImage, ca: "Oficines i espais corporatius", es: "Oficinas y espacios corporativos" },
   { image: technicalImage, ca: "Entorns tècnics i d'alta exigència", es: "Entornos técnicos y de alta exigencia" },
@@ -97,26 +110,39 @@ function HomePage() {
     : ["Planes de limpieza", "Protocolos de trabajo", "Formación de equipos", "Licitaciones y auditorías"];
 
   return <div className="home-redesign">
-    <section className="home-opening">
-      <img src={heroImage} alt={ca ? "Recepció corporativa lluminosa, neta i integrada amb vegetació" : "Recepción corporativa luminosa, limpia e integrada con vegetación"} width={1536} height={864} fetchPriority="high" />
-      <div className="home-opening-wash" />
-      <div className="home-shell home-opening-content">
-        <p className="section-kicker">Netgar · {ca ? "Neteja professional per a empreses" : "Limpieza profesional para empresas"}</p>
-        <h1>{ca ? <>Espais cuidats.<br/><span>Empreses tranquil·les.</span></> : <>Espacios cuidados.<br/><span>Empresas tranquilas.</span></>}</h1>
-        <p className="home-opening-lead">{ca ? "Planifiquem, executem i supervisem cada servei perquè la neteja deixi de ser una preocupació." : "Planificamos, ejecutamos y supervisamos cada servicio para que la limpieza deje de ser una preocupación."}</p>
-        <div className="home-opening-actions">
-          <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
-          <EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix com treballem" : "Descubre cómo trabajamos"}</EditorialLink>
-        </div>
-        <Button variant="ghost" size="icon" aria-label={ca ? "Veure els espais" : "Ver los espacios"} onClick={() => document.querySelector(".home-sequence")?.scrollIntoView({ behavior: "smooth" })} className="home-opening-scroll"><ArrowDown /></Button>
+    <section className="service-hero-integrated home-hero-integrated">
+      <div className="service-hero-integrated-media" style={{ aspectRatio: "3 / 2" }}>
+        <img src={heroImage} alt={ca ? "Oficina lluminosa i neta, amb taules blanques i plantes" : "Oficina luminosa y limpia, con mesas blancas y plantas"} width={1600} height={1067} fetchPriority="high" />
+      </div>
+      <div className="home-shell service-hero-integrated-inner">
+        <Reveal className="max-w-xl">
+          <p className="section-kicker">Netgar · {ca ? "Neteja professional per a empreses" : "Limpieza profesional para empresas"}</p>
+          <h1 className="page-title mt-6">{ca ? "Espais cuidats. Empreses tranquil·les." : "Espacios cuidados. Empresas tranquilas."}</h1>
+          <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">{ca ? "Planifiquem, executem i supervisem cada servei perquè la neteja deixi de ser una preocupació. A Olot i Girona, des de 1996." : "Planificamos, ejecutamos y supervisamos cada servicio para que la limpieza deje de ser una preocupación. En Olot y Girona, desde 1996."}</p>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
+            <EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix com treballem" : "Descubre cómo trabajamos"}</EditorialLink>
+          </div>
+        </Reveal>
       </div>
     </section>
 
-    <ImageSequence ca={ca} />
+    <section className="home-shell">
+      <div className="altura-highlights home-trust">
+        {(ca
+          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["CAE", "Coordinació d'activitats en regla."]]
+          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["CAE", "Coordinación de actividades en regla."]]
+        ).map(([v, l]) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{l}</p></div>)}
+      </div>
+    </section>
 
-    <section className="home-intro-band">
+    <section className="home-services-list py-20 md:py-28">
       <div className="home-shell">
-        <Reveal className="home-intro-copy"><p className="section-kicker">{ca ? "Una visió completa" : "Una visión completa"}</p><h2 className="section-title">{ca ? "Tot el que necessita un espai per funcionar bé, sota una mateixa mirada." : "Todo lo que necesita un espacio para funcionar bien, bajo una misma mirada."}</h2></Reveal>
+        <Reveal><p className="section-kicker">{ca ? "Serveis" : "Servicios"}</p><h2 className="section-title mt-5 max-w-4xl">{ca ? "Tot el que necessita un espai per funcionar bé." : "Todo lo que necesita un espacio para funcionar bien."}</h2></Reveal>
+        <div className="method-links mt-14">
+          {HOME_SERVICES.map((item, i) => <Link key={item.to} to={item.to}><small>{String(i + 1).padStart(2, "0")}</small><strong>{ca ? item.ca : item.es}</strong><p>{ca ? item.dca : item.des}</p><ArrowRight /></Link>)}
+        </div>
+        <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
       </div>
     </section>
 
@@ -128,36 +154,23 @@ function HomePage() {
       </div>
     </section>
 
-    <section className="home-solutions-band">
-      <div className="home-shell">
-        <Reveal className="home-solutions-heading"><div><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p></div><h2>{ca ? "La resposta adequada per a cada entorn." : "La respuesta adecuada para cada entorno."}</h2><p>{ca ? "No apliquem fórmules genèriques. Estudiem l'espai, els riscos i els estàndards del client per definir una solució realista i controlable." : "No aplicamos fórmulas genéricas. Estudiamos el espacio, los riesgos y los estándares del cliente para definir una solución realista y controlable."}</p></Reveal>
-        <Reveal className="home-solutions-image"><img src={solutionsImage} alt={ca ? "Operari de Netgar netejant l'aparador de vidre d'una botiga" : "Operario de Netgar limpiando el escaparate de cristal de una tienda"} width={2000} height={1333} loading="lazy" style={{ objectPosition: "50% 35%" }} /></Reveal>
-        <div className="home-solutions-columns">
-          <Reveal><div className="home-solution-column"><span>01</span><h3>{ca ? "Sectors" : "Sectores"}</h3><p>{ca ? "Solucions adaptades al ritme i a les exigències de cada activitat." : "Soluciones adaptadas al ritmo y a las exigencias de cada actividad."}</p><nav aria-label={ca ? "Sectors" : "Sectores"}>{sectorLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
-          <Reveal delay={80}><div className="home-solution-column"><span>02</span><h3>{ca ? "Serveis tècnics" : "Servicios técnicos"}</h3><p>{ca ? "Intervencions especialitzades per als espais que requereixen més control." : "Intervenciones especializadas para los espacios que requieren mayor control."}</p><nav aria-label={ca ? "Serveis tècnics" : "Servicios técnicos"}>{technicalLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
-          <Reveal delay={160}><div className="home-solution-column home-solution-consulting"><span>03</span><h3>{ca ? "Consultoria" : "Consultoría"}</h3><p>{ca ? "Criteri tècnic per preparar licitacions, auditories i inspeccions amb garanties." : "Criterio técnico para preparar licitaciones, auditorías e inspecciones con garantías."}</p><nav aria-label={ca ? "Consultoria" : "Consultoría"}>{consultingLinks.map((label) => <Link key={label} to="/consultoria">{label}<ArrowRight /></Link>)}</nav></div></Reveal>
-        </div>
-        <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
-      </div>
-    </section>
-
     <section className="home-editorial-band home-sustainability-band">
       <div className="home-shell home-band-grid home-band-grid-reverse">
-        <Reveal className="home-band-copy"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
+        <Reveal className="home-band-copy"><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
         <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai professional amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} loading="lazy" /></Reveal>
       </div>
     </section>
 
     <section className="home-method-band">
       <div className="home-shell grid gap-14 lg:grid-cols-12 lg:items-center">
-        <Reveal className="lg:col-span-5"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Mètode Netgar" : "Método Netgar"}</p><h2>{ca ? "Un mètode de treball que es pot comprovar." : "Un método de trabajo que se puede comprobar."}</h2><p>{ca ? "Un sistema de treball certificat amb ISO 9001 que estandarditza els processos, supervisa els resultats i respon davant qualsevol incidència." : "Un sistema de trabajo certificado con ISO 9001 que estandariza los procesos, supervisa los resultados y responde ante cualquier incidencia."}</p><EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix el nostre mètode" : "Descubre nuestro método"}</EditorialLink></Reveal>
+        <Reveal className="lg:col-span-5"><span className="home-band-number">03</span><p className="section-kicker">{ca ? "Mètode Netgar" : "Método Netgar"}</p><h2>{ca ? "Un mètode de treball que es pot comprovar." : "Un método de trabajo que se puede comprobar."}</h2><p>{ca ? "Un sistema de treball certificat amb ISO 9001 que estandarditza els processos, supervisa els resultats i respon davant qualsevol incidència." : "Un sistema de trabajo certificado con ISO 9001 que estandariza los procesos, supervisa los resultados y responde ante cualquier incidencia."}</p><EditorialLink to="/metode-netgar" ca={ca}>{ca ? "Descobreix el nostre mètode" : "Descubre nuestro método"}</EditorialLink></Reveal>
         <Reveal delay={100} className="home-method-media lg:col-span-6 lg:col-start-7"><img src={methodImage} alt={ca ? "Control de qualitat aplicat al servei de neteja" : "Control de calidad aplicado al servicio de limpieza"} width={1536} height={1024} loading="lazy"/><ol>{(ca ? ["Escoltem", "Planifiquem", "Executem", "Supervisem", "Millorem"] : ["Escuchamos", "Planificamos", "Ejecutamos", "Supervisamos", "Mejoramos"]).map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></Reveal>
       </div>
     </section>
 
     <section className="home-news-band">
       <div className="home-shell">
-        <Reveal className="home-band-copy home-news-copy"><span className="home-band-number">05</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
+        <Reveal className="home-band-copy home-news-copy"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
       </div>
     </section>
 
@@ -169,7 +182,7 @@ function HomePage() {
             <img src={teamJoinImage} alt={ca ? "Logotip de Netgar en relleu a la paret de les oficines de la seu" : "Logotipo de Netgar en relieve en la pared de las oficinas de la sede"} width={1600} height={1200} loading="lazy" />
           </Reveal>
           <Reveal delay={100} className="home-contact-closing-copy">
-            <span className="home-band-number">06</span>
+            <span className="home-band-number">05</span>
             <p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p>
             <h2>{ca ? "T’escoltem." : "Te escuchamos."}</h2>
             <p className="home-contact-closing-lead">{ca ? "Necessites un servei de neteja o vols formar part d’un equip que valora l’ofici?" : "¿Necesitas un servicio de limpieza o quieres formar parte de un equipo que valora el oficio?"}</p>
