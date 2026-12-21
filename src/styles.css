@@ -311,8 +311,8 @@
 .page-cta { padding-block: clamp(3rem, 6vw, 5rem); }
 .page-cta-card { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 3rem; border-radius: 1.75rem; background: linear-gradient(135deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 78%, #1b0f3a) 100%); padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.75rem, 5vw, 4rem); color: var(--primary-foreground); box-shadow: 0 28px 60px -32px color-mix(in oklab, var(--primary) 70%, transparent); }
 .page-cta-copy { position: relative; z-index: 1; max-width: 40rem; }
-.page-cta-copy h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 560; line-height: 1.1; }
-.page-cta-copy p { margin-top: .9rem; color: color-mix(in oklab, var(--primary-foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; }
+.page-cta .page-cta-copy h2 { color: #fff; font-family: var(--font-display); font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 560; line-height: 1.1; }
+.page-cta .page-cta-copy p { margin-top: .9rem; color: color-mix(in oklab, var(--primary-foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; }
 .page-cta-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .75rem; }
 .page-cta-primary, .page-cta-secondary { display: inline-flex; align-items: center; gap: .55rem; border-radius: 9999px; padding: .9rem 1.5rem; font-size: .95rem; font-weight: 650; letter-spacing: .01em; transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease; }
 .page-cta-primary { background: #fff; color: var(--primary); box-shadow: 0 12px 28px -14px rgb(0 0 0 / .45); }
