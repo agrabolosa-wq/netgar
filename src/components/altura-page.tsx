@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarClock, Check, GraduationCap, HardHat, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Check, GraduationCap, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
@@ -10,11 +10,11 @@ const IMG_HERO = "/media/real/netgar-altura-cistelles.jpg";
 const IMG_MACHINE = "/media/real/netgar-altura-brac-ploma.jpg";
 const IMG_SAFETY = "/media/real/netgar-altura-operari-arnes.jpg";
 
-const highlights: { icon: typeof HardHat; value: B; label: B }[] = [
-  { icon: HardHat, value: { ca: "Grues i plataformes", es: "Grúas y plataformas" }, label: { ca: "Braços ploma, plataformes elevadores i grues segons l'alçada i l'accés.", es: "Brazos pluma, plataformas elevadoras y grúas según la altura y el acceso." } },
-  { icon: ShieldCheck, value: { ca: "Seguretat i CAE", es: "Seguridad y CAE" }, label: { ca: "EPIs, arnesos i coordinació d'activitats empresarials abans d'entrar.", es: "EPIs, arneses y coordinación de actividades empresariales antes de entrar." } },
-  { icon: GraduationCap, value: { ca: "Personal format", es: "Personal formado" }, label: { ca: "Formació específica en treballs en altura i maneig de plataformes.", es: "Formación específica en trabajos en altura y manejo de plataformas." } },
-  { icon: CalendarClock, value: { ca: "Al teu horari", es: "A tu horario" }, label: { ca: "Matins, tardes, nits o caps de setmana: quan menys molesti.", es: "Mañanas, tardes, noches o fines de semana: cuando menos moleste." } },
+const highlights: { value: B; label: B }[] = [
+  { value: { ca: "Grues i plataformes", es: "Grúas y plataformas" }, label: { ca: "Braços ploma, plataformes elevadores i grues segons l'alçada i l'accés.", es: "Brazos pluma, plataformas elevadoras y grúas según la altura y el acceso." } },
+  { value: { ca: "Seguretat i CAE", es: "Seguridad y CAE" }, label: { ca: "EPIs, arnesos i coordinació d'activitats empresarials abans d'entrar.", es: "EPIs, arneses y coordinación de actividades empresariales antes de entrar." } },
+  { value: { ca: "Personal format", es: "Personal formado" }, label: { ca: "Formació específica en treballs en altura i maneig de plataformes.", es: "Formación específica en trabajos en altura y manejo de plataformas." } },
+  { value: { ca: "Al teu horari", es: "A tu horario" }, label: { ca: "Matins, tardes, nits o caps de setmana: quan menys molesti.", es: "Mañanas, tardes, noches o fines de semana: cuando menos moleste." } },
 ];
 
 const machines: { title: B; text: B }[] = [
@@ -98,8 +98,7 @@ export function AlturaPage() {
         <div className="altura-highlights">
           {highlights.map((h, i) => (
             <Reveal key={i} delay={i * 60} className="altura-highlight">
-              <h.icon className="size-6 text-primary" aria-hidden="true" />
-              <p className="mt-4 font-display text-xl font-semibold text-primary">{t(h.value, lang)}</p>
+              <p className="font-display text-xl font-semibold text-primary">{t(h.value, lang)}</p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(h.label, lang)}</p>
             </Reveal>
           ))}
