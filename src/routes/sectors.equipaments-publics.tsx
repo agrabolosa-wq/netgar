@@ -20,6 +20,7 @@ const DATA: ServicePageData = {
     kicker: { ca: "Espais", es: "Espacios" },
     title: { ca: "Cada equipament té el seu ritme.", es: "Cada equipamiento tiene su ritmo." },
     text: { ca: "Una escola, un pavelló i una biblioteca no es netegen igual. Adaptem freqüències, productes i horaris a l'ús real de cada centre.", es: "Una escuela, un pabellón y una biblioteca no se limpian igual. Adaptamos frecuencias, productos y horarios al uso real de cada centro." },
+    photo: { src: "https://images.pexels.com/photos/10036827/pexels-photo-10036827.jpeg?auto=compress&cs=tinysrgb&w=1600", width: 1067, height: 1600, alt: { ca: "Aula d'escola neta i plena de llum", es: "Aula de escuela limpia y llena de luz" } },
     items: [
       { title: { ca: "Centres educatius", es: "Centros educativos" }, text: { ca: "Aules, menjadors, gimnasos i lavabos, amb productes adequats per a infants.", es: "Aulas, comedores, gimnasios y aseos, con productos adecuados para niños." } },
       { title: { ca: "Instal·lacions esportives", es: "Instalaciones deportivas" }, text: { ca: "Vestidors, dutxes i paviments esportius amb control de fongs.", es: "Vestuarios, duchas y pavimentos deportivos con control de hongos." } },
@@ -30,6 +31,7 @@ const DATA: ServicePageData = {
     kicker: { ca: "Contracte públic", es: "Contrato público" },
     title: { ca: "El que es compromet al plec, es compleix i es demostra.", es: "Lo que se compromete en el pliego, se cumple y se demuestra." },
     text: { ca: "Preparem la memòria tècnica amb mitjans realistes i després en deixem evidència a cada centre, perquè l'ens contractant ho pugui comprovar quan vulgui.", es: "Preparamos la memoria técnica con medios realistas y después dejamos evidencia en cada centro, para que el ente contratante lo pueda comprobar cuando quiera." },
+    photo: { src: "https://images.pexels.com/photos/35758721/pexels-photo-35758721.jpeg?auto=compress&cs=tinysrgb&w=1600", width: 1600, height: 1067, alt: { ca: "Passadís d'un centre educatiu amb el terra net i brillant", es: "Pasillo de un centro educativo con el suelo limpio y brillante" } },
     items: [
       { title: { ca: "Estudi del plec", es: "Estudio del pliego" }, text: { ca: "Requisits tècnics, hores exigides i criteris de valoració.", es: "Requisitos técnicos, horas exigidas y criterios de valoración." } },
       { title: { ca: "Coordinador del contracte", es: "Coordinador del contrato" }, text: { ca: "Un responsable per al conjunt de centres i equips assignats a cadascun.", es: "Un responsable para el conjunto de centros y equipos asignados a cada uno." } },

@@ -186,7 +186,7 @@ export function ServicePage({ data }: { data: ServicePageData }) {
         </section>
       )}
 
-      <section className="border-t border-border">
+      <section className="border-t border-border bg-surface service-scope-band">
         <div className="home-shell py-20 md:py-28">
           <Reveal>
             <p className="section-kicker">{t(data.scope.kicker, lang)}</p>

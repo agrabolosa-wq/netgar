@@ -20,7 +20,7 @@ const DATA: ServicePageData = {
     kicker: { ca: "Dia a dia", es: "Día a día" },
     title: { ca: "Que la primera impressió sigui sempre bona.", es: "Que la primera impresión sea siempre buena." },
     text: { ca: "Ens centrem en el que veuen les visites i en el que toca l'equip cada dia: recepció, llocs de treball, sales i lavabos.", es: "Nos centramos en lo que ven las visitas y en lo que toca el equipo cada día: recepción, puestos de trabajo, salas y aseos." },
-    photo: { src: "/media/real/netgar-altura-mur-cortina.jpg", width: 1205, height: 1600, alt: { ca: "Neteja dels vidres d'un edifici d'oficines: un operari a la plataforma elevadora i un altre a la planta baixa", es: "Limpieza de los cristales de un edificio de oficinas: un operario en la plataforma elevadora y otro en la planta baja" } },
+    photo: { src: "https://images.pexels.com/photos/2505120/pexels-photo-2505120.jpeg?auto=compress&cs=tinysrgb&w=1600", width: 1600, height: 1067, alt: { ca: "Planta d'oficines diàfana, neta i lluminosa", es: "Planta de oficinas diáfana, limpia y luminosa" } },
     items: [
       { title: { ca: "Llocs de treball i sales", es: "Puestos de trabajo y salas" }, text: { ca: "Taules, pantalles, telèfons i punts de contacte desinfectats.", es: "Mesas, pantallas, teléfonos y puntos de contacto desinfectados." } },
       { title: { ca: "Recepció i zones comunes", es: "Recepción y zonas comunes" }, text: { ca: "Vidres interiors, terres, ascensors i mobiliari.", es: "Cristales interiores, suelos, ascensores y mobiliario." } },
@@ -31,6 +31,7 @@ const DATA: ServicePageData = {
     kicker: { ca: "Confiança", es: "Confianza" },
     title: { ca: "Gent de confiança a la teva oficina.", es: "Gente de confianza en tu oficina." },
     text: { ca: "Treballem amb accés controlat i amb un equip format en confidencialitat, perquè puguis deixar-nos les claus amb tranquil·litat.", es: "Trabajamos con acceso controlado y con un equipo formado en confidencialidad, para que puedas dejarnos las llaves con tranquilidad." },
+    photo: { src: "https://images.pexels.com/photos/22718136/pexels-photo-22718136.jpeg?auto=compress&cs=tinysrgb&w=1600", width: 1600, height: 1067, alt: { ca: "Sala de reunions endreçada i neta", es: "Sala de reuniones ordenada y limpia" } },
     items: [
       { title: { ca: "Confidencialitat", es: "Confidencialidad" }, text: { ca: "Equip format en protecció de dades i tracte de documentació sensible.", es: "Equipo formado en protección de datos y trato de documentación sensible." } },
       { title: { ca: "Interlocutor únic", es: "Interlocutor único" }, text: { ca: "Un responsable assignat i un canal directe per resoldre qualsevol detall.", es: "Un responsable asignado y un canal directo para resolver cualquier detalle." } },

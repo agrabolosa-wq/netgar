@@ -29,6 +29,7 @@ const DATA: ServicePageData = {
     kicker: { ca: "Seguretat", es: "Seguridad" },
     title: { ca: "Una coberta és un treball en altura.", es: "Una cubierta es un trabajo en altura." },
     text: { ca: "Abans de pujar revisem accessos, punts d'ancoratge i l'estat de la coberta, i tanquem la coordinació d'activitats empresarials amb el teu equip.", es: "Antes de subir revisamos accesos, puntos de anclaje y el estado de la cubierta, y cerramos la coordinación de actividades empresariales con tu equipo." },
+    photo: { src: "https://images.pexels.com/photos/12224996/pexels-photo-12224996.jpeg?auto=compress&cs=tinysrgb&w=1600", width: 1600, height: 1067, alt: { ca: "Teulades amb plaques solars sota un cel clar", es: "Tejados con placas solares bajo un cielo despejado" } },
     items: [
       { title: { ca: "EPIs i arnesos", es: "EPIs y arneses" }, text: { ca: "Casc, arnès i connexió a línia de vida o ancoratge durant tota la intervenció.", es: "Casco, arnés y conexión a línea de vida o anclaje durante toda la intervención." } },
       { title: { ca: "Coordinació d'activitats (CAE)", es: "Coordinación de actividades (CAE)" }, text: { ca: "Documentació de l'equip lliurada i riscos de la coberta compartits abans d'entrar.", es: "Documentación del equipo entregada y riesgos de la cubierta compartidos antes de entrar." } },

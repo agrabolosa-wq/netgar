@@ -1199,3 +1199,7 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 /* Inici amb capçalera integrada */
 .home-hero-integrated .service-hero-integrated-media { max-width: 58%; }
 .home-trust { margin-top: 0; }
+
+/* Banda grisa suau abans del contacte per trencar el blanc */
+.service-scope-band { padding-bottom: clamp(1rem, 3vw, 2rem); }
+.service-scope-band + section, .service-scope-band ~ .page-cta { margin-top: 0; }
