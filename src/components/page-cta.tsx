@@ -10,8 +10,6 @@ export function PageCta() {
     <section className="page-cta">
       <div className="home-shell">
         <div className="page-cta-card">
-          <span className="page-cta-spark page-cta-spark-lg" aria-hidden="true" />
-          <span className="page-cta-spark page-cta-spark-sm" aria-hidden="true" />
           <div className="page-cta-copy">
             <h2>{ca ? "Cuidem el teu espai. Parlem?" : "Cuidamos tu espacio. ¿Hablamos?"}</h2>
             <p>
