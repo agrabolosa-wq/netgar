@@ -10,7 +10,7 @@ const technicalImage = "/media/real/netgar-passadis-net.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
 const teamJoinImage = "/media/real/netgar-equip-logo.jpg";
-const solutionsImage = "/media/real/netgar-maquinaria-fregadora.jpg";
+const solutionsImage = "/media/real/netgar-vidres-aparador.jpg";
 import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
 import methodImage from "@/assets/netgar-method-quality.jpg";
 
@@ -131,7 +131,7 @@ function HomePage() {
     <section className="home-solutions-band">
       <div className="home-shell">
         <Reveal className="home-solutions-heading"><div><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p></div><h2>{ca ? "La resposta adequada per a cada entorn." : "La respuesta adecuada para cada entorno."}</h2><p>{ca ? "No apliquem fórmules genèriques. Estudiem l'espai, els riscos i els estàndards del client per definir una solució realista i controlable." : "No aplicamos fórmulas genéricas. Estudiamos el espacio, los riesgos y los estándares del cliente para definir una solución realista y controlable."}</p></Reveal>
-        <Reveal className="home-solutions-image"><img src={solutionsImage} alt={ca ? "Operària de Netgar netejant el paviment d'un vestíbul amb una fregadora" : "Operaria de Netgar limpiando el pavimento de un vestíbulo con una fregadora"} width={2000} height={1333} loading="lazy" style={{ objectPosition: "50% 12%" }} /></Reveal>
+        <Reveal className="home-solutions-image"><img src={solutionsImage} alt={ca ? "Operari de Netgar netejant l'aparador de vidre d'una botiga" : "Operario de Netgar limpiando el escaparate de cristal de una tienda"} width={2000} height={1333} loading="lazy" style={{ objectPosition: "50% 35%" }} /></Reveal>
         <div className="home-solutions-columns">
           <Reveal><div className="home-solution-column"><span>01</span><h3>{ca ? "Sectors" : "Sectores"}</h3><p>{ca ? "Solucions adaptades al ritme i a les exigències de cada activitat." : "Soluciones adaptadas al ritmo y a las exigencias de cada actividad."}</p><nav aria-label={ca ? "Sectors" : "Sectores"}>{sectorLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>
           <Reveal delay={80}><div className="home-solution-column"><span>02</span><h3>{ca ? "Serveis tècnics" : "Servicios técnicos"}</h3><p>{ca ? "Intervencions especialitzades per als espais que requereixen més control." : "Intervenciones especializadas para los espacios que requieren mayor control."}</p><nav aria-label={ca ? "Serveis tècnics" : "Servicios técnicos"}>{technicalLinks.map(([label, hash]) => <Link key={hash} to="/solucions" hash={hash}>{label}<ArrowRight /></Link>)}</nav></div></Reveal>

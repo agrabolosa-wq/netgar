@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
-import image from "@/assets/netgar-sustainability-hero-mujer-lis.jpg";
+const image = "/media/real/netgar-plaques-terrat.jpg";
 
 const DATA: SpecializedPageData = {
   kicker: { ca: "Serveis tècnics · Plaques solars", es: "Servicios técnicos · Placas solares" },
   title: { ca: "Plaques netes, més producció i menys desgast.", es: "Placas limpias, más producción y menos desgaste." },
   intro: { ca: "Neteja especialitzada de instal·lacions fotovoltaiques en cobertes industrials, naus i equipaments, amb aigua osmotitzada i treball segur en altura.", es: "Limpieza especializada de instalaciones fotovoltaicas en cubiertas industriales, naves y equipamientos, con agua osmotizada y trabajo seguro en altura." },
   image,
-  imageAlt: { ca: "Neteja professional d'una instal·lació fotovoltaica", es: "Limpieza profesional de una instalación fotovoltaica" },
+  imageAlt: { ca: "Dos operaris amb casc i arnès netejant amb pèrtiga i aigua la coberta d'un edifici", es: "Dos operarios con casco y arnés limpiando con pértiga y agua la cubierta de un edificio" },
   highlights: [
     { value: { ca: "+ rendiment", es: "+ rendimiento" }, label: { ca: "La brutícia acumulada pot reduir la producció de manera notable.", es: "La suciedad acumulada puede reducir la producción de forma notable." } },
     { value: { ca: "Aigua osmotitzada", es: "Agua osmotizada" }, label: { ca: "Sense calç ni residus: no deixa marques sobre el vidre.", es: "Sin cal ni residuos: no deja marcas sobre el cristal." } },

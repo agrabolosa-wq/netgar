@@ -66,30 +66,36 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
       )}
 
       <section className="home-shell py-20 md:py-28">
-        <Reveal>
-          <p className="section-kicker">{ca ? "Què inclou" : "Qué incluye"}</p>
-          <h2 className="title-md mt-3 max-w-3xl">
-            {ca ? "Un servei dissenyat per a les teves exigències." : "Un servicio diseñado para tus exigencias."}
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {data.includes.map((item, i) => (
-            <Reveal key={i} delay={i * 60} className="border-t border-border pt-6">
-              <div className="flex items-start gap-4">
-                <Check className="mt-1 size-4 flex-none text-primary" />
-                <div>
-                  <h3 className="title-xs">{t(item.title, lang)}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{t(item.text, lang)}</p>
-                </div>
+        <div className={data.bandImage ? "grid gap-12 md:grid-cols-12 md:gap-16" : undefined}>
+          {data.bandImage && (
+            <Reveal className="md:col-span-5">
+              <div className="specialized-side-photo">
+                <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1200} height={1500} loading="lazy" style={data.bandImage.position ? { objectPosition: data.bandImage.position } : undefined} />
               </div>
             </Reveal>
-          ))}
+          )}
+          <div className={data.bandImage ? "md:col-span-7" : undefined}>
+            <Reveal>
+              <p className="section-kicker">{ca ? "Què inclou" : "Qué incluye"}</p>
+              <h2 className="title-md mt-3 max-w-3xl">
+                {ca ? "Un servei dissenyat per a les teves exigències." : "Un servicio diseñado para tus exigencias."}
+              </h2>
+            </Reveal>
+            <div className={data.bandImage ? "mt-10 divide-y divide-border border-y border-border" : "mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2"}>
+              {data.includes.map((item, i) => (
+                <Reveal key={i} delay={i * 60} className={data.bandImage ? "py-6" : "border-t border-border pt-6"}>
+                  <div className="flex items-start gap-4">
+                    <Check className="mt-1 size-4 flex-none text-primary" />
+                    <div>
+                      <h3 className="title-xs">{t(item.title, lang)}</h3>
+                      <p className="mt-2 leading-7 text-muted-foreground">{t(item.text, lang)}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
-        {data.bandImage && (
-          <Reveal className="specialized-band">
-            <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={1280} loading="lazy" style={data.bandImage.position ? { objectPosition: data.bandImage.position } : undefined} />
-          </Reveal>
-        )}
       </section>
 
 

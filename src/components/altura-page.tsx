@@ -109,7 +109,7 @@ export function AlturaPage() {
       <section className="home-shell grid gap-12 py-20 md:grid-cols-12 md:items-center md:py-28">
         <Reveal className="md:col-span-5">
           <div className="altura-photo altura-photo-tall">
-            <img src={IMG_MACHINE} alt={ca ? "Braç telescòpic desplegat al llarg de la façana d'un edifici, amb dos operaris netejant des de la cistella" : "Brazo telescópico desplegado a lo largo de la fachada de un edificio, con dos operarios limpiando desde la cesta"} width={1161} height={1567} loading="lazy" />
+            <img src={IMG_MACHINE} alt={ca ? "Braç telescòpic desplegat davant la façana d'un edifici, amb dos operaris netejant amb aigua a pressió des de la cistella" : "Brazo telescópico desplegado ante la fachada de un edificio, con dos operarios limpiando con agua a presión desde la cesta"} width={1088} height={1445} loading="lazy" />
           </div>
         </Reveal>
         <Reveal delay={100} className="md:col-span-6 md:col-start-7">
