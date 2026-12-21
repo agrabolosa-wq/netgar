@@ -5,7 +5,8 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-const heroImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const heroImage = "/media/real/netgar-maquinaria-fregadora.jpg";
+const officeImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
@@ -46,7 +47,7 @@ const HOME_SERVICES = [
 ] as const;
 
 const SLIDES = [
-  { image: heroImage, ca: "Oficines i espais corporatius", es: "Oficinas y espacios corporativos" },
+  { image: officeImage, ca: "Oficines i espais corporatius", es: "Oficinas y espacios corporativos" },
   { image: technicalImage, ca: "Entorns tècnics i d'alta exigència", es: "Entornos técnicos y de alta exigencia" },
   { image: publicImage, ca: "Equipaments i espais d'ús públic", es: "Equipamientos y espacios de uso público" },
 ];
@@ -112,12 +113,12 @@ function HomePage() {
   return <div className="home-redesign">
     <section className="service-hero-integrated home-hero-integrated">
       <div className="service-hero-integrated-media" style={{ aspectRatio: "3 / 2" }}>
-        <img src={heroImage} alt={ca ? "Oficina lluminosa i neta, amb taules blanques i plantes" : "Oficina luminosa y limpia, con mesas blancas y plantas"} width={1600} height={1067} fetchPriority="high" />
+        <img src={heroImage} alt={ca ? "Professional de Netgar netejant el terra d'un espai lluminós amb una fregadora" : "Profesional de Netgar limpiando el suelo de un espacio luminoso con una fregadora"} width={2000} height={1333} fetchPriority="high" />
       </div>
       <div className="home-shell service-hero-integrated-inner">
         <Reveal className="max-w-xl">
           <p className="section-kicker">Netgar · {ca ? "Neteja professional per a empreses" : "Limpieza profesional para empresas"}</p>
-          <h1 className="page-title mt-6">{ca ? "Espais cuidats. Empreses tranquil·les." : "Espacios cuidados. Empresas tranquilas."}</h1>
+          <h1 className="page-title home-hero-title mt-6"><span>{ca ? "Espais cuidats." : "Espacios cuidados."}</span>{" "}<span>{ca ? "Empreses tranquil·les." : "Empresas tranquilas."}</span></h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">{ca ? "Planifiquem, executem i supervisem cada servei perquè la neteja deixi de ser una preocupació. A Olot i Girona, des de 1996." : "Planificamos, ejecutamos y supervisamos cada servicio para que la limpieza deje de ser una preocupación. En Olot y Girona, desde 1996."}</p>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
