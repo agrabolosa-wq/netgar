@@ -6,9 +6,9 @@ import { useLanguage, t, type Language } from "@/lib/i18n";
 
 type B = Record<Language, string>;
 
-const IMG_HERO = "/media/real/netgar-altura-cistelles.jpg";
+const IMG_HERO = "/media/real/netgar-altura-operari-arnes-hero.jpg";
+const IMG_BASKETS = "/media/real/netgar-altura-cistelles.jpg";
 const IMG_MACHINE = "/media/real/netgar-altura-brac-ploma.jpg";
-const IMG_SAFETY = "/media/real/netgar-altura-operari-arnes.jpg";
 
 const highlights: { value: B; label: B }[] = [
   { value: { ca: "Grues i plataformes", es: "Grúas y plataformas" }, label: { ca: "Braços ploma, plataformes elevadores i grues segons l'alçada i l'accés.", es: "Brazos pluma, plataformas elevadoras y grúas según la altura y el acceso." } },
@@ -69,7 +69,7 @@ export function AlturaPage() {
   return (
     <>
       <section className="altura-hero">
-        <img className="altura-hero-img" src={IMG_HERO} alt={ca ? "Dos operaris de Netgar netejant el mur cortina d'un edifici des de les cistelles de dues plataformes elevadores" : "Dos operarios de Netgar limpiando el muro cortina de un edificio desde las cestas de dos plataformas elevadoras"} width={1205} height={1600} fetchPriority="high" />
+        <img className="altura-hero-img" src={IMG_HERO} alt={ca ? "Operari de Netgar amb casc i arnès anticaigudes preparant-se per pujar a la plataforma elevadora" : "Operario de Netgar con casco y arnés anticaídas preparándose para subir a la plataforma elevadora"} width={2000} height={1333} fetchPriority="high" />
         <div className="altura-hero-shade" aria-hidden="true" />
         <div className="home-shell altura-hero-inner">
           <Reveal className="altura-hero-copy">
@@ -137,8 +137,8 @@ export function AlturaPage() {
               <CheckList items={safety} lang={lang} />
             </Reveal>
             <Reveal delay={100} className="md:col-span-5 md:col-start-8 md:sticky md:top-28">
-              <div className="altura-photo altura-photo-wide">
-                <img src={IMG_SAFETY} alt={ca ? "Operari de Netgar amb casc i arnès anticaigudes preparant-se per pujar a la plataforma elevadora" : "Operario de Netgar con casco y arnés anticaídas preparándose para subir a la plataforma elevadora"} width={1600} height={1066} loading="lazy" />
+              <div className="altura-photo altura-photo-tall">
+                <img src={IMG_BASKETS} alt={ca ? "Dos operaris de Netgar, amb casc i arnès, netejant el mur cortina d'un edifici des de les cistelles de dues plataformes elevadores" : "Dos operarios de Netgar, con casco y arnés, limpiando el muro cortina de un edificio desde las cestas de dos plataformas elevadoras"} width={1205} height={1600} loading="lazy" />
               </div>
             </Reveal>
           </div>
