@@ -1,6 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 
 export function PageCta() {
@@ -10,28 +9,27 @@ export function PageCta() {
   return (
     <section className="page-cta">
       <div className="home-shell">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center md:gap-12">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-primary">
-              {ca ? "Netgar · Olot" : "Netgar · Olot"}
-            </p>
-            <h2 className="title-md mt-2 max-w-2xl">
-              {ca
-                ? "Cuidem el teu espai. Parlem?"
-                : "Cuidamos tu espacio. ¿Hablamos?"}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        <div className="page-cta-card">
+          <span className="page-cta-spark page-cta-spark-lg" aria-hidden="true" />
+          <span className="page-cta-spark page-cta-spark-sm" aria-hidden="true" />
+          <div className="page-cta-copy">
+            <h2>{ca ? "Cuidem el teu espai. Parlem?" : "Cuidamos tu espacio. ¿Hablamos?"}</h2>
+            <p>
               {ca
                 ? "T’escoltem, t’assessorem i t’acompanyem per trobar la millor solució per al teu negoci."
                 : "Te escuchamos, te asesoramos y te acompañamos para encontrar la mejor solución para tu negocio."}
             </p>
           </div>
-          <Button asChild variant="editorial" size="lg">
-            <Link to="/contacte">
+          <div className="page-cta-actions">
+            <Link to="/contacte" className="page-cta-primary">
               {ca ? "Sol·licita una visita" : "Solicita una visita"}
-              <ArrowUpRight />
+              <ArrowUpRight aria-hidden="true" />
             </Link>
-          </Button>
+            <a href="tel:+34972266129" className="page-cta-secondary">
+              <Phone aria-hidden="true" />
+              972 26 61 29
+            </a>
+          </div>
         </div>
       </div>
     </section>

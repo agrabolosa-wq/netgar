@@ -35,7 +35,7 @@ const paths: { id: string; icon: typeof CalendarCheck; step: string; title: Bili
     step: "01",
     title: { ca: "Sol·licita una visita", es: "Solicita una visita" },
     text: {
-      ca: "Vine'm a veure l'espai. Analitzem l'ús real, els punts crítics i et proposem un pla de neteja dimensionat, sense compromís.",
+      ca: "Venim a veure el teu espai. Analitzem l'ús real, els punts crítics i et proposem un pla de neteja dimensionat, sense compromís.",
       es: "Visitamos tu espacio. Analizamos el uso real, los puntos críticos y te proponemos un plan de limpieza dimensionado, sin compromiso.",
     },
     action: { ca: "Demanar visita tècnica", es: "Pedir visita técnica" },

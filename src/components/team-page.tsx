@@ -1,5 +1,5 @@
 import politica from "@/assets/politica-qualitat.pdf.asset.json";
-import { Download, FileText } from "lucide-react";
+import { Download } from "lucide-react";
 import { ArrowRight, ImagePlus, Leaf, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
@@ -12,7 +12,7 @@ import historia02 from "@/assets/netgar-historia-02.jpg.asset.json";
 
 type Bilingual = Record<Language, string>;
 
-const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]; image?: { src: string; alt: Bilingual; width: number; height: number } }[] = [
+const historyChapters: { date: string | Bilingual; title: Bilingual; paragraphs: Bilingual[]; image?: { src: string; alt: Bilingual; width: number; height: number } }[] = [
   {
     date: "1996",
     title: { ca: "Uns inicis marcats per l'esforç personal", es: "Unos inicios marcados por el esfuerzo personal" },
@@ -34,7 +34,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
     },
   },
   {
-    date: "02",
+    date: { ca: "Creixement", es: "Crecimiento" },
     title: { ca: "La professionalització i el creixement de l'organització", es: "La profesionalización y el crecimiento de la organización" },
     paragraphs: [
       {
@@ -54,7 +54,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
     },
   },
   {
-    date: "2020—26",
+    date: "2020–26",
     title: { ca: "Un compromís ferm amb la qualitat, el medi ambient i les persones", es: "Un compromiso firme con la calidad, el medio ambiente y las personas" },
     paragraphs: [
       {
@@ -74,7 +74,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
     },
   },
   {
-    date: "30",
+    date: { ca: "30 anys", es: "30 años" },
     title: { ca: "Trenta anys de trajectòria, un compromís que es manté", es: "Treinta años de trayectoria, un compromiso que se mantiene" },
     paragraphs: [
       {
@@ -88,7 +88,7 @@ const historyChapters: { date: string; title: Bilingual; paragraphs: Bilingual[]
     ],
     image: {
       src: "/media/real/netgar-30-anys-photocall.jpg",
-      alt: { ca: "Photocall de la celebració dels 30 anys de Netgar, amb el logotip i les dates 1996–2026 entre globus morats i daurats", es: "Photocall de la celebración de los 30 años de Netgar, con el logotipo y las fechas 1996–2026 entre globos morados y dorados" },
+      alt: { ca: "Mural fotogràfic de la celebració dels 30 anys de Netgar, amb el logotip i les dates 1996–2026 entre globus morats i daurats", es: "Mural fotográfico de la celebración de los 30 años de Netgar, con el logotipo y las fechas 1996–2026 entre globos morados y dorados" },
       width: 1920,
       height: 1280,
     },
@@ -175,8 +175,8 @@ export function TeamPage() {
         </div>
 
         <div className="history-timeline mt-14 md:mt-20">
-          {historyChapters.map((chapter, index) => <Reveal key={chapter.date} delay={index * 60} className="history-entry">
-            <div className="history-date">{chapter.date}</div>
+          {historyChapters.map((chapter, index) => <Reveal key={index} delay={index * 60} className="history-entry">
+            <div className="history-date">{typeof chapter.date === "string" ? chapter.date : copy(chapter.date)}</div>
             <div className="history-entry-title"><h3>{copy(chapter.title)}</h3></div>
             {chapter.image && <div className="history-entry-image"><img src={chapter.image.src} alt={copy(chapter.image.alt)} width={chapter.image.width} height={chapter.image.height} loading="lazy" /></div>}
             <div className="history-entry-body space-y-6">{chapter.paragraphs.map((paragraph) => <p key={paragraph.ca}>{copy(paragraph)}</p>)}</div>
@@ -226,7 +226,7 @@ export function TeamPage() {
       </div>
     </section>
 
-    <section className="pb-24 md:pb-32"><div className="home-shell"><Reveal className="iso-panel iso-panel-violet"><div className="iso-seal" aria-hidden="true"><FileText className="size-16 text-primary" /></div><div className="iso-copy"><p className="section-kicker">{lang === "ca" ? "Compromís documentat" : "Compromiso documentado"}</p><h2>{lang === "ca" ? "Política de Netgar" : "Política de Netgar"}</h2><p>{lang === "ca" ? "Els quatre pilars de la nostra visió es concreten en una política signada per la direcció, que guia la nostra gestió de la qualitat i del medi ambient." : "Los cuatro pilares de nuestra visión se concretan en una política firmada por la dirección, que guía nuestra gestión de la calidad y del medio ambiente."}</p><a className="iso-download" href={politica.url} download="Netgar-Politica-Qualitat-Medi-Ambient.pdf" target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{lang === "ca" ? "Descarrega la política (PDF)" : "Descarga la política (PDF)"}</a></div></Reveal></div></section>
+    <section className="pb-24 md:pb-32"><div className="home-shell"><Reveal className="iso-panel iso-panel-violet"><a className="policy-doc" href={politica.url} download="Netgar-Politica-Qualitat-Medi-Ambient.pdf" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"><img src="/media/politica-qualitat-preview.jpg" alt="" width={480} height={621} loading="lazy" decoding="async" /><span className="policy-doc-badge">PDF</span></a><div className="iso-copy"><p className="section-kicker">{lang === "ca" ? "Compromís documentat" : "Compromiso documentado"}</p><h2>{lang === "ca" ? "Política de Netgar" : "Política de Netgar"}</h2><p>{lang === "ca" ? "Els quatre pilars de la nostra visió es concreten en una política signada per la direcció, que guia la nostra gestió de la qualitat i del medi ambient." : "Los cuatro pilares de nuestra visión se concretan en una política firmada por la dirección, que guía nuestra gestión de la calidad y del medio ambiente."}</p><a className="iso-download" href={politica.url} download="Netgar-Politica-Qualitat-Medi-Ambient.pdf" target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />{lang === "ca" ? "Descarrega la política (PDF)" : "Descarga la política (PDF)"}</a></div></Reveal></div></section>
     <PageCta />
   </>;
 }

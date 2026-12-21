@@ -308,8 +308,22 @@
 .vision-pillar:hover .vision-pillar-cta { gap: .75rem; }
 .vision-pillar:hover .vision-pillar-cta svg { transform: translateX(3px); }
 
-.page-cta { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding-block: 3rem; }
-.page-cta h2 { font-family: var(--font-display); }
+.page-cta { padding-block: clamp(3rem, 6vw, 5rem); }
+.page-cta-card { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 3rem; border-radius: 1.75rem; background: linear-gradient(135deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 78%, #1b0f3a) 100%); padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.75rem, 5vw, 4rem); color: var(--primary-foreground); box-shadow: 0 28px 60px -32px color-mix(in oklab, var(--primary) 70%, transparent); }
+.page-cta-copy { position: relative; z-index: 1; max-width: 40rem; }
+.page-cta-copy h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 560; line-height: 1.1; }
+.page-cta-copy p { margin-top: .9rem; color: color-mix(in oklab, var(--primary-foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; }
+.page-cta-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .75rem; }
+.page-cta-primary, .page-cta-secondary { display: inline-flex; align-items: center; gap: .55rem; border-radius: 9999px; padding: .9rem 1.5rem; font-size: .95rem; font-weight: 650; letter-spacing: .01em; transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease; }
+.page-cta-primary { background: #fff; color: var(--primary); box-shadow: 0 12px 28px -14px rgb(0 0 0 / .45); }
+.page-cta-primary:hover { transform: translateY(-2px); }
+.page-cta-secondary { border: 1px solid color-mix(in oklab, var(--primary-foreground) 45%, transparent); color: var(--primary-foreground); }
+.page-cta-secondary:hover { background: color-mix(in oklab, var(--primary-foreground) 12%, transparent); }
+.page-cta-primary svg, .page-cta-secondary svg { width: 1.05rem; height: 1.05rem; stroke-width: 1.8; }
+.page-cta-primary:focus-visible, .page-cta-secondary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.page-cta-spark { position: absolute; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); pointer-events: none; }
+.page-cta-spark-lg { top: -1.5rem; right: 18%; width: 6rem; height: 6rem; opacity: .12; }
+.page-cta-spark-sm { bottom: 1.25rem; right: 4%; width: 2.25rem; height: 2.25rem; opacity: .22; }
 
 .sustainability-hero { position: relative; overflow: hidden; background: var(--background); }
 .sustainability-hero::after { content: ""; position: absolute; right: -5rem; bottom: -7rem; width: min(32vw, 26rem); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--primary) 18%, var(--border)); border-radius: 50%; pointer-events: none; }
@@ -333,6 +347,11 @@
 .iso-panel-violet:hover .iso-seal { transform: scale(1.03) translateY(-2px); }
 .iso-panel-violet .iso-seal img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 
+.policy-doc { position: relative; display: block; width: 100%; max-width: 13rem; justify-self: center; transform: rotate(-4deg); transition: transform 320ms ease; }
+.policy-doc::before { content: ""; position: absolute; inset: 0; border-radius: .5rem; background: color-mix(in oklab, var(--primary) 14%, #fff); transform: rotate(7deg) translate(.6rem, .3rem); z-index: 0; }
+.policy-doc img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: .5rem; border: 1px solid color-mix(in oklab, var(--primary) 14%, var(--border)); background: #fff; box-shadow: 0 22px 44px -22px color-mix(in oklab, var(--primary) 55%, transparent); }
+.policy-doc-badge { position: absolute; z-index: 2; right: -.6rem; bottom: 1.2rem; border-radius: 9999px; background: var(--primary); padding: .3rem .7rem; color: var(--primary-foreground); font-size: .7rem; font-weight: 700; letter-spacing: .06em; box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--primary) 70%, transparent); }
+.iso-panel-violet:hover .policy-doc { transform: rotate(-2deg) translateY(-4px); }
 .iso-download { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; border-radius: 9999px; background: var(--primary); padding: .8rem 1.4rem; color: var(--primary-foreground); font-size: .9rem; font-weight: 650; transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease; box-shadow: 0 10px 28px -10px color-mix(in oklab, var(--primary) 55%, transparent); }
 .iso-download:hover { opacity: .92; transform: translateY(-2px); box-shadow: 0 14px 34px -12px color-mix(in oklab, var(--primary) 60%, transparent); }
 .iso-download:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
@@ -392,7 +411,8 @@
   .history-image-pair { grid-template-columns: 1fr; }
   .history-image-primary { aspect-ratio: 4 / 3; }
   .history-image-secondary { aspect-ratio: 2 / 3; width: 64%; margin-inline: auto; margin-top: -2.5rem; border: .5rem solid var(--surface); }
-  .history-entry { grid-template-columns: 3.5rem 1fr; gap: 1.25rem; padding-block: 3rem; }
+  .history-entry { grid-template-columns: 1fr; gap: 1rem; padding-block: 3rem; }
+  .history-entry > * { grid-column: 1 !important; }
   .history-entry > :last-child { grid-column: 2; }
   .history-entry-body { grid-column: 2; }
   .history-entry-image img { aspect-ratio: 4 / 3; }
@@ -406,6 +426,7 @@
   .purpose-media { aspect-ratio: 4 / 3; }
   .iso-panel { grid-template-columns: 1fr; }
   .iso-seal { width: 10rem; }
+  .policy-doc { max-width: 9.5rem; justify-self: start; margin-left: .5rem; }
   .environment-grid { grid-template-columns: 1fr; }
   .environment-item, .environment-item-5 { grid-column: auto; min-height: 0; }
   .environment-item h3 { margin-top: 2.75rem; }
@@ -937,6 +958,8 @@
   .iso-copy p:not(.section-kicker), .purpose-copy { font-size: 1rem; }
   .environment-item p, .home-contact-closing-lead { font-size: .98rem; }
   .page-cta { padding-block: 2.5rem; }
+  .page-cta-actions { width: 100%; }
+  .page-cta-primary, .page-cta-secondary { flex: 1 1 auto; justify-content: center; }
 }
 
 /* --- Mobile compact: everything a bit smaller ------------------------- */
