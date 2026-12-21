@@ -4,7 +4,7 @@ import sales from "@/assets/netgar-lab-mujer-lis.jpg";
 import solar from "@/assets/netgar-sustainability-hero-mujer-lis.jpg";
 const altura = "/media/real/netgar-altura-facana-vidre.jpg";
 import confinats from "@/assets/netgar-method-continuity.jpg";
-import maquinaria from "@/assets/netgar-method-quality.jpg";
+const maquinaria = "/media/real/netgar-maquinaria-fregadora.jpg";
 
 const ENTRIES: DirectoryEntry[] = [
   { to: "/serveis/sales-blanques", image: sales, title: { ca: "Sales blanques", es: "Salas blancas" }, text: { ca: "Entorns controlats amb POEs, rotació de desinfectants i traçabilitat completa.", es: "Entornos controlados con PNTs, rotación de desinfectantes y trazabilidad completa." } },

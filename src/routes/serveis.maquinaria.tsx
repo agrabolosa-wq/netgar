@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
-import image from "@/assets/netgar-method-quality.jpg";
+const image = "/media/real/netgar-maquinaria-fregadora.jpg";
 
 const DATA: SpecializedPageData = {
   kicker: { ca: "Serveis tècnics · Maquinària especialitzada", es: "Servicios técnicos · Maquinaria especializada" },
   title: { ca: "Superfícies grans, resultats que es veuen.", es: "Superficies grandes, resultados que se ven." },
   intro: { ca: "Fregadores, hidropressió d'alta pressió, aspiració industrial i generadors de vapor per a paviments i instal·lacions que una neteja manual no pot resoldre.", es: "Fregadoras, hidropresión de alta presión, aspiración industrial y generadores de vapor para pavimentos e instalaciones que una limpieza manual no puede resolver." },
   image,
-  imageAlt: { ca: "Neteja de paviment industrial amb maquinària especialitzada", es: "Limpieza de pavimento industrial con maquinaria especializada" },
+  imageAlt: { ca: "Operària de Netgar netejant el paviment d'un vestíbul amb una fregadora", es: "Operaria de Netgar limpiando el pavimento de un vestíbulo con una fregadora" },
   highlights: [
     { value: { ca: "Parc propi", es: "Parque propio" }, label: { ca: "Maquinària mantinguda i operada per personal format.", es: "Maquinaria mantenida y operada por personal formado." } },
     { value: { ca: "- aigua", es: "- agua" }, label: { ca: "Dosificació controlada i reutilització quan el procés ho permet.", es: "Dosificación controlada y reutilización cuando el proceso lo permite." } },

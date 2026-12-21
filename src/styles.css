@@ -253,6 +253,9 @@
 .altura-photo-tall { aspect-ratio: 3 / 4; }
 .altura-photo-wide { aspect-ratio: 3 / 2; }
 .altura-photo-portrait { aspect-ratio: 4 / 5; }
+.altura-photo-band { aspect-ratio: 21 / 9; }
+.altura-photo-band img { object-position: 50% 45%; }
+@media (max-width: 767px) { .altura-photo-band { aspect-ratio: 4 / 3; } }
 .altura-photo-portrait img { object-position: 62% 50%; }
 .altura-card { border: 1px solid var(--border); border-radius: 1.5rem; background: var(--surface); padding: clamp(1.75rem, 4vw, 3rem); }
 .specialized-band { width: min(100%, 28rem); margin: 4rem auto 0; overflow: hidden; background: var(--surface); }

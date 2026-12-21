@@ -171,6 +171,9 @@ export function AlturaPage() {
             <p className="section-kicker">{ca ? "Què netegem" : "Qué limpiamos"}</p>
             <h2 className="title-md mt-3 max-w-3xl">{ca ? "Façanes, vidres, murs i tot el que queda lluny de terra." : "Fachadas, cristales, muros y todo lo que queda lejos del suelo."}</h2>
           </Reveal>
+          <Reveal className="altura-photo altura-photo-band mt-12">
+            <img src="/media/real/netgar-vidres-aparador.jpg" alt={ca ? "Operari de Netgar netejant l'aparador de vidre d'una botiga" : "Operario de Netgar limpiando el escaparate de cristal de una tienda"} width={2000} height={1333} loading="lazy" />
+          </Reveal>
           <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {surfaces.map((item, i) => (
               <Reveal key={i} delay={i * 60} className="border-t border-border pt-6">
