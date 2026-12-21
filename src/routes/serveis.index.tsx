@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DirectoryPage, type DirectoryEntry } from "@/components/directory-page";
-import sales from "@/assets/netgar-lab-mujer-lis.jpg";
+const sales = "/media/real/netgar-sala-blanca-final-obra.jpg";
 import solar from "@/assets/netgar-sustainability-hero-mujer-lis.jpg";
-const altura = "/media/real/netgar-altura-facana-vidre.jpg";
+const altura = "/media/real/netgar-vidres-mur-cortina-net.jpg";
 import confinats from "@/assets/netgar-method-continuity.jpg";
 const maquinaria = "/media/real/netgar-maquinaria-fregadora.jpg";
 

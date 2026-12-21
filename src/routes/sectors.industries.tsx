@@ -8,6 +8,7 @@ const DATA: SpecializedPageData = {
   intro: { ca: "Plantes de producció, magatzems i zones tècniques netejades amb protocols escrits, torns adaptats i registres que resisteixen una auditoria.", es: "Plantas de producción, almacenes y zonas técnicas limpiadas con protocolos escritos, turnos adaptados y registros que resisten una auditoría." },
   image,
   imageAlt: { ca: "Professional de Netgar netejant una nau industrial", es: "Profesional de Netgar limpiando una nave industrial" },
+  bandImage: { src: "/media/real/netgar-altura-brac-ploma.jpg", alt: { ca: "Braç ploma desplegat davant de la façana d'un edifici industrial, amb un operari de Netgar netejant des de la cistella", es: "Brazo pluma desplegado ante la fachada de un edificio industrial, con un operario de Netgar limpiando desde la cesta" } },
   highlights: [
     { value: { ca: "24/7", es: "24/7" }, label: { ca: "Torns de matí, tarda, nit i caps de setmana segons la teva producció.", es: "Turnos de mañana, tarde, noche y fines de semana según tu producción." } },
     { value: { ca: "ISO 9001", es: "ISO 9001" }, label: { ca: "Procediments certificats i control documental de cada servei.", es: "Procedimientos certificados y control documental de cada servicio." } },

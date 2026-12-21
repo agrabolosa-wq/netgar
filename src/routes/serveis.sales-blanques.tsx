@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
-import image from "@/assets/netgar-lab-mujer-lis.jpg";
+const image = "/media/real/netgar-sala-blanca-final-obra.jpg";
 
 const DATA: SpecializedPageData = {
   kicker: { ca: "Serveis tècnics · Sales blanques", es: "Servicios técnicos · Salas blancas" },
   title: { ca: "Sales blanques amb protocol, evidència i validació.", es: "Salas blancas con protocolo, evidencia y validación." },
   intro: { ca: "Neteja d'entorns controlats per a indústria farmacèutica, veterinària, cosmètica i laboratoris, amb personal format en gowning i procediments escrits.", es: "Limpieza de entornos controlados para industria farmacéutica, veterinaria, cosmética y laboratorios, con personal formado en gowning y procedimientos escritos." },
   image,
-  imageAlt: { ca: "Professional de Netgar netejant una sala blanca de laboratori", es: "Profesional de Netgar limpiando una sala blanca de laboratorio" },
+  imageAlt: { ca: "Sala blanca amb parets i sostre de panell sanitari, durant la neteja de final d'obra", es: "Sala blanca con paredes y techo de panel sanitario, durante la limpieza de final de obra" },
   highlights: [
     { value: { ca: "GMP", es: "GMP" }, label: { ca: "Procediments compatibles amb normes de correcta fabricació.", es: "Procedimientos compatibles con normas de correcta fabricación." } },
     { value: { ca: "Gowning", es: "Gowning" }, label: { ca: "Personal format en entrada, vestimenta i circulació en zones netes.", es: "Personal formado en entrada, vestimenta y circulación en zonas limpias." } },

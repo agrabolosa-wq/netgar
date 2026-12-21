@@ -8,6 +8,7 @@ const DATA: SpecializedPageData = {
   intro: { ca: "Neteja discreta i constant per a oficines, despatxos i espais corporatius: horaris flexibles, personal fix i un estàndard visible cada dia.", es: "Limpieza discreta y constante para oficinas, despachos y espacios corporativos: horarios flexibles, personal fijo y un estándar visible cada día." },
   image,
   imageAlt: { ca: "Oficina neta i lluminosa mantinguda per Netgar", es: "Oficina limpia y luminosa mantenida por Netgar" },
+  bandImage: { src: "/media/real/netgar-altura-mur-cortina.jpg", alt: { ca: "Neteja dels vidres d'un edifici d'oficines: un operari a la plataforma elevadora i un altre a la planta baixa", es: "Limpieza de los cristales de un edificio de oficinas: un operario en la plataforma elevadora y otro en la planta baja" } },
   highlights: [
     { value: { ca: "Personal fix", es: "Personal fijo" }, label: { ca: "La mateixa persona de referència, amb suplències cobertes.", es: "La misma persona de referencia, con suplencias cubiertas." } },
     { value: { ca: "Horari flexible", es: "Horario flexible" }, label: { ca: "Abans d'obrir, en horari de migdia o després del tancament.", es: "Antes de abrir, a mediodía o después del cierre." } },

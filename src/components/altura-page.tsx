@@ -8,7 +8,7 @@ type B = Record<Language, string>;
 
 const IMG_HERO = "/media/real/netgar-altura-cistelles.jpg";
 const IMG_SAFETY = "/media/real/netgar-altura-operari-arnes-hero.jpg";
-const IMG_MACHINE = "/media/real/netgar-altura-brac-ploma.jpg";
+const IMG_MACHINE = "/media/real/netgar-altura-brac-telescopic.jpg";
 
 const highlights: { value: B; label: B }[] = [
   { value: { ca: "Grues i plataformes", es: "Grúas y plataformas" }, label: { ca: "Braços ploma, plataformes elevadores i grues segons l'alçada i l'accés.", es: "Brazos pluma, plataformas elevadoras y grúas según la altura y el acceso." } },
@@ -40,9 +40,9 @@ const surfaces: { title: B; text: B }[] = [
 ];
 
 const gallery: { src: string; alt: B }[] = [
-  { src: "/media/real/netgar-altura-facana-vidre.jpg", alt: { ca: "Braç ploma articulat amb dos operaris de Netgar netejant la façana de vidre d'un edifici d'oficines", es: "Brazo pluma articulado con dos operarios de Netgar limpiando la fachada de cristal de un edificio de oficinas" } },
-  { src: "/media/real/netgar-altura-mur-cortina.jpg", alt: { ca: "Neteja d'un mur cortina: un operari a la cistella de la plataforma i un altre, amb arnès, repassant els vidres de la planta baixa", es: "Limpieza de un muro cortina: un operario en la cesta de la plataforma y otro, con arnés, repasando los cristales de la planta baja" } },
-  { src: "/media/real/netgar-altura-vidres-torre.jpg", alt: { ca: "Operari de Netgar netejant una franja vertical de vidres des de la cistella d'un braç ploma", es: "Operario de Netgar limpiando una franja vertical de cristales desde la cesta de un brazo pluma" } },
+  { src: "/media/real/netgar-altura-grua.jpg", alt: { ca: "Dues grues amb cistella netejant el mur cortina d'una nau, amb els operaris de Netgar a dalt", es: "Dos grúas con cesta limpiando el muro cortina de una nave, con los operarios de Netgar arriba" } },
+  { src: "/media/real/netgar-altura-arnesos-plataforma.jpg", alt: { ca: "Dos operaris de Netgar d'esquena a la plataforma elevadora, amb arnès i elements anticaigudes", es: "Dos operarios de Netgar de espaldas en la plataforma elevadora, con arnés y elementos anticaídas" } },
+  { src: "/media/real/netgar-altura-cistella-facana.jpg", alt: { ca: "Dos operaris de Netgar amb casc i arnès a la cistella d'una plataforma, al costat d'una façana de vidre", es: "Dos operarios de Netgar con casco y arnés en la cesta de una plataforma, junto a una fachada de cristal" } },
 ];
 
 
@@ -109,7 +109,7 @@ export function AlturaPage() {
       <section className="home-shell grid gap-12 py-20 md:grid-cols-12 md:items-center md:py-28">
         <Reveal className="md:col-span-5">
           <div className="altura-photo altura-photo-tall">
-            <img src={IMG_MACHINE} alt={ca ? "Braç ploma desplegat davant de la façana de vidre d'un edifici d'oficines, amb un operari netejant des de la cistella" : "Brazo pluma desplegado ante la fachada de cristal de un edificio de oficinas, con un operario limpiando desde la cesta"} width={1205} height={1600} loading="lazy" />
+            <img src={IMG_MACHINE} alt={ca ? "Braç telescòpic desplegat al llarg de la façana d'un edifici, amb dos operaris netejant des de la cistella" : "Brazo telescópico desplegado a lo largo de la fachada de un edificio, con dos operarios limpiando desde la cesta"} width={1161} height={1567} loading="lazy" />
           </div>
         </Reveal>
         <Reveal delay={100} className="md:col-span-6 md:col-start-7">
