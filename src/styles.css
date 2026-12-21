@@ -1141,3 +1141,16 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .specialized-side-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.22,.68,.24,1); }
 @media (min-width: 768px) { .specialized-side-photo { position: sticky; top: 7rem; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .specialized-side-photo:hover img { transform: scale(1.03); } }
+
+/* Capçalera integrada (fotos molt clares): la foto ocupa la dreta i es fon amb el blanc de la pàgina */
+.service-hero-integrated { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(34rem, 82vh, 50rem); background: var(--background); }
+.service-hero-integrated-media { position: absolute; inset: 0 0 0 32%; z-index: -1; }
+.service-hero-integrated-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.service-hero-integrated-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 70%, transparent) 22%, transparent 55%); }
+.service-hero-integrated-inner { padding-block: clamp(4rem, 8vw, 7rem) clamp(6rem, 10vw, 8rem); }
+@media (max-width: 767px) {
+  .service-hero-integrated { display: block; min-height: 0; }
+  .service-hero-integrated-media { position: relative; inset: auto; height: 22rem; }
+  .service-hero-integrated-media::after { background: linear-gradient(0deg, var(--background) 0%, transparent 45%); }
+  .service-hero-integrated-inner { padding-block: 1rem 4rem; }
+}

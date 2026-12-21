@@ -1,35 +1,58 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
+import { ServicePage, type ServicePageData } from "@/components/service-page";
 import image from "@/assets/home-office-clean.jpg";
 
-const DATA: SpecializedPageData = {
+const DATA: ServicePageData = {
   kicker: { ca: "Sectors · Oficines", es: "Sectores · Oficinas" },
   title: { ca: "Oficines impecables abans que arribi el primer equip.", es: "Oficinas impecables antes de que llegue el primer equipo." },
-  intro: { ca: "Neteja discreta i constant per a oficines, despatxos i espais corporatius: horaris flexibles, personal fix i un estàndard visible cada dia.", es: "Limpieza discreta y constante para oficinas, despachos y espacios corporativos: horarios flexibles, personal fijo y un estándar visible cada día." },
-  image,
-  imageAlt: { ca: "Oficina neta i lluminosa mantinguda per Netgar", es: "Oficina limpia y luminosa mantenida por Netgar" },
-  bandImage: { src: "/media/real/netgar-altura-mur-cortina.jpg", alt: { ca: "Neteja dels vidres d'un edifici d'oficines: un operari a la plataforma elevadora i un altre a la planta baixa", es: "Limpieza de los cristales de un edificio de oficinas: un operario en la plataforma elevadora y otro en la planta baja" } },
+  intro: {
+    ca: "Neteja discreta i constant per a oficines, despatxos i espais corporatius: personal fix, horaris que no molesten i un estàndard que es nota cada matí.",
+    es: "Limpieza discreta y constante para oficinas, despachos y espacios corporativos: personal fijo, horarios que no molestan y un estándar que se nota cada mañana.",
+  },
+  hero: { src: image, width: 1600, height: 1067, alt: { ca: "Oficina neta i lluminosa mantinguda per Netgar", es: "Oficina limpia y luminosa mantenida por Netgar" } },
   highlights: [
-    { value: { ca: "Personal fix", es: "Personal fijo" }, label: { ca: "La mateixa persona de referència, amb suplències cobertes.", es: "La misma persona de referencia, con suplencias cubiertas." } },
-    { value: { ca: "Horari flexible", es: "Horario flexible" }, label: { ca: "Abans d'obrir, en horari de migdia o després del tancament.", es: "Antes de abrir, a mediodía o después del cierre." } },
-    { value: { ca: "Eco", es: "Eco" }, label: { ca: "Productes de baix impacte i microfibra per zones.", es: "Productos de bajo impacto y microfibra por zonas." } },
+    { value: { ca: "Personal fix", es: "Personal fijo" }, label: { ca: "La mateixa persona de referència, amb les suplències cobertes.", es: "La misma persona de referencia, con las suplencias cubiertas." } },
+    { value: { ca: "Horari flexible", es: "Horario flexible" }, label: { ca: "Abans d'obrir, al migdia o després de tancar.", es: "Antes de abrir, al mediodía o después de cerrar." } },
+    { value: { ca: "Productes eco", es: "Productos eco" }, label: { ca: "Baix impacte i microfibra per zones.", es: "Bajo impacto y microfibra por zonas." } },
     { value: { ca: "Consumibles", es: "Consumibles" }, label: { ca: "Gestió i reposició de paper, sabó i higiene femenina.", es: "Gestión y reposición de papel, jabón e higiene femenina." } },
   ],
-  includes: [
-    { title: { ca: "Llocs de treball i sales", es: "Puestos de trabajo y salas" }, text: { ca: "Taules, pantalles, telèfons i sales de reunions amb desinfecció de punts de contacte.", es: "Mesas, pantallas, teléfonos y salas de reuniones con desinfección de puntos de contacto." } },
-    { title: { ca: "Recepció i zones comunes", es: "Recepción y zonas comunes" }, text: { ca: "Primera impressió cuidada: vidres interiors, terres, ascensors i mobiliari.", es: "Primera impresión cuidada: cristales interiores, suelos, ascensores y mobiliario." } },
-    { title: { ca: "Lavabos i office", es: "Aseos y office" }, text: { ca: "Desinfecció diària, control d'olors, rentaplats i reposició de consumibles.", es: "Desinfección diaria, control de olores, lavavajillas y reposición de consumibles." } },
-    { title: { ca: "Neteges periòdiques", es: "Limpiezas periódicas" }, text: { ca: "Moquetes, tapisseries, vidres i abrillantats programats fora d'hores punta.", es: "Moquetas, tapicerías, cristales y abrillantados programados fuera de horas punta." } },
-    { title: { ca: "Espais flexibles", es: "Espacios flexibles" }, text: { ca: "Coworkings i oficines amb rotació alta: reposició i repassos durant la jornada.", es: "Coworkings y oficinas con alta rotación: reposición y repasos durante la jornada." } },
-    { title: { ca: "Confidencialitat", es: "Confidencialidad" }, text: { ca: "Equip format en protecció de dades, accés controlat i tracte de documentació sensible.", es: "Equipo formado en protección de datos, acceso controlado y trato de documentación sensible." } },
+  featureA: {
+    kicker: { ca: "Dia a dia", es: "Día a día" },
+    title: { ca: "Que la primera impressió sigui sempre bona.", es: "Que la primera impresión sea siempre buena." },
+    text: { ca: "Ens centrem en el que veuen les visites i en el que toca l'equip cada dia: recepció, llocs de treball, sales i lavabos.", es: "Nos centramos en lo que ven las visitas y en lo que toca el equipo cada día: recepción, puestos de trabajo, salas y aseos." },
+    photo: { src: "/media/real/netgar-altura-mur-cortina.jpg", width: 1205, height: 1600, alt: { ca: "Neteja dels vidres d'un edifici d'oficines: un operari a la plataforma elevadora i un altre a la planta baixa", es: "Limpieza de los cristales de un edificio de oficinas: un operario en la plataforma elevadora y otro en la planta baja" } },
+    items: [
+      { title: { ca: "Llocs de treball i sales", es: "Puestos de trabajo y salas" }, text: { ca: "Taules, pantalles, telèfons i punts de contacte desinfectats.", es: "Mesas, pantallas, teléfonos y puntos de contacto desinfectados." } },
+      { title: { ca: "Recepció i zones comunes", es: "Recepción y zonas comunes" }, text: { ca: "Vidres interiors, terres, ascensors i mobiliari.", es: "Cristales interiores, suelos, ascensores y mobiliario." } },
+      { title: { ca: "Vidres i façana", es: "Cristales y fachada" }, text: { ca: "Vidres exteriors i murs cortina, també en altura.", es: "Cristales exteriores y muros cortina, también en altura." } },
+    ],
+  },
+  featureB: {
+    kicker: { ca: "Confiança", es: "Confianza" },
+    title: { ca: "Gent de confiança a la teva oficina.", es: "Gente de confianza en tu oficina." },
+    text: { ca: "Treballem amb accés controlat i amb un equip format en confidencialitat, perquè puguis deixar-nos les claus amb tranquil·litat.", es: "Trabajamos con acceso controlado y con un equipo formado en confidencialidad, para que puedas dejarnos las llaves con tranquilidad." },
+    items: [
+      { title: { ca: "Confidencialitat", es: "Confidencialidad" }, text: { ca: "Equip format en protecció de dades i tracte de documentació sensible.", es: "Equipo formado en protección de datos y trato de documentación sensible." } },
+      { title: { ca: "Interlocutor únic", es: "Interlocutor único" }, text: { ca: "Un responsable assignat i un canal directe per resoldre qualsevol detall.", es: "Un responsable asignado y un canal directo para resolver cualquier detalle." } },
+      { title: { ca: "Supervisió", es: "Supervisión" }, text: { ca: "Visites de control periòdiques i revisió del pla quan canvia l'ús de l'espai.", es: "Visitas de control periódicas y revisión del plan cuando cambia el uso del espacio." } },
+    ],
+  },
+  cards: [
+    { title: { ca: "Neteges periòdiques", es: "Limpiezas periódicas" }, text: { ca: "Moquetes, tapisseries, vidres i abrillantats programats fora d'hores punta, perquè el manteniment diari no es quedi curt.", es: "Moquetas, tapicerías, cristales y abrillantados programados fuera de horas punta, para que el mantenimiento diario no se quede corto." } },
+    { title: { ca: "Espais flexibles", es: "Espacios flexibles" }, text: { ca: "Coworkings i oficines amb molta rotació: repassos i reposició durant la jornada, quan més es necessita.", es: "Coworkings y oficinas con mucha rotación: repasos y reposición durante la jornada, cuando más se necesita." } },
   ],
-  process: [
-    { title: { ca: "Anàlisi de l'espai", es: "Análisis del espacio" }, text: { ca: "Comptem metres, persones i usos reals per dimensionar hores i freqüències sense excessos.", es: "Contamos metros, personas y usos reales para dimensionar horas y frecuencias sin excesos." } },
-    { title: { ca: "Pla de neteja", es: "Plan de limpieza" }, text: { ca: "Assignem tasques diàries, setmanals i mensuals amb un calendari que pots consultar.", es: "Asignamos tareas diarias, semanales y mensuales con un calendario que puedes consultar." } },
-    { title: { ca: "Posada en marxa", es: "Puesta en marcha" }, text: { ca: "Presentem l'equip, acordem accessos i claus, i fem una neteja inicial de posada a punt.", es: "Presentamos el equipo, acordamos accesos y llaves, y hacemos una limpieza inicial de puesta a punto." } },
-    { title: { ca: "Seguiment", es: "Seguimiento" }, text: { ca: "Visites de supervisió i un canal directe per resoldre qualsevol detall el mateix dia.", es: "Visitas de supervisión y un canal directo para resolver cualquier detalle el mismo día." } },
-  ],
-  note: { ca: "Un entorn net millora la salut, la concentració i la imatge que projectes davant els teus clients.", es: "Un entorno limpio mejora la salud, la concentración y la imagen que proyectas ante tus clientes." },
+  scope: {
+    kicker: { ca: "Què inclou", es: "Qué incluye" },
+    title: { ca: "Tot el que fa que una oficina funcioni.", es: "Todo lo que hace que una oficina funcione." },
+    items: [
+      { title: { ca: "Llocs de treball", es: "Puestos de trabajo" }, text: { ca: "Taules, cadires, pantalles i perifèrics.", es: "Mesas, sillas, pantallas y periféricos." } },
+      { title: { ca: "Sales de reunions", es: "Salas de reuniones" }, text: { ca: "A punt abans de cada reunió important.", es: "A punto antes de cada reunión importante." } },
+      { title: { ca: "Lavabos i office", es: "Aseos y office" }, text: { ca: "Desinfecció diària, control d'olors i rentaplats.", es: "Desinfección diaria, control de olores y lavavajillas." } },
+      { title: { ca: "Recepció i accessos", es: "Recepción y accesos" }, text: { ca: "Vidres, terres i mobiliari d'entrada.", es: "Cristales, suelos y mobiliario de entrada." } },
+      { title: { ca: "Vidres i façanes", es: "Cristales y fachadas" }, text: { ca: "Interiors, exteriors i en altura.", es: "Interiores, exteriores y en altura." } },
+      { title: { ca: "Consumibles", es: "Consumibles" }, text: { ca: "Control d'estoc i reposició.", es: "Control de stock y reposición." } },
+    ],
+  },
 };
 
 export const Route = createFileRoute("/sectors/oficines")({
@@ -45,5 +68,5 @@ export const Route = createFileRoute("/sectors/oficines")({
     ],
     links: [{ rel: "canonical", href: "https://netgar.com/sectors/oficines" }],
   }),
-  component: () => <SpecializedPage data={DATA} />,
+  component: () => <ServicePage data={DATA} />,
 });
