@@ -1,6 +1,6 @@
 import type { ArticleData } from "@/components/article-view";
 import { REF } from "./references";
-const hero = "https://images.pexels.com/photos/7534208/pexels-photo-7534208.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const hero = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const quality = "/media/netgar-reunio-calidad.jpg";
 const lab = "https://images.pexels.com/photos/3735741/pexels-photo-3735741.jpeg?auto=compress&cs=tinysrgb&w=1600";
 

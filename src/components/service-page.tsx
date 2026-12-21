@@ -124,7 +124,7 @@ export function ServicePage({ data }: { data: ServicePageData }) {
     <>
       {integrated ? (
         <section className="service-hero-integrated">
-          <div className="service-hero-integrated-media">
+          <div className="service-hero-integrated-media" style={{ aspectRatio: `${data.hero.width} / ${data.hero.height}` }}>
             <Img photo={data.hero} lang={lang} eager />
           </div>
           <div className="home-shell service-hero-integrated-inner">

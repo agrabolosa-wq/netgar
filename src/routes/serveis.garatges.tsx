@@ -9,6 +9,7 @@ const DATA: ServicePageData = {
     es: "Limpiamos aparcamientos subterráneos, garajes comunitarios, rampas y trasteros con fregadoras e hidropresión. Trabajamos por zonas y en el horario que menos moleste, para que los vehículos puedan seguir entrando y saliendo.",
   },
   hero: { src: "/media/real/netgar-garatge-soterrani.jpg", width: 1448, height: 1086, alt: { ca: "Aparcament soterrani net, amb paviment de formigó, parets blanques i portes de garatge metàl·liques", es: "Aparcamiento subterráneo limpio, con pavimento de hormigón, paredes blancas y puertas de garaje metálicas" } },
+  heroVariant: "integrated",
   highlights: [
     { value: { ca: "Maquinària", es: "Maquinaria" }, label: { ca: "Fregadores i hidropressió per a grans superfícies de formigó.", es: "Fregadoras e hidropresión para grandes superficies de hormigón." } },
     { value: { ca: "Per zones", es: "Por zonas" }, label: { ca: "Avancem per sectors senyalitzats sense bloquejar l'aparcament.", es: "Avanzamos por sectores señalizados sin bloquear el aparcamiento." } },

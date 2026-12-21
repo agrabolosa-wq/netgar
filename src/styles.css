@@ -1177,3 +1177,7 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
   .service-hero-integrated-media { inset: auto; height: auto; width: 100%; max-width: none; aspect-ratio: 4 / 5; }
   .service-hero-integrated-media::after { background: linear-gradient(0deg, var(--background) 0%, transparent 30%); }
 }
+
+/* Capçalera integrada: la mida la marca la foto, mai més ample que el 52% */
+.service-hero-integrated-media { max-width: 52%; }
+@media (max-width: 900px) { .service-hero-integrated-media { max-width: none; } }

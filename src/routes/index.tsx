@@ -5,7 +5,7 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-const heroImage = "https://images.pexels.com/photos/7534208/pexels-photo-7534208.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const heroImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
