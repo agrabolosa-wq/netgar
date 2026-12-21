@@ -1154,3 +1154,26 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
   .service-hero-integrated-media::after { background: linear-gradient(0deg, var(--background) 0%, transparent 45%); }
   .service-hero-integrated-inner { padding-block: 1rem 4rem; }
 }
+
+/* Sostenibilitat · "Com ho fem possible": llista ordenada i neta */
+.action-intro { grid-template-columns: 1fr; }
+.environment-grid { display: block; border-left: 0; border-top: 1px solid var(--border); }
+.environment-item, .environment-item-5 { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); align-items: baseline; gap: 1.5rem; min-height: 0; border-right: 0; background: transparent !important; padding: 2rem 0; transform: none !important; box-shadow: none !important; }
+.environment-item:nth-child(even) { background: transparent; }
+.environment-item-top { display: block; }
+.environment-index { color: var(--primary); font-size: .8rem; font-weight: 600; }
+.environment-item h3 { max-width: none; margin-top: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 540; }
+.environment-item p { max-width: none; margin-top: 0; }
+@media (max-width: 767px) {
+  .environment-item, .environment-item-5 { grid-template-columns: 2.5rem minmax(0, 1fr); row-gap: .5rem; padding: 1.5rem 0; }
+  .environment-item p { grid-column: 2; }
+}
+
+/* Capçalera integrada: foto sencera a la dreta, més petita, fosa amb el blanc per l'esquerra */
+.service-hero-integrated-media { inset: 0 0 0 auto; height: 100%; aspect-ratio: 1088 / 1446; max-width: 46%; }
+.service-hero-integrated-media img { object-fit: cover; object-position: 50% 50%; }
+.service-hero-integrated-media::after { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 55%, transparent) 12%, transparent 30%); }
+@media (max-width: 767px) {
+  .service-hero-integrated-media { inset: auto; height: auto; width: 100%; max-width: none; aspect-ratio: 4 / 5; }
+  .service-hero-integrated-media::after { background: linear-gradient(0deg, var(--background) 0%, transparent 30%); }
+}

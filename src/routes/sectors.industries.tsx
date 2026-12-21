@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
-import image from "@/assets/netgar-history-growth-mujer-lis.jpg";
+const image = "https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 const DATA: ServicePageData = {
   kicker: { ca: "Sectors · Indústries", es: "Sectores · Industrias" },

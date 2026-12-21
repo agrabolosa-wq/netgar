@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ResourcePage, type ResourcePageData } from "@/components/resource-page";
-import foodImage from "@/assets/netgar-food.jpg.asset.json";
+const foodImage = { url: "https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&cs=tinysrgb&w=1600" };
 
 const DATA: ResourcePageData = {
   kicker: { ca: "Actualitat · Casos d'èxit", es: "Actualidad · Casos de éxito" },

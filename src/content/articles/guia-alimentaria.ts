@@ -1,7 +1,7 @@
 import type { ArticleData } from "@/components/article-view";
 import { REF } from "./references";
-import hero from "@/assets/netgar-food-uniforme.jpg";
-import quality from "@/assets/netgar-method-continuity.jpg";
+const hero = "https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const quality = "https://images.pexels.com/photos/10922959/pexels-photo-10922959.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 export const guiaAlimentaria: ArticleData = {
   kind: "guia",

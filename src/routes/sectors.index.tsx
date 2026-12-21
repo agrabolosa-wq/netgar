@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DirectoryPage, type DirectoryEntry } from "@/components/directory-page";
-import industries from "@/assets/netgar-history-growth-mujer-lis.jpg";
-import oficines from "@/assets/home-office-clean.jpg";
-import establiments from "@/assets/netgar-food-uniforme.jpg";
-import publics from "@/assets/home-public-clean.jpg";
+const industries = "https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const oficines = "https://images.pexels.com/photos/7534208/pexels-photo-7534208.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const establiments = "https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const publics = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 const ENTRIES: DirectoryEntry[] = [
   { to: "/sectors/industries", image: industries, title: { ca: "Indústries", es: "Industrias" }, text: { ca: "Plantes de producció, magatzems i zones tècniques amb torns adaptats i registres auditables.", es: "Plantas de producción, almacenes y zonas técnicas con turnos adaptados y registros auditables." } },

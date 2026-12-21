@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ResourcePage, type ResourcePageData } from "@/components/resource-page";
 import politica from "@/assets/politica-qualitat.pdf.asset.json";
-import methodImage from "@/assets/netgar-method-quality.jpg";
+const methodImage = "/media/netgar-reunio-calidad.jpg";
 
 const DATA: ResourcePageData = {
   kicker: { ca: "Actualitat · Guies", es: "Actualidad · Guías" },

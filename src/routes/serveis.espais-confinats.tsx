@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
-import image from "@/assets/netgar-method-continuity.jpg";
+const image = "https://images.pexels.com/photos/10922959/pexels-photo-10922959.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 const DATA: ServicePageData = {
   kicker: { ca: "Serveis tècnics · Espais confinats", es: "Servicios técnicos · Espacios confinados" },

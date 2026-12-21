@@ -12,7 +12,7 @@ import {
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
-import heroImage from "@/assets/netgar-sustainability-hero-mujer-lis.jpg";
+const heroImage = "https://images.pexels.com/photos/4641453/pexels-photo-4641453.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const purposeImage = "/media/real/netgar-flota-electric.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";

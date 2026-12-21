@@ -1,7 +1,7 @@
 import type { ArticleData } from "@/components/article-view";
 import { REF } from "./references";
-import hero from "@/assets/home-public-clean.jpg";
-import lab from "@/assets/netgar-lab-mujer-lis.jpg";
+const hero = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const lab = "https://images.pexels.com/photos/3735741/pexels-photo-3735741.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 export const netejarDesinfectar: ArticleData = {
   kind: "blog",

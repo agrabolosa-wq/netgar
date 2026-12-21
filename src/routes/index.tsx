@@ -5,14 +5,14 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-import heroImage from "@/assets/home-office-clean.jpg";
+const heroImage = "https://images.pexels.com/photos/7534208/pexels-photo-7534208.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
-import publicImage from "@/assets/home-public-clean.jpg";
+const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
 const teamJoinImage = "/media/real/netgar-equip-logo.jpg";
 const solutionsImage = "/media/real/netgar-vidres-aparador.jpg";
-import sustainabilityImage from "@/assets/netgar-sustainability-hero-new.jpg.asset.json";
-import methodImage from "@/assets/netgar-method-quality.jpg";
+const sustainabilityImage = { url: "/media/real/netgar-flota-electric.jpg" };
+const methodImage = "/media/netgar-reunio-calidad.jpg";
 
 
 export const Route = createFileRoute("/")({

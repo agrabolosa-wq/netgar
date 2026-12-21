@@ -1,8 +1,8 @@
 import type { ArticleData } from "@/components/article-view";
 import { REF } from "./references";
-import hero from "@/assets/home-office-clean.jpg";
-import quality from "@/assets/netgar-method-quality.jpg";
-import lab from "@/assets/netgar-lab-uniforme.jpg";
+const hero = "https://images.pexels.com/photos/7534208/pexels-photo-7534208.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const quality = "/media/netgar-reunio-calidad.jpg";
+const lab = "https://images.pexels.com/photos/3735741/pexels-photo-3735741.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 export const dimensionarPla: ArticleData = {
   kind: "blog",
