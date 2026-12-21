@@ -1227,9 +1227,7 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 /* Títol d'inici: una frase per línia */
 .home-hero-title { font-size: clamp(1.9rem, 4vw, 4rem); line-height: 1.1; }
 .home-hero-title > span { display: block; white-space: nowrap; }
-.home-hero-integrated .service-hero-integrated-media { overflow: hidden; }
-.home-hero-integrated .service-hero-integrated-media img { transform: scale(1.17); transform-origin: 100% 40%; }
+.home-hero-integrated .service-hero-integrated-media img { object-position: 100% 50%; }
 @media (max-width: 767px) {
   .home-hero-integrated .service-hero-integrated-media { max-width: none; }
-  .home-hero-integrated .service-hero-integrated-media img { transform: scale(1.23); transform-origin: 100% 45%; }
 }

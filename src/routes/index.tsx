@@ -5,7 +5,7 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-const heroImage = "/media/real/netgar-maquinaria-fregadora.jpg";
+const heroImage = "/media/netgar-portada-recepcio.jpg";
 const officeImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
@@ -112,8 +112,8 @@ function HomePage() {
 
   return <div className="home-redesign">
     <section className="service-hero-integrated home-hero-integrated">
-      <div className="service-hero-integrated-media" style={{ aspectRatio: "3 / 2" }}>
-        <img src={heroImage} alt={ca ? "Professional de Netgar netejant el terra d'un espai lluminós amb una fregadora" : "Profesional de Netgar limpiando el suelo de un espacio luminoso con una fregadora"} width={2000} height={1333} fetchPriority="high" />
+      <div className="service-hero-integrated-media" style={{ aspectRatio: "16 / 9" }}>
+        <img src={heroImage} alt={ca ? "Recepció blanca amb llum càlida, amb grans finestrals i plantes" : "Recepción blanca con luz cálida, con grandes ventanales y plantas"} width={1536} height={864} fetchPriority="high" />
       </div>
       <div className="home-shell service-hero-integrated-inner">
         <Reveal className="max-w-xl">
