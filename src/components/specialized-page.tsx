@@ -14,7 +14,7 @@ export type SpecializedPageData = {
   intro: B;
   image: string;
   imageAlt: B;
-  bandImage?: { src: string; alt: B };
+  bandImage?: { src: string; alt: B; position?: string };
   highlights: { value: B; label: B }[];
   includes: { title: B; text: B }[];
   process: { title: B; text: B }[];
@@ -87,7 +87,7 @@ export function SpecializedPage({ data }: { data: SpecializedPageData }) {
         </div>
         {data.bandImage && (
           <Reveal className="specialized-band">
-            <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={1280} loading="lazy" />
+            <img src={data.bandImage.src} alt={t(data.bandImage.alt, lang)} width={1920} height={1280} loading="lazy" style={data.bandImage.position ? { objectPosition: data.bandImage.position } : undefined} />
           </Reveal>
         )}
       </section>

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 import heroImage from "@/assets/home-office-clean.jpg";
-import technicalImage from "@/assets/home-technical-clean.jpg";
+const technicalImage = "/media/real/netgar-passadis-net.jpg";
 import publicImage from "@/assets/home-public-clean.jpg";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
 const teamJoinImage = "/media/real/netgar-equip-logo.jpg";

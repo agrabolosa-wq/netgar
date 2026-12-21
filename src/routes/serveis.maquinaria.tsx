@@ -8,6 +8,7 @@ const DATA: SpecializedPageData = {
   intro: { ca: "Fregadores, hidropressió d'alta pressió, aspiració industrial i generadors de vapor per a paviments i instal·lacions que una neteja manual no pot resoldre.", es: "Fregadoras, hidropresión de alta presión, aspiración industrial y generadores de vapor para pavimentos e instalaciones que una limpieza manual no puede resolver." },
   image,
   imageAlt: { ca: "Operària de Netgar netejant el paviment d'un vestíbul amb una fregadora", es: "Operaria de Netgar limpiando el pavimento de un vestíbulo con una fregadora" },
+  bandImage: { src: "/media/real/netgar-maquinaria-fregadora-passadis.jpg", alt: { ca: "Operari amb bata i còfia netejant amb fregadora el paviment d'un passadís d'entorn controlat", es: "Operario con bata y cofia limpiando con fregadora el pavimento de un pasillo de entorno controlado" }, position: "50% 38%" },
   highlights: [
     { value: { ca: "Parc propi", es: "Parque propio" }, label: { ca: "Maquinària mantinguda i operada per personal format.", es: "Maquinaria mantenida y operada por personal formado." } },
     { value: { ca: "- aigua", es: "- agua" }, label: { ca: "Dosificació controlada i reutilització quan el procés ho permet.", es: "Dosificación controlada y reutilización cuando el proceso lo permite." } },
