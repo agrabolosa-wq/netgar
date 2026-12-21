@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecializedPage, type SpecializedPageData } from "@/components/specialized-page";
-const image = "/media/real/netgar-sala-blanca-final-obra.jpg";
+const image = "/media/real/netgar-sala-blanca-vidres.jpg";
 
 const DATA: SpecializedPageData = {
   kicker: { ca: "Serveis tècnics · Sales blanques", es: "Servicios técnicos · Salas blancas" },
   title: { ca: "Sales blanques amb protocol, evidència i validació.", es: "Salas blancas con protocolo, evidencia y validación." },
   intro: { ca: "Neteja d'entorns controlats per a indústria farmacèutica, veterinària, cosmètica i laboratoris, amb personal format en gowning i procediments escrits.", es: "Limpieza de entornos controlados para industria farmacéutica, veterinaria, cosmética y laboratorios, con personal formado en gowning y procedimientos escritos." },
   image,
-  imageAlt: { ca: "Sala blanca amb parets i sostre de panell sanitari, durant la neteja de final d'obra", es: "Sala blanca con paredes y techo de panel sanitario, durante la limpieza de final de obra" },
+  imageAlt: { ca: "Operari amb granota, còfia i calces netejant els vidres d'un passadís de sala blanca", es: "Operario con mono, cofia y calzas limpiando los cristales de un pasillo de sala blanca" },
+  bandImage: { src: "/media/real/netgar-sala-blanca-final-obra.jpg", alt: { ca: "Sala blanca durant la neteja de final d'obra", es: "Sala blanca durante la limpieza de final de obra" } },
   highlights: [
     { value: { ca: "GMP", es: "GMP" }, label: { ca: "Procediments compatibles amb normes de correcta fabricació.", es: "Procedimientos compatibles con normas de correcta fabricación." } },
     { value: { ca: "Gowning", es: "Gowning" }, label: { ca: "Personal format en entrada, vestimenta i circulació en zones netes.", es: "Personal formado en entrada, vestimenta y circulación en zonas limpias." } },
