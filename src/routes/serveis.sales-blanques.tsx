@@ -8,7 +8,7 @@ const DATA: SpecializedPageData = {
   intro: { ca: "Neteja d'entorns controlats per a indústria farmacèutica, veterinària, cosmètica i laboratoris, amb personal format en gowning i procediments escrits.", es: "Limpieza de entornos controlados para industria farmacéutica, veterinaria, cosmética y laboratorios, con personal formado en gowning y procedimientos escritos." },
   image,
   imageAlt: { ca: "Operari amb granota, còfia i calces netejant els vidres d'un passadís de sala blanca", es: "Operario con mono, cofia y calzas limpiando los cristales de un pasillo de sala blanca" },
-  bandImage: { src: "/media/real/netgar-sala-blanca-final-obra.jpg", alt: { ca: "Sala blanca durant la neteja de final d'obra", es: "Sala blanca durante la limpieza de final de obra" } },
+  bandImage: { src: "/media/real/netgar-sala-blanca-alcada.jpg", alt: { ca: "Operari amb bata, còfia i guants netejant amb pal telescòpic les parets altes d'una sala blanca", es: "Operario con bata, cofia y guantes limpiando con pértiga telescópica las paredes altas de una sala blanca" } },
   highlights: [
     { value: { ca: "GMP", es: "GMP" }, label: { ca: "Procediments compatibles amb normes de correcta fabricació.", es: "Procedimientos compatibles con normas de correcta fabricación." } },
     { value: { ca: "Gowning", es: "Gowning" }, label: { ca: "Personal format en entrada, vestimenta i circulació en zones netes.", es: "Personal formado en entrada, vestimenta y circulación en zonas limpias." } },
