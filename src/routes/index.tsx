@@ -5,7 +5,7 @@ import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-const heroImage = "https://images.pexels.com/photos/10988763/pexels-photo-10988763.jpeg?auto=compress&cs=tinysrgb&w=1600";
+const heroImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
@@ -112,7 +112,7 @@ function HomePage() {
   return <div className="home-redesign">
     <section className="service-hero-integrated home-hero-integrated">
       <div className="service-hero-integrated-media" style={{ aspectRatio: "3 / 2" }}>
-        <img src={heroImage} alt={ca ? "Espai interior blanc, net i lluminós" : "Espacio interior blanco, limpio y luminoso"} width={1600} height={1067} fetchPriority="high" />
+        <img src={heroImage} alt={ca ? "Oficina lluminosa i neta, amb taules blanques i plantes" : "Oficina luminosa y limpia, con mesas blancas y plantas"} width={1600} height={1067} fetchPriority="high" />
       </div>
       <div className="home-shell service-hero-integrated-inner">
         <Reveal className="max-w-xl">

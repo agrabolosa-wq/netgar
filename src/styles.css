@@ -1203,3 +1203,23 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 /* Banda grisa suau abans del contacte per trencar el blanc */
 .service-scope-band { padding-bottom: clamp(1rem, 3vw, 2rem); }
 .service-scope-band + section, .service-scope-band ~ .page-cta { margin-top: 0; }
+
+/* Actualitat: capçaleres clares, blanques i amb llum */
+.resource-hero { background: var(--background); color: var(--foreground); justify-content: center; min-height: clamp(26rem, 60vh, 36rem); border-bottom: 1px solid var(--border); }
+.resource-hero-bg { inset: 0 0 0 auto; width: 56%; object-position: center; }
+.resource-hero-shade { background: linear-gradient(90deg,
+  var(--background) 0%, var(--background) 44%,
+  color-mix(in oklab, var(--background) 80%, transparent) 54%,
+  color-mix(in oklab, var(--background) 45%, transparent) 66%,
+  color-mix(in oklab, var(--background) 15%, transparent) 80%,
+  transparent 92%); }
+.resource-hero .section-kicker { color: var(--primary); }
+.resource-hero .page-title { color: var(--foreground); }
+.resource-hero-intro { color: var(--muted-foreground); }
+.resource-hero-back { color: var(--muted-foreground); }
+.resource-hero-back:hover { color: var(--primary); }
+@media (max-width: 767px) {
+  .resource-hero-bg { position: relative; width: 100%; height: 16rem; order: 2; }
+  .resource-hero-shade { display: none; }
+  .resource-hero-content { order: 1; }
+}
