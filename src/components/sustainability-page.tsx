@@ -12,7 +12,6 @@ import {
 import { Reveal } from "@/components/reveal";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
 import { useLanguage, type Language } from "@/lib/i18n";
-const heroImage = "https://images.pexels.com/photos/4641453/pexels-photo-4641453.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const purposeImage = "/media/real/netgar-flota-electric.jpg";
 import isoSeal from "@/assets/iso-14001-seal-transparent.png.asset.json";
 import certificateCa from "@/assets/iso-14001-ca.pdf.asset.json";
@@ -84,11 +83,6 @@ export function SustainabilityPage() {
           <p className="section-kicker">Netgar · ISO 14001</p>
           <h1 className="page-title mt-8">{lang === "ca" ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h1>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">{lang === "ca" ? "A Netgar, la sostenibilitat forma part de la manera com entenem la neteja professional." : "En Netgar, la sostenibilidad forma parte de nuestra manera de entender la limpieza profesional."}</p>
-        </Reveal>
-        <Reveal delay={120} className="md:col-span-4 lg:col-span-3 lg:col-start-10">
-          <figure className="sustainability-hero-image">
-            <img src={heroImage} alt={lang === "ca" ? "Professional de Netgar netejant un espai de treball amb productes sostenibles i llum natural" : "Profesional de Netgar limpiando un espacio de trabajo con productos sostenibles y luz natural"} width={1024} height={1280} fetchPriority="high" />
-          </figure>
         </Reveal>
       </div>
     </section>

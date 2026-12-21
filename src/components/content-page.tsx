@@ -7,7 +7,7 @@ import { useLanguage, t, type Language } from "@/lib/i18n";
 import { useState } from "react";
 const lab = "https://images.pexels.com/photos/3735741/pexels-photo-3735741.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const food = "https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&cs=tinysrgb&w=1600";
-const green = { url: "https://images.pexels.com/photos/4641453/pexels-photo-4641453.jpeg?auto=compress&cs=tinysrgb&w=1600" };
+const green = { url: "https://images.pexels.com/photos/10268087/pexels-photo-10268087.jpeg?auto=compress&cs=tinysrgb&w=1600" };
 
 type B = Record<Language, string>;
 export type PageData = { eyebrow: B; title: B; intro: B; sections: { title: B; text: B }[]; note?: B };
