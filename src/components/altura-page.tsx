@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarClock, Check, GraduationCap, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
 import { Reveal } from "@/components/reveal";
@@ -6,8 +6,8 @@ import { useLanguage, t, type Language } from "@/lib/i18n";
 
 type B = Record<Language, string>;
 
-const IMG_HERO = "/media/real/netgar-altura-operari-arnes-hero.jpg";
-const IMG_BASKETS = "/media/real/netgar-altura-cistelles.jpg";
+const IMG_HERO = "/media/real/netgar-altura-cistelles.jpg";
+const IMG_SAFETY = "/media/real/netgar-altura-operari-arnes-hero.jpg";
 const IMG_MACHINE = "/media/real/netgar-altura-brac-ploma.jpg";
 
 const highlights: { value: B; label: B }[] = [
@@ -68,33 +68,34 @@ export function AlturaPage() {
 
   return (
     <>
-      <section className="altura-hero">
-        <img className="altura-hero-img" src={IMG_HERO} alt={ca ? "Operari de Netgar amb casc i arnès anticaigudes preparant-se per pujar a la plataforma elevadora" : "Operario de Netgar con casco y arnés anticaídas preparándose para subir a la plataforma elevadora"} width={2000} height={1333} fetchPriority="high" />
-        <div className="altura-hero-shade" aria-hidden="true" />
-        <div className="home-shell altura-hero-inner">
-          <Reveal className="altura-hero-copy">
-            <p className="altura-hero-kicker">{ca ? "Serveis tècnics · Treballs en altura" : "Servicios técnicos · Trabajos en altura"}</p>
-            <h1 className="page-title altura-hero-title">{ca ? "Arribem on no arriba una escala." : "Llegamos donde no llega una escalera."}</h1>
-            <p className="altura-hero-intro">
-              {ca
-                ? "Netegem façanes, vidres i murs a qualsevol alçada amb grues, braços ploma i plataformes elevadores. Amb personal format, equips de protecció i la coordinació d'activitats empresarials en regla, i a l'horari que millor et vagi."
-                : "Limpiamos fachadas, cristales y muros a cualquier altura con grúas, brazos pluma y plataformas elevadoras. Con personal formado, equipos de protección y la coordinación de actividades empresariales en regla, y en el horario que mejor te vaya."}
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/contacte" hash="sollicitud-visita" className="page-cta-primary">
-                {ca ? "Sol·licita una visita tècnica" : "Solicita una visita técnica"}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <a href="tel:+34972266129" className="page-cta-secondary">
-                <Phone aria-hidden="true" />
-                972 26 61 29
-              </a>
-            </div>
-          </Reveal>
-        </div>
+      <section className="home-shell grid gap-12 pt-16 pb-14 md:grid-cols-12 md:items-center md:gap-16 md:pt-24 md:pb-20">
+        <Reveal className="md:col-span-6">
+          <p className="section-kicker">{ca ? "Serveis tècnics · Treballs en altura" : "Servicios técnicos · Trabajos en altura"}</p>
+          <h1 className="page-title mt-5">{ca ? "Arribem on no arriba una escala." : "Llegamos donde no llega una escalera."}</h1>
+          <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">
+            {ca
+              ? "Netegem façanes, vidres i murs a qualsevol alçada amb grues, braços ploma i plataformes elevadores. Amb personal format, equips de protecció i la coordinació d'activitats empresarials en regla, i a l'horari que millor et vagi."
+              : "Limpiamos fachadas, cristales y muros a cualquier altura con grúas, brazos pluma y plataformas elevadoras. Con personal formado, equipos de protección y la coordinación de actividades empresariales en regla, y en el horario que mejor te vaya."}
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/contacte" hash="sollicitud-visita" className="page-cta-primary">
+              {ca ? "Sol·licita una visita tècnica" : "Solicita una visita técnica"}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <a href="tel:+34972266129" className="page-cta-secondary">
+              <Phone aria-hidden="true" />
+              972 26 61 29
+            </a>
+          </div>
+        </Reveal>
+        <Reveal delay={120} className="md:col-span-5 md:col-start-8">
+          <div className="altura-hero-frame">
+            <img src={IMG_HERO} alt={ca ? "Dos operaris de Netgar netejant el mur cortina d'un edifici des de les cistelles de dues plataformes elevadores" : "Dos operarios de Netgar limpiando el muro cortina de un edificio desde las cestas de dos plataformas elevadoras"} width={1205} height={1600} fetchPriority="high" />
+          </div>
+        </Reveal>
       </section>
 
-      <section className="home-shell relative z-10">
+      <section className="home-shell">
         <div className="altura-highlights">
           {highlights.map((h, i) => (
             <Reveal key={i} delay={i * 60} className="altura-highlight">
@@ -137,8 +138,8 @@ export function AlturaPage() {
               <CheckList items={safety} lang={lang} />
             </Reveal>
             <Reveal delay={100} className="md:col-span-5 md:col-start-8 md:sticky md:top-28">
-              <div className="altura-photo altura-photo-tall">
-                <img src={IMG_BASKETS} alt={ca ? "Dos operaris de Netgar, amb casc i arnès, netejant el mur cortina d'un edifici des de les cistelles de dues plataformes elevadores" : "Dos operarios de Netgar, con casco y arnés, limpiando el muro cortina de un edificio desde las cestas de dos plataformas elevadoras"} width={1205} height={1600} loading="lazy" />
+              <div className="altura-photo altura-photo-portrait">
+                <img src={IMG_SAFETY} alt={ca ? "Operari de Netgar amb casc i arnès anticaigudes preparant-se per pujar a la plataforma elevadora" : "Operario de Netgar con casco y arnés anticaídas preparándose para subir a la plataforma elevadora"} width={2000} height={1333} loading="lazy" />
               </div>
             </Reveal>
           </div>
@@ -147,8 +148,7 @@ export function AlturaPage() {
 
       <section className="home-shell grid gap-12 py-20 md:grid-cols-2 md:py-28">
         <Reveal className="altura-card">
-          <GraduationCap className="size-7 text-primary" aria-hidden="true" />
-          <h2 className="title-sm mt-6">{ca ? "Personal amb la formació adequada" : "Personal con la formación adecuada"}</h2>
+          <h2 className="title-sm">{ca ? "Personal amb la formació adequada" : "Personal con la formación adecuada"}</h2>
           <p className="mt-4 leading-7 text-muted-foreground">
             {ca
               ? "Qui puja a la plataforma té formació específica en treballs en altura, en l'ús d'equips anticaigudes i en el maneig de plataformes elevadores. Treballem sempre en equips mínims de dues persones."
@@ -156,8 +156,7 @@ export function AlturaPage() {
           </p>
         </Reveal>
         <Reveal delay={100} className="altura-card">
-          <CalendarClock className="size-7 text-primary" aria-hidden="true" />
-          <h2 className="title-sm mt-6">{ca ? "Ens adaptem al teu horari" : "Nos adaptamos a tu horario"}</h2>
+          <h2 className="title-sm">{ca ? "Ens adaptem al teu horari" : "Nos adaptamos a tu horario"}</h2>
           <p className="mt-4 leading-7 text-muted-foreground">
             {ca
               ? "Planifiquem la intervenció quan menys afecti la teva activitat: a primera hora, a la nit, en caps de setmana o en períodes de tancament. Servei puntual o periòdic, segons el que necessitis."

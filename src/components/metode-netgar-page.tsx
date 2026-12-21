@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight, BookOpenCheck, Check, ChevronDown, ClipboardCheck, Clock3, Download,
   FileCheck2, GraduationCap, Headphones, HeartHandshake, Leaf, RefreshCw,
-  Search, ShieldCheck, Sparkles, Users, UtensilsCrossed,
+  ShieldCheck, Sparkles, Users, UtensilsCrossed,
 } from "lucide-react";
 import { useState } from "react";
 import { AmbientDecor, DrawLine } from "@/components/ambient-decor";
@@ -155,10 +155,10 @@ export function MetodeNetgarPage() {
 
     <section className="bg-background py-24 md:py-36">
       <div className="home-shell"><Reveal><p className="section-kicker">{lang === "ca" ? "Un mètode connectat" : "Un método conectado"}</p><h2 className="section-title mt-5 max-w-4xl">{lang === "ca" ? "Del criteri tècnic a la realitat de cada espai." : "Del criterio técnico a la realidad de cada espacio."}</h2></Reveal><div className="method-links mt-14">
-        <Link to="/solucions"><Search/><span><small>01</small><strong>{lang === "ca" ? "Solucions" : "Soluciones"}</strong><p>{lang === "ca" ? "Serveis adaptats a cada sector i necessitat." : "Servicios adaptados a cada sector y necesidad."}</p></span><ArrowRight/></Link>
-        <Link to="/consultoria"><ClipboardCheck/><span><small>02</small><strong>{lang === "ca" ? "Consultoria" : "Consultoría"}</strong><p>{lang === "ca" ? "Plans, protocols, formació i suport en auditories." : "Planes, protocolos, formación y apoyo en auditorías."}</p></span><ArrowRight/></Link>
-        <Link to="/sostenibilitat"><Leaf/><span><small>03</small><strong>{lang === "ca" ? "Sostenibilitat" : "Sostenibilidad"}</strong><p>{lang === "ca" ? "El compromís ambiental integrat en el servei." : "El compromiso ambiental integrado en el servicio."}</p></span><ArrowRight/></Link>
-        <Link to="/qui-som"><Users/><span><small>04</small><strong>{lang === "ca" ? "L’equip" : "El equipo"}</strong><p>{lang === "ca" ? "Les persones que fan possible el mètode." : "Las personas que hacen posible el método."}</p></span><ArrowRight/></Link>
+        <Link to="/solucions"><small>01</small><strong>{lang === "ca" ? "Solucions" : "Soluciones"}</strong><p>{lang === "ca" ? "Serveis adaptats a cada sector i necessitat." : "Servicios adaptados a cada sector y necesidad."}</p><ArrowRight aria-hidden="true"/></Link>
+        <Link to="/consultoria"><small>02</small><strong>{lang === "ca" ? "Consultoria" : "Consultoría"}</strong><p>{lang === "ca" ? "Plans, protocols, formació i suport en auditories." : "Planes, protocolos, formación y apoyo en auditorías."}</p><ArrowRight aria-hidden="true"/></Link>
+        <Link to="/sostenibilitat"><small>03</small><strong>{lang === "ca" ? "Sostenibilitat" : "Sostenibilidad"}</strong><p>{lang === "ca" ? "El compromís ambiental integrat en el servei." : "El compromiso ambiental integrado en el servicio."}</p><ArrowRight aria-hidden="true"/></Link>
+        <Link to="/qui-som"><small>04</small><strong>{lang === "ca" ? "L’equip" : "El equipo"}</strong><p>{lang === "ca" ? "Les persones que fan possible el mètode." : "Las personas que hacen posible el método."}</p><ArrowRight aria-hidden="true"/></Link>
       </div></div>
     </section>
 
