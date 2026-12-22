@@ -34,6 +34,7 @@ import { Route as SectorsEstablimentsRouteImport } from './routes/sectors.establ
 import { Route as SectorsIndustriesRouteImport } from './routes/sectors.industries'
 import { Route as SectorsOficinesRouteImport } from './routes/sectors.oficines'
 import { Route as ServeisIndexRouteImport } from './routes/serveis.index'
+import { Route as ServeisAnalisisMicrobiologiquesRouteImport } from './routes/serveis.analisis-microbiologiques'
 import { Route as ServeisEspaisConfinatsRouteImport } from './routes/serveis.espais-confinats'
 import { Route as ServeisGaratgesRouteImport } from './routes/serveis.garatges'
 import { Route as ServeisMaquinariaRouteImport } from './routes/serveis.maquinaria'
@@ -173,6 +174,12 @@ const ServeisIndexRoute = ServeisIndexRouteImport.update({
   path: '/serveis/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServeisAnalisisMicrobiologiquesRoute =
+  ServeisAnalisisMicrobiologiquesRouteImport.update({
+    id: '/serveis/analisis-microbiologiques',
+    path: '/serveis/analisis-microbiologiques',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServeisEspaisConfinatsRoute = ServeisEspaisConfinatsRouteImport.update({
   id: '/serveis/espais-confinats',
   path: '/serveis/espais-confinats',
@@ -257,6 +264,7 @@ export interface FileRoutesByFullPath {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/analisis-microbiologiques': typeof ServeisAnalisisMicrobiologiquesRoute
   '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
   '/serveis/garatges': typeof ServeisGaratgesRoute
   '/serveis/maquinaria': typeof ServeisMaquinariaRoute
@@ -294,6 +302,7 @@ export interface FileRoutesByTo {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/analisis-microbiologiques': typeof ServeisAnalisisMicrobiologiquesRoute
   '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
   '/serveis/garatges': typeof ServeisGaratgesRoute
   '/serveis/maquinaria': typeof ServeisMaquinariaRoute
@@ -333,6 +342,7 @@ export interface FileRoutesById {
   '/sectors/establiments': typeof SectorsEstablimentsRoute
   '/sectors/industries': typeof SectorsIndustriesRoute
   '/sectors/oficines': typeof SectorsOficinesRoute
+  '/serveis/analisis-microbiologiques': typeof ServeisAnalisisMicrobiologiquesRoute
   '/serveis/espais-confinats': typeof ServeisEspaisConfinatsRoute
   '/serveis/garatges': typeof ServeisGaratgesRoute
   '/serveis/maquinaria': typeof ServeisMaquinariaRoute
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/analisis-microbiologiques'
     | '/serveis/espais-confinats'
     | '/serveis/garatges'
     | '/serveis/maquinaria'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/analisis-microbiologiques'
     | '/serveis/espais-confinats'
     | '/serveis/garatges'
     | '/serveis/maquinaria'
@@ -448,6 +460,7 @@ export interface FileRouteTypes {
     | '/sectors/establiments'
     | '/sectors/industries'
     | '/sectors/oficines'
+    | '/serveis/analisis-microbiologiques'
     | '/serveis/espais-confinats'
     | '/serveis/garatges'
     | '/serveis/maquinaria'
@@ -483,6 +496,7 @@ export interface RootRouteChildren {
   SectorsEstablimentsRoute: typeof SectorsEstablimentsRoute
   SectorsIndustriesRoute: typeof SectorsIndustriesRoute
   SectorsOficinesRoute: typeof SectorsOficinesRoute
+  ServeisAnalisisMicrobiologiquesRoute: typeof ServeisAnalisisMicrobiologiquesRoute
   ServeisEspaisConfinatsRoute: typeof ServeisEspaisConfinatsRoute
   ServeisGaratgesRoute: typeof ServeisGaratgesRoute
   ServeisMaquinariaRoute: typeof ServeisMaquinariaRoute
@@ -671,6 +685,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServeisIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/serveis/analisis-microbiologiques': {
+      id: '/serveis/analisis-microbiologiques'
+      path: '/serveis/analisis-microbiologiques'
+      fullPath: '/serveis/analisis-microbiologiques'
+      preLoaderRoute: typeof ServeisAnalisisMicrobiologiquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/serveis/espais-confinats': {
       id: '/serveis/espais-confinats'
       path: '/serveis/espais-confinats'
@@ -801,6 +822,7 @@ const rootRouteChildren: RootRouteChildren = {
   SectorsEstablimentsRoute: SectorsEstablimentsRoute,
   SectorsIndustriesRoute: SectorsIndustriesRoute,
   SectorsOficinesRoute: SectorsOficinesRoute,
+  ServeisAnalisisMicrobiologiquesRoute: ServeisAnalisisMicrobiologiquesRoute,
   ServeisEspaisConfinatsRoute: ServeisEspaisConfinatsRoute,
   ServeisGaratgesRoute: ServeisGaratgesRoute,
   ServeisMaquinariaRoute: ServeisMaquinariaRoute,

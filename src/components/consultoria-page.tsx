@@ -100,7 +100,7 @@ export function ConsultoriaPage() {
     ...SERVICES.map((s) => ({ ...s, featured: false })),
   ];
 
-  const FRAMEWORKS = ["ISO 9001", "ISO 14001", "APPCC", "IFS", "BRC", copy("Licitacions públiques", "Licitaciones públicas"), copy("Inspeccions sanitàries", "Inspecciones sanitarias"), copy("Seguretat laboral", "Seguridad laboral")];
+  const FRAMEWORKS = ["ISO 9001", "ISO 14001", "UNE-EN 13549", "IFS", "BRC"];
 
   const FAQS = [
     { q: copy("Cal contractar el servei de neteja de Netgar?", "¿Es necesario contratar el servicio de limpieza de Netgar?"), a: copy("No. La consultoria és independent: pot anar vinculada al nostre servei de neteja o funcionar de manera totalment autònoma amb el teu equip intern o un altre proveïdor.", "No. La consultoría es independiente: puede estar vinculada a nuestro servicio de limpieza o funcionar de manera totalmente autónoma con tu equipo interno u otro proveedor.") },
@@ -273,7 +273,7 @@ export function ConsultoriaPage() {
         <Reveal className="md:col-span-5">
           <span className="consultoria-card-icon"><BookOpenCheck aria-hidden="true" /></span>
           <h2 className="section-title mt-6">{copy("Marcs de referència amb què treballem", "Marcos de referencia con los que trabajamos")}</h2>
-          <p className="mt-6 leading-8 text-muted-foreground">{copy("Coneixem els requisits que els auditors, els plecs de licitació i les inspeccions demanen a la neteja, i els deixem documentats i preparats per ser revisats.", "Conocemos los requisitos que los auditores, los pliegos de licitación y las inspecciones exigen a la limpieza, y los dejamos documentados y preparados para su revisión.")}</p>
+          <p className="mt-6 leading-8 text-muted-foreground">{copy("Coneixem els requisits que les normes i els auditors demanen a la neteja, i els deixem documentats i preparats per ser revisats.", "Conocemos los requisitos que las normas y los auditores piden a la limpieza, y los dejamos documentados y preparados para ser revisados.")}</p>
         </Reveal>
         <Reveal delay={120} className="md:col-span-6 md:col-start-7">
           <ul className="flex flex-wrap gap-3">
