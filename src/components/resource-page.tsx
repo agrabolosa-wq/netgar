@@ -14,6 +14,8 @@ export type ResourceItem = {
   href?: string;
   download?: string;
   label?: B;
+  /** Small label above the title (e.g. "Guia", "Cas d'èxit") when a page mixes kinds. */
+  tag?: B;
 };
 
 export type ResourcePageData = {
@@ -85,6 +87,7 @@ export function ResourcePage({ data }: { data: ResourcePageData }) {
               <div className="flex items-start gap-4">
                 <FileText className="mt-1 size-4 flex-none text-primary" />
                 <div>
+                  {item.tag && <p className="mb-2 text-[.7rem] font-semibold uppercase tracking-[.08em] text-primary">{t(item.tag, lang)}</p>}
                   <h2 className="title-xs">{t(item.title, lang)}</h2>
                   <p className="mt-3 leading-7 text-muted-foreground">{t(item.text, lang)}</p>
                   <ItemLink item={item} ca={ca} />

@@ -34,7 +34,7 @@ export function ArticleView({ data }: { data: ArticleData }) {
   const { lang } = useLanguage();
   const c = (v: B) => v[lang];
   const ca = lang === "ca";
-  const backTo = data.kind === "blog" ? "/actualitat/blogs" : "/actualitat/guies";
+  const backTo = "/actualitat/blogs";
   const date = new Date(data.date).toLocaleDateString(ca ? "ca-ES" : "es-ES", { day: "numeric", month: "long", year: "numeric" });
 
   return (
