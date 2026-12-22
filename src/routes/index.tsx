@@ -158,6 +158,15 @@ function HomePage() {
     </section>
 
 
+    <section className="home-ticker" aria-label={ca ? "30 anys · ISO 9001 · ISO 14001 · +120 treballadors" : "30 años · ISO 9001 · ISO 14001 · +120 trabajadores"}>
+      <div className="home-ticker-track" aria-hidden="true">
+        {[0, 1].map((copy) => <ul key={copy}>
+          {(ca ? ["30 anys d'ofici", "ISO 9001", "ISO 14001", "+120 professionals", "Neteja planificada i supervisada", "Olot · Girona · Catalunya", "Des de 1996"] : ["30 años de oficio", "ISO 9001", "ISO 14001", "+120 profesionales", "Limpieza planificada y supervisada", "Olot · Girona · Cataluña", "Desde 1996"]).map((v) => <li key={v}><i />{v}</li>)}
+        </ul>)}
+      </div>
+      <span className="home-ticker-sweep" aria-hidden="true" />
+    </section>
+
     <section className="home-team-banner">
       <div className="home-shell">
         <Reveal className="home-team-banner-copy">
