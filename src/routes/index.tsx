@@ -10,7 +10,6 @@ const officeImage = "https://images.pexels.com/photos/7141029/pexels-photo-71410
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const teamImage = "/media/real/netgar-30-anys-equip.jpg";
-const teamJoinImage = "/media/real/netgar-equip-logo.jpg";
 const solutionsImage = "/media/real/netgar-vidres-aparador.jpg";
 const sustainabilityImage = { url: "/media/real/netgar-flota-electric.jpg" };
 const methodImage = "/media/netgar-reunio-calidad.jpg";
@@ -163,9 +162,9 @@ function HomePage() {
     <section className="home-shell">
       <div className="altura-highlights home-trust">
         {(ca
-          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["Neteja verificada", "Anàlisis microbiològiques als punts crítics."]]
-          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["Limpieza verificada", "Análisis microbiológicos en los puntos críticos."]]
-        ).map(([v, l]) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{l}</p></div>)}
+          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["+120 treballadors", ""]]
+          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["+120 trabajadores", ""]]
+        ).map(([v, l]) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p>{l && <p className="mt-2 text-sm leading-6 text-muted-foreground">{l}</p>}</div>)}
       </div>
     </section>
 
@@ -220,23 +219,23 @@ function HomePage() {
     </section>
 
     <section className="home-contact-band">
-      <AmbientDecor variant="c" />
-      <div className="home-shell relative z-10">
-        <div className="home-contact-closing">
-          <Reveal className="home-contact-closing-media">
-            <img src={teamJoinImage} alt={ca ? "Logotip de Netgar en relleu a la paret de les oficines de la seu" : "Logotipo de Netgar en relieve en la pared de las oficinas de la sede"} width={1600} height={1200} loading="lazy" />
-          </Reveal>
-          <Reveal delay={100} className="home-contact-closing-copy">
-            <span className="home-band-number">05</span>
-            <p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p>
-            <h2>{ca ? "T’escoltem." : "Te escuchamos."}</h2>
-            <p className="home-contact-closing-lead">{ca ? "Necessites un servei de neteja o vols formar part d’un equip que valora l’ofici?" : "¿Necesitas un servicio de limpieza o quieres formar parte de un equipo que valora el oficio?"}</p>
-            <div className="home-contact-closing-actions">
-              <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
-              <EditorialLink to="/contacte" hash="uneix-te" ca={ca}>{ca ? "Treballa amb nosaltres" : "Trabaja con nosotros"}</EditorialLink>
-            </div>
-          </Reveal>
-        </div>
+      <div className="home-shell home-contact-grid">
+        <Reveal className="home-contact-copy">
+          <p className="section-kicker">{ca ? "Contacte" : "Contacto"}</p>
+          <h2>{ca ? "Parlem del vostre espai." : "Hablemos de vuestro espacio."}</h2>
+          <p>{ca ? "Us visitem, analitzem les necessitats de la instal·lació i us proposem un pla de neteja a mida." : "Os visitamos, analizamos las necesidades de la instalación y os proponemos un plan de limpieza a medida."}</p>
+          <div className="home-contact-closing-actions">
+            <Button asChild variant="editorial" size="lg"><Link to="/contacte" hash="sollicitud-visita">{ca ? "Sol·licita una visita" : "Solicita una visita"}<ArrowRight /></Link></Button>
+            <EditorialLink to="/contacte" hash="uneix-te" ca={ca}>{ca ? "Treballa amb nosaltres" : "Trabaja con nosotros"}</EditorialLink>
+          </div>
+        </Reveal>
+        <Reveal delay={100}>
+          <dl className="home-contact-details">
+            <div><dt>{ca ? "Telèfon" : "Teléfono"}</dt><dd><a href="tel:+34972266129">972 26 61 29</a></dd></div>
+            <div><dt>{ca ? "Correu" : "Correo"}</dt><dd><a href="mailto:netgar@netgar.com">netgar@netgar.com</a></dd></div>
+            <div><dt>{ca ? "Seu" : "Sede"}</dt><dd>C/ Terrassa 31, 17800 Olot (Girona)</dd></div>
+          </dl>
+        </Reveal>
       </div>
     </section>
   </div>;

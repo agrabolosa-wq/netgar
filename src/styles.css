@@ -1267,3 +1267,13 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .home-news-card-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.25rem; }
 @media (min-width: 1024px) { .home-news-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 5rem; align-items: center; } }
 .home-news-grid > .home-news-copy { grid-column: auto; max-width: none; }
+
+/* Inici: contacte sense imatge, text i dades de contacte */
+.home-contact-grid { display: grid; gap: 3rem; }
+.home-contact-copy { max-width: 40rem; }
+.home-contact-details { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.home-contact-details > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); }
+.home-contact-details dt { color: var(--primary); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: .2rem; }
+.home-contact-details dd { font-size: 1.05rem; }
+.home-contact-details a:hover { color: var(--primary); }
+@media (min-width: 1024px) { .home-contact-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 5rem; align-items: center; } }
