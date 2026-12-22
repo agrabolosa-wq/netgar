@@ -161,10 +161,7 @@ function HomePage() {
 
     <section className="home-shell">
       <div className="altura-highlights home-trust">
-        {(ca
-          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["+120 treballadors", ""]]
-          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["+120 trabajadores", ""]]
-        ).map(([v, l]) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p>{l && <p className="mt-2 text-sm leading-6 text-muted-foreground">{l}</p>}</div>)}
+        {(ca ? ["30 anys", "ISO 9001", "ISO 14001", "+120 treballadors"] : ["30 años", "ISO 9001", "ISO 14001", "+120 trabajadores"]).map((v) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p></div>)}
       </div>
     </section>
 

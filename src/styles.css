@@ -1277,3 +1277,5 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .home-contact-details dd { font-size: 1.05rem; }
 .home-contact-details a:hover { color: var(--primary); }
 @media (min-width: 1024px) { .home-contact-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 5rem; align-items: center; } }
+
+.home-trust .altura-highlight { display: flex; align-items: center; justify-content: center; text-align: center; }
