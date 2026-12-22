@@ -1,4 +1,3 @@
-import { ComplementaryNote } from "@/components/complementary-note";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
@@ -96,7 +95,6 @@ export function AlturaPage() {
         </Reveal>
       </section>
 
-      <ComplementaryNote />
       <section className="home-shell">
         <div className="altura-highlights">
           {highlights.map((h, i) => (
