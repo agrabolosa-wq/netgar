@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AmbientDecor } from "@/components/ambient-decor";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
@@ -42,9 +41,7 @@ const HOME_SERVICES = [
   { group: "tecnics", to: "/serveis/plaques-solars", wca: "plaques solars", wes: "placas solares", img: "/media/real/netgar-plaques-terrat.jpg", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
   { group: "tecnics", to: "/serveis/treballs-altura", wca: "façanes de vidre", wes: "fachadas de cristal", img: "/media/real/netgar-altura-facana-vidre.jpg", ca: "Vidres i treballs en altura", es: "Cristales y trabajos en altura", dca: "Façanes, vidres i murs cortina amb grues i plataformes.", des: "Fachadas, cristales y muros cortina con grúas y plataformas." },
   { group: "tecnics", to: "/serveis/espais-confinats", wca: "dipòsits i sitges", wes: "depósitos y silos", img: PX("5532836"), ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits, sitges i arquetes amb personal format i recurs preventiu.", des: "Depósitos, silos y arquetas con personal formado y recurso preventivo." },
-  { group: "tecnics", to: "/serveis/maquinaria", wca: "grans superfícies", wes: "grandes superficies", img: "/media/real/netgar-maquinaria-fregadora.jpg", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores, també autònomes, per a grans superfícies.", des: "Fregadoras, también autónomas, para grandes superficies." },
   { group: "tecnics", to: "/serveis/garatges", wca: "aparcaments soterranis", wes: "aparcamientos subterráneos", img: "/media/real/netgar-garatge-soterrani.jpg", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés als usuaris.", des: "Aparcamientos limpios sin cerrar el acceso a los usuarios." },
-  { group: "consultoria", to: "/consultoria", wca: "processos i protocols", wes: "procesos y protocolos", img: "/media/real/netgar-sala-reunions.jpg", ca: "Consultoria de neteja", es: "Consultoría de limpieza", dca: "Plans, protocols, formació i validació de processos per preparar auditories IFS, BRC o licitacions.", des: "Planes, protocolos, formación y validación de procesos para preparar auditorías IFS, BRC o licitaciones." },
 ] as const;
 
 function ServicesExplorer({ ca }: { ca: boolean }) {
@@ -170,11 +167,17 @@ function HomePage() {
       </div>
     </section>
 
-    <section className="home-editorial-band home-team-band">
-      <AmbientDecor />
-      <div className="home-shell home-band-grid relative z-10">
-        <Reveal className="home-band-copy"><span className="home-band-number">01</span><p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p><h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2><p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p><EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink></Reveal>
-        <Reveal delay={100} className="home-band-media"><img src={teamImage} alt={ca ? "L'equip complet de Netgar, amb les mans enlaire, en una trobada a l'aire lliure per celebrar els 30 anys de l'empresa" : "El equipo completo de Netgar, con las manos en alto, en un encuentro al aire libre para celebrar los 30 años de la empresa"} width={1600} height={1067} loading="lazy" /></Reveal>
+    <section className="home-team-banner">
+      <div className="home-shell">
+        <Reveal className="home-team-banner-copy">
+          <p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p>
+          <h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2>
+          <p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p>
+          <EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink>
+        </Reveal>
+      </div>
+      <div className="home-team-banner-photo">
+        <img src={teamImage} alt={ca ? "L'equip complet de Netgar, amb les mans enlaire, en una trobada a l'aire lliure per celebrar els 30 anys de l'empresa" : "El equipo completo de Netgar, con las manos en alto, en un encuentro al aire libre para celebrar los 30 años de la empresa"} width={1600} height={1067} loading="lazy" />
       </div>
     </section>
 

@@ -1310,3 +1310,12 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .home-marquee li svg { width: .8rem; height: .8rem; fill: var(--primary); opacity: .45; }
 @keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .home-marquee-track { animation: none; } }
+
+/* Inici: L'equip — text a dalt i foto panoràmica a tot l'ample */
+.home-team-banner { padding-top: clamp(5rem, 8vw, 7rem); background: var(--surface); }
+.home-team-banner-copy { max-width: 44rem; }
+.home-team-banner h2 { margin-top: .9rem; font-family: var(--font-display, inherit); font-size: clamp(2.1rem, 3.4vw, 3.3rem); font-weight: 500; line-height: 1.12; }
+.home-team-banner-copy > p:not(.section-kicker) { max-width: 39rem; margin-top: 1.25rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.75; }
+.home-team-banner-copy .home-text-link { margin-top: 1.75rem; }
+.home-team-banner-photo { margin-top: clamp(3rem, 5vw, 4.5rem); height: clamp(18rem, 42vw, 36rem); overflow: hidden; }
+.home-team-banner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
