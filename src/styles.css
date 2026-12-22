@@ -1338,7 +1338,6 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .home-ticker:hover .home-ticker-track { animation-play-state: paused; }
 .home-ticker ul { display: flex; flex: none; }
 .home-ticker li { display: flex; align-items: center; gap: .7rem; padding-right: 3.25rem; white-space: nowrap; font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #4b4a5c; }
-.home-ticker li i { width: .45rem; height: .45rem; border: 1px solid var(--primary); border-radius: 999px; background: color-mix(in srgb, var(--primary) 18%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent); }
 .home-ticker-sweep { position: absolute; inset: 0 auto 0 -30%; width: 30%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .85), transparent); animation: home-ticker-sweep 7s ease-in-out infinite; pointer-events: none; }
 @keyframes home-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes home-ticker-sweep { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(450%); } }
