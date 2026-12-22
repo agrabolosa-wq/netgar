@@ -33,18 +33,55 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const PX = (id: string) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const HOME_SERVICES = [
-  { to: "/sectors/oficines", ca: "Oficines", es: "Oficinas", dca: "Espais de treball, recepcions i zones comunes.", des: "Espacios de trabajo, recepciones y zonas comunes." },
-  { to: "/sectors/industries", ca: "Indústria", es: "Industria", dca: "Naus, línies de producció i magatzems.", des: "Naves, líneas de producción y almacenes." },
-  { to: "/sectors/establiments", ca: "Comerços i alimentació", es: "Comercios y alimentación", dca: "Botigues, obradors i espais amb control higiènic.", des: "Tiendas, obradores y espacios con control higiénico." },
-  { to: "/sectors/equipaments-publics", ca: "Equipaments públics", es: "Equipamientos públicos", dca: "Escoles, centres cívics i instal·lacions municipals.", des: "Escuelas, centros cívicos e instalaciones municipales." },
-  { to: "/serveis/sales-blanques", ca: "Sales blanques", es: "Salas blancas", dca: "Entorns controlats amb protocol i traçabilitat.", des: "Entornos controlados con protocolo y trazabilidad." },
-  { to: "/serveis/treballs-altura", ca: "Treballs en altura", es: "Trabajos en altura", dca: "Façanes, vidres i murs amb grues i plataformes.", des: "Fachadas, cristales y muros con grúas y plataformas." },
-  { to: "/serveis/maquinaria", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores i equips per a grans superfícies.", des: "Fregadoras y equipos para grandes superficies." },
-  { to: "/serveis/garatges", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés.", des: "Aparcamientos limpios sin cerrar el acceso." },
-  { to: "/serveis/espais-confinats", ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits i sitges amb personal format.", des: "Depósitos y silos con personal formado." },
-  { to: "/serveis/plaques-solars", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
+  { group: "espais", to: "/sectors/industries", img: "/media/real/netgar-altura-brac-ploma.jpg", ca: "Indústria", es: "Industria", dca: "Naus, línies de producció i magatzems, sense aturar l'activitat.", des: "Naves, líneas de producción y almacenes, sin detener la actividad." },
+  { group: "espais", to: "/sectors/oficines", img: PX("2505120"), ca: "Oficines", es: "Oficinas", dca: "Espais de treball, recepcions i zones comunes, nets abans que arribi l'equip.", des: "Espacios de trabajo, recepciones y zonas comunes, limpios antes de que llegue el equipo." },
+  { group: "espais", to: "/sectors/establiments", img: "/media/real/netgar-vidres-aparador.jpg", ca: "Comerços i alimentació", es: "Comercios y alimentación", dca: "Botigues, obradors i espais amb control higiènic.", des: "Tiendas, obradores y espacios con control higiénico." },
+  { group: "espais", to: "/sectors/equipaments-publics", img: PX("10036827"), ca: "Equipaments públics", es: "Equipamientos públicos", dca: "Escoles, centres cívics i instal·lacions municipals.", des: "Escuelas, centros cívicos e instalaciones municipales." },
+  { group: "tecnics", to: "/serveis/sales-blanques", img: "/media/real/netgar-sala-blanca-vidres.jpg", ca: "Sales blanques", es: "Salas blancas", dca: "Entorns controlats amb protocol, analítiques i traçabilitat.", des: "Entornos controlados con protocolo, analíticas y trazabilidad." },
+  { group: "tecnics", to: "/serveis/plaques-solars", img: "/media/real/netgar-plaques-terrat.jpg", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
+  { group: "tecnics", to: "/serveis/treballs-altura", img: "/media/real/netgar-altura-facana-vidre.jpg", ca: "Vidres i treballs en altura", es: "Cristales y trabajos en altura", dca: "Façanes, vidres i murs cortina amb grues i plataformes.", des: "Fachadas, cristales y muros cortina con grúas y plataformas." },
+  { group: "tecnics", to: "/serveis/espais-confinats", img: PX("5532836"), ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits, sitges i arquetes amb personal format i recurs preventiu.", des: "Depósitos, silos y arquetas con personal formado y recurso preventivo." },
+  { group: "tecnics", to: "/serveis/maquinaria", img: "/media/real/netgar-maquinaria-fregadora.jpg", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores, també autònomes, per a grans superfícies.", des: "Fregadoras, también autónomas, para grandes superficies." },
+  { group: "tecnics", to: "/serveis/garatges", img: "/media/real/netgar-garatge-soterrani.jpg", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés als usuaris.", des: "Aparcamientos limpios sin cerrar el acceso a los usuarios." },
+  { group: "consultoria", to: "/consultoria", img: "/media/real/netgar-sala-reunions.jpg", ca: "Consultoria de neteja", es: "Consultoría de limpieza", dca: "Plans, protocols, formació i validació de processos per preparar auditories IFS, BRC o licitacions.", des: "Planes, protocolos, formación y validación de procesos para preparar auditorías IFS, BRC o licitaciones." },
 ] as const;
+
+function ServicesExplorer({ ca }: { ca: boolean }) {
+  const [active, setActive] = useState(0);
+  const current = HOME_SERVICES[active];
+  const groups = [
+    { id: "espais", label: ca ? "Per a cada espai" : "Para cada espacio" },
+    { id: "tecnics", label: ca ? "Serveis tècnics" : "Servicios técnicos" },
+    { id: "consultoria", label: ca ? "Consultoria" : "Consultoría" },
+  ] as const;
+  return <div className="services-explorer mt-14">
+    <div className="services-explorer-list">
+      {groups.map((g) => <div key={g.id} className="services-explorer-group">
+        <p className="services-explorer-label">{g.label}</p>
+        <ul>
+          {HOME_SERVICES.map((item, i) => item.group !== g.id ? null : <li key={item.to}>
+            <Link to={item.to} className={i === active ? "is-active" : ""} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              <span>{ca ? item.ca : item.es}</span>
+              <ArrowRight aria-hidden="true" />
+              <small>{ca ? item.dca : item.des}</small>
+            </Link>
+          </li>)}
+        </ul>
+      </div>)}
+    </div>
+    <div className="services-explorer-panel" aria-hidden="true">
+      <div className="services-explorer-media">
+        {HOME_SERVICES.map((item, i) => <img key={item.to} src={item.img} alt="" loading={i === 0 ? "eager" : "lazy"} className={i === active ? "is-active" : ""} />)}
+      </div>
+      <div className="services-explorer-caption">
+        <p className="font-display text-2xl font-medium">{ca ? current.ca : current.es}</p>
+        <p className="mt-2 text-muted-foreground">{ca ? current.dca : current.des}</p>
+      </div>
+    </div>
+  </div>;
+}
 
 const SLIDES = [
   { image: officeImage, ca: "Oficines i espais corporatius", es: "Oficinas y espacios corporativos" },
@@ -131,19 +168,9 @@ function HomePage() {
     <section className="home-shell">
       <div className="altura-highlights home-trust">
         {(ca
-          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["CAE", "Coordinació d'activitats en regla."]]
-          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["CAE", "Coordinación de actividades en regla."]]
+          ? [["30 anys", "Empresa familiar d'Olot, des de 1996."], ["ISO 9001", "Qualitat certificada per SGS."], ["ISO 14001", "Gestió ambiental certificada."], ["Neteja verificada", "Anàlisis microbiològiques als punts crítics."]]
+          : [["30 años", "Empresa familiar de Olot, desde 1996."], ["ISO 9001", "Calidad certificada por SGS."], ["ISO 14001", "Gestión ambiental certificada."], ["Limpieza verificada", "Análisis microbiológicos en los puntos críticos."]]
         ).map(([v, l]) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{l}</p></div>)}
-      </div>
-    </section>
-
-    <section className="home-services-list py-20 md:py-28">
-      <div className="home-shell">
-        <Reveal><p className="section-kicker">{ca ? "Serveis" : "Servicios"}</p><h2 className="section-title mt-5 max-w-4xl">{ca ? "Tot el que necessita un espai per funcionar bé." : "Todo lo que necesita un espacio para funcionar bien."}</h2></Reveal>
-        <div className="method-links mt-14">
-          {HOME_SERVICES.map((item, i) => <Link key={item.to} to={item.to}><small>{String(i + 1).padStart(2, "0")}</small><strong>{ca ? item.ca : item.es}</strong><p>{ca ? item.dca : item.des}</p><ArrowRight /></Link>)}
-        </div>
-        <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
       </div>
     </section>
 
@@ -155,10 +182,11 @@ function HomePage() {
       </div>
     </section>
 
-    <section className="home-editorial-band home-sustainability-band">
-      <div className="home-shell home-band-grid home-band-grid-reverse">
-        <Reveal className="home-band-copy"><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
-        <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai professional amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} loading="lazy" /></Reveal>
+    <section className="home-services-list py-20 md:py-28">
+      <div className="home-shell">
+        <Reveal><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p><h2 className="section-title mt-5 max-w-4xl">{ca ? "Tot el que necessita un espai per funcionar bé." : "Todo lo que necesita un espacio para funcionar bien."}</h2></Reveal>
+        <ServicesExplorer ca={ca} />
+        <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
       </div>
     </section>
 
@@ -169,9 +197,30 @@ function HomePage() {
       </div>
     </section>
 
+    <section className="home-editorial-band home-sustainability-band">
+      <div className="home-shell home-band-grid home-band-grid-reverse">
+        <Reveal className="home-band-copy"><span className="home-band-number">02</span><p className="section-kicker">{ca ? "Sostenibilitat" : "Sostenibilidad"}</p><h2>{ca ? "La mateixa exigència, amb menys impacte." : "La misma exigencia, con menos impacto."}</h2><p>{ca ? "La certificació ISO 14001 orienta una gestió ambiental mesurable: productes responsables, dosificació, residus, rutes i formació." : "La certificación ISO 14001 orienta una gestión ambiental medible: productos responsables, dosificación, residuos, rutas y formación."}</p><EditorialLink to="/sostenibilitat" ca={ca}>{ca ? "Coneix el compromís ambiental" : "Conoce el compromiso ambiental"}</EditorialLink></Reveal>
+        <Reveal delay={100} className="home-band-media"><img src={sustainabilityImage.url} alt={ca ? "Espai professional amb productes de neteja sostenibles, vegetació i llum natural" : "Espacio profesional con productos de limpieza sostenibles, vegetación y luz natural"} width={1024} height={1280} loading="lazy" /></Reveal>
+      </div>
+    </section>
+
     <section className="home-news-band">
-      <div className="home-shell">
+      <div className="home-shell home-news-grid">
         <Reveal className="home-band-copy home-news-copy"><span className="home-band-number">04</span><p className="section-kicker">{ca ? "Actualitat" : "Actualidad"}</p><h2>{ca ? "Coneixement que ajuda a cuidar millor cada espai." : "Conocimiento que ayuda a cuidar mejor cada espacio."}</h2><p>{ca ? "Criteri tècnic, novetats de l'empresa i continguts sobre qualitat, sostenibilitat i neteja professional." : "Criterio técnico, novedades de la empresa y contenidos sobre calidad, sostenibilidad y limpieza profesional."}</p><EditorialLink to="/actualitat" ca={ca}>{ca ? "Ves a Actualitat" : "Ir a Actualidad"}</EditorialLink></Reveal>
+        <Reveal delay={100}>
+          <article className="home-news-card">
+            <a href="https://www.diaridegirona.cat/economia/2026/12/18/neteja-empreses-olot-netgar-bc-137496738.html" target="_blank" rel="noopener noreferrer" className="home-news-card-media">
+              <img src="/media/real/netgar-direccio-pere-iolanda-nil.jpg" alt={ca ? "La Iolanda, en Pere i en Nil Linares" : "Iolanda, Pedro y Nil Linares"} width={1920} height={1280} loading="lazy" />
+            </a>
+            <p className="home-news-card-meta">{ca ? "Premsa · Diari de Girona · 18 de desembre de 2026" : "Prensa · Diari de Girona · 18 de diciembre de 2026"}</p>
+            <h3><a href="https://www.diaridegirona.cat/economia/2026/12/18/neteja-empreses-olot-netgar-bc-137496738.html" target="_blank" rel="noopener noreferrer">{ca ? "De pares a fills: els 30 anys de Netgar" : "De padres a hijos: los 30 años de Netgar"}</a></h3>
+            <p>{ca ? "El diari repassa el relleu generacional, l'especialització B2B i la nova línia de consultoria." : "El diario repasa el relevo generacional, la especialización B2B y la nueva línea de consultoría."}</p>
+            <div className="home-news-card-links">
+              <a href="https://www.diaridegirona.cat/economia/2026/12/18/neteja-empreses-olot-netgar-bc-137496738.html" target="_blank" rel="noopener noreferrer" className="home-text-link">{ca ? "Llegir al Diari de Girona" : "Leer en el Diari de Girona"}<ArrowUpRight aria-hidden="true" /></a>
+              <Link to="/actualitat/blogs/netgar-30-anys" className="home-text-link">{ca ? "La nostra història" : "Nuestra historia"}<ArrowRight aria-hidden="true" /></Link>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
 
