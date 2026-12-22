@@ -161,8 +161,12 @@ function HomePage() {
     </section>
 
     <section className="home-shell">
-      <div className="altura-highlights home-trust">
-        {(ca ? ["30 anys", "ISO 9001", "ISO 14001", "+120 treballadors"] : ["30 años", "ISO 9001", "ISO 14001", "+120 trabajadores"]).map((v) => <div key={v} className="altura-highlight"><p className="font-display text-xl font-semibold text-primary">{v}</p></div>)}
+      <div className="home-marquee" aria-label={ca ? "30 anys · ISO 9001 · ISO 14001 · +120 treballadors" : "30 años · ISO 9001 · ISO 14001 · +120 trabajadores"}>
+        <div className="home-marquee-track" aria-hidden="true">
+          {[0, 1].map((copy) => <ul key={copy}>
+            {(ca ? ["30 anys d'ofici", "ISO 9001", "ISO 14001", "+120 treballadors", "Empresa familiar d'Olot", "Des de 1996"] : ["30 años de oficio", "ISO 9001", "ISO 14001", "+120 trabajadores", "Empresa familiar de Olot", "Desde 1996"]).map((v) => <li key={v}><span>{v}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" /></svg></li>)}
+          </ul>)}
+        </div>
       </div>
     </section>
 

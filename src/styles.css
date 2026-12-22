@@ -1299,3 +1299,14 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 @keyframes rotator-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (min-width: 1024px) { .solutions-rotator-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5rem; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .solutions-rotator-word, .solutions-rotator-desc { animation: none; } .solutions-rotator-progress { display: none; } }
+
+/* Inici: franja en moviment amb les xifres (sense numeració estàtica) */
+.home-marquee { overflow: hidden; border-block: 1px solid var(--border); padding-block: 1.35rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.home-marquee-track { display: flex; width: max-content; animation: home-marquee 38s linear infinite; }
+.home-marquee:hover .home-marquee-track { animation-play-state: paused; }
+.home-marquee ul { display: flex; flex: none; }
+.home-marquee li { display: flex; align-items: center; gap: 2.25rem; padding-right: 2.25rem; white-space: nowrap; }
+.home-marquee li span { font-family: var(--font-display, inherit); font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 500; color: var(--primary); }
+.home-marquee li svg { width: .8rem; height: .8rem; fill: var(--primary); opacity: .45; }
+@keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .home-marquee-track { animation: none; } }
