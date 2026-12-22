@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AvisLegalRouteImport } from './routes/avis-legal'
 import { Route as ConsultoriaRouteImport } from './routes/consultoria'
 import { Route as ContacteRouteImport } from './routes/contacte'
+import { Route as FormacioRouteImport } from './routes/formacio'
 import { Route as MetodeNetgarRouteImport } from './routes/metode-netgar'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PrivacitatRouteImport } from './routes/privacitat'
@@ -75,6 +76,11 @@ const ConsultoriaRoute = ConsultoriaRouteImport.update({
 const ContacteRoute = ContacteRouteImport.update({
   id: '/contacte',
   path: '/contacte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormacioRoute = FormacioRouteImport.update({
+  id: '/formacio',
+  path: '/formacio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MetodeNetgarRoute = MetodeNetgarRouteImport.update({
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
+  '/formacio': typeof FormacioRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
+  '/formacio': typeof FormacioRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/avis-legal': typeof AvisLegalRoute
   '/consultoria': typeof ConsultoriaRoute
   '/contacte': typeof ContacteRoute
+  '/formacio': typeof FormacioRoute
   '/metode-netgar': typeof MetodeNetgarRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/privacitat': typeof PrivacitatRoute
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
+    | '/formacio'
     | '/metode-netgar'
     | '/politica-cookies'
     | '/privacitat'
@@ -405,6 +415,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
+    | '/formacio'
     | '/metode-netgar'
     | '/politica-cookies'
     | '/privacitat'
@@ -444,6 +455,7 @@ export interface FileRouteTypes {
     | '/avis-legal'
     | '/consultoria'
     | '/contacte'
+    | '/formacio'
     | '/metode-netgar'
     | '/politica-cookies'
     | '/privacitat'
@@ -484,6 +496,7 @@ export interface RootRouteChildren {
   AvisLegalRoute: typeof AvisLegalRoute
   ConsultoriaRoute: typeof ConsultoriaRoute
   ContacteRoute: typeof ContacteRoute
+  FormacioRoute: typeof FormacioRoute
   MetodeNetgarRoute: typeof MetodeNetgarRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PrivacitatRoute: typeof PrivacitatRoute
@@ -550,6 +563,13 @@ declare module '@tanstack/react-router' {
       path: '/contacte'
       fullPath: '/contacte'
       preLoaderRoute: typeof ContacteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formacio': {
+      id: '/formacio'
+      path: '/formacio'
+      fullPath: '/formacio'
+      preLoaderRoute: typeof FormacioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/metode-netgar': {
@@ -810,6 +830,7 @@ const rootRouteChildren: RootRouteChildren = {
   AvisLegalRoute: AvisLegalRoute,
   ConsultoriaRoute: ConsultoriaRoute,
   ContacteRoute: ContacteRoute,
+  FormacioRoute: FormacioRoute,
   MetodeNetgarRoute: MetodeNetgarRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PrivacitatRoute: PrivacitatRoute,

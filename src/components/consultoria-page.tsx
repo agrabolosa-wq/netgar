@@ -77,6 +77,7 @@ export function ConsultoriaPage() {
         copy("Material de suport, avaluació final i certificat d'assistència.", "Material de apoyo, evaluación final y certificado de asistencia."),
       ],
       deliverable: copy("Lliurable: programa formatiu, material didàctic i registre de formació.", "Entregable: programa formativo, material didáctico y registro de formación."),
+      more: "/formacio",
     },
   ];
 
@@ -121,10 +122,10 @@ export function ConsultoriaPage() {
           <p className="section-kicker">{copy("Netgar · Consultoria", "Netgar · Consultoría")}</p>
           <DrawLine className="mt-6 max-w-[14rem]" />
           <h1 className="page-title mt-4">{copy("Vols saber si la neteja de la teva empresa compleix els estàndards?", "¿Quieres saber si la limpieza de tu empresa cumple los estándares?")}</h1>
-          <p className="mt-10 max-w-3xl text-lg leading-8 text-muted-foreground md:text-xl">{copy("T'ajudem a auditar, planificar i millorar la neteja de la teva empresa, amb el suport tècnic necessari per complir normatives, certificacions i requisits de licitació.", "Te ayudamos a auditar, planificar y mejorar la limpieza de tu empresa, con el apoyo técnico necesario para cumplir normativas, certificaciones y requisitos de licitación.")}</p>
+          <p className="mt-10 max-w-3xl text-lg leading-8 text-muted-foreground md:text-xl">{copy("Diagnostiquem com es neteja a la teva empresa, et proposem la solució i formem el personal perquè l'apliqui i la mantingui en el temps.", "Diagnosticamos cómo se limpia en tu empresa, te proponemos la solución y formamos al personal para que la aplique y la mantenga en el tiempo.")}</p>
         </Reveal>
         <Reveal delay={140} className="mt-12 flex flex-wrap gap-x-10 gap-y-4">
-          {[copy("Auditoria tècnica", "Auditoría técnica"), copy("Plans i protocols", "Planes y protocolos"), copy("Formació d'equips", "Formación de equipos"), copy("Suport en licitacions", "Apoyo en licitaciones")].map((item) => (
+          {[copy("Auditoria tècnica", "Auditoría técnica"), copy("Plans i protocols", "Planes y protocolos"), copy("Formació d'equips", "Formación de equipos"), copy("Seguiment", "Seguimiento")].map((item) => (
             <span key={item} className="consultoria-hero-tag">{item}</span>
           ))}
         </Reveal>
@@ -218,6 +219,7 @@ export function ConsultoriaPage() {
               <h3 className="title-md">{active.label}</h3>
               <p className="mt-5 leading-8 text-muted-foreground">{active.lead}</p>
               <p className="consultoria-deliverable mt-8">{active.deliverable}</p>
+              {"more" in active && <Link to="/formacio" className="home-text-link mt-6">{copy("Veure el programa de formació", "Ver el programa de formación")}<ArrowRight aria-hidden="true" /></Link>}
             </div>
             <ul className="md:col-span-6 md:col-start-7 space-y-5">
               {active.bullets.map((bullet) => (
