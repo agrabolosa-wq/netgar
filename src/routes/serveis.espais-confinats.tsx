@@ -3,7 +3,7 @@ import { ServicePage, type ServicePageData } from "@/components/service-page";
 const image = "https://images.pexels.com/photos/7598915/pexels-photo-7598915.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 const DATA: ServicePageData = {
-  kicker: { ca: "Serveis tècnics · Espais confinats", es: "Servicios técnicos · Espacios confinados" },
+  kicker: { ca: "Servei complementari · Espais confinats", es: "Servicio complementario · Espacios confinados" },
   title: { ca: "Espais confinats: entrar, netejar i sortir amb seguretat.", es: "Espacios confinados: entrar, limpiar y salir con seguridad." },
   intro: {
     ca: "Dipòsits, sitges, fosses, arquetes i galeries netejats amb permís d'entrada, mesurament de l'atmosfera i vigilància permanent des de l'exterior. És un dels treballs amb més risc de la indústria, i per això no improvisem cap pas.",

@@ -1319,3 +1319,15 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .home-team-banner-copy .home-text-link { margin-top: 1.75rem; }
 .home-team-banner-photo { margin-top: clamp(3rem, 5vw, 4.5rem); height: clamp(18rem, 42vw, 36rem); overflow: hidden; }
 .home-team-banner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+
+/* Pàgines de serveis: avís de servei complementari */
+.complementary-note { display: grid; gap: 1rem; margin-block: clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem); padding: clamp(1.5rem, 3vw, 2.25rem); border-left: 3px solid var(--primary); background: var(--surface); }
+.complementary-note-text { max-width: 52rem; font-size: 1.05rem; line-height: 1.75; }
+.complementary-note .home-text-link { justify-self: start; }
+/* Inici: contacte més compacte */
+.home-contact-band { padding-block: clamp(3rem, 5vw, 4.25rem); }
+.home-contact-band .home-contact-copy h2 { margin-top: .6rem; font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+.home-contact-band .home-contact-copy > p:not(.section-kicker) { margin-top: .75rem; font-size: 1rem; }
+.home-contact-band .home-contact-closing-actions { margin-top: 1.5rem; }
+.home-contact-details > div { padding: .75rem 0; }
+@media (min-width: 1024px) { .home-contact-grid { gap: 4rem; } }

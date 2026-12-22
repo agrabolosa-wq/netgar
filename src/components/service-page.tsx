@@ -1,3 +1,4 @@
+import { ComplementaryNote } from "@/components/complementary-note";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
@@ -152,6 +153,7 @@ export function ServicePage({ data }: { data: ServicePageData }) {
         </section>
       )}
 
+      <ComplementaryNote />
       <section className="home-shell">
         <div className="altura-highlights">
           {data.highlights.map((h, i) => (

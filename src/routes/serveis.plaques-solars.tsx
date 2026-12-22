@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
 
 const DATA: ServicePageData = {
-  kicker: { ca: "Serveis tècnics · Plaques solars", es: "Servicios técnicos · Placas solares" },
+  kicker: { ca: "Servei complementari · Plaques solars", es: "Servicio complementario · Placas solares" },
   title: { ca: "Plaques netes, més producció i menys desgast.", es: "Placas limpias, más producción y menos desgaste." },
   intro: {
     ca: "Netegem instal·lacions fotovoltaiques en cobertes de naus, edificis i equipaments amb aigua osmotitzada i pèrtigues, sense trepitjar els mòduls i amb tota la seguretat d'un treball en altura.",

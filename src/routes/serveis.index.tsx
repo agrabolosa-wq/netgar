@@ -19,9 +19,9 @@ export const Route = createFileRoute("/serveis/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Serveis tècnics de neteja especialitzada | Netgar" },
-      { name: "description", content: "Sales blanques, plaques solars, vidres i treballs en altura, espais confinats i maquinària especialitzada amb protocols i seguretat." },
-      { property: "og:title", content: "Serveis tècnics de neteja | Netgar" },
+      { title: "Serveis complementaris de neteja | Netgar" },
+      { name: "description", content: "Sales blanques, plaques solars, vidres i treballs en altura, espais confinats i garatges, com a part del pla de neteja integral dels nostres clients." },
+      { property: "og:title", content: "Serveis complementaris de neteja | Netgar" },
       { property: "og:description", content: "Intervencions tècniques amb personal format, procediments escrits i informes de servei." },
       { property: "og:url", content: "https://netgar.com/serveis" }, { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,9 +30,9 @@ export const Route = createFileRoute("/serveis/")({
   }),
   component: () => (
     <DirectoryPage
-      kicker={{ ca: "Netgar · Serveis tècnics", es: "Netgar · Servicios técnicos" }}
-      title={{ ca: "Quan la neteja és una intervenció tècnica.", es: "Cuando la limpieza es una intervención técnica." }}
-      intro={{ ca: "Equips formats, maquinària pròpia i procediments escrits per als treballs que no es resolen amb una neteja convencional.", es: "Equipos formados, maquinaria propia y procedimientos escritos para los trabajos que no se resuelven con una limpieza convencional." }}
+      kicker={{ ca: "Netgar · Serveis complementaris", es: "Netgar · Servicios complementarios" }}
+      title={{ ca: "Tot el que necessita l'espai, dins d'un mateix pla.", es: "Todo lo que necesita el espacio, dentro de un mismo plan." }}
+      intro={{ ca: "No són serveis aïllats. Els afegim al pla de neteja recurrent dels nostres clients: si netegem les oficines, ens n'ocupem també dels vidres; si treballem a la indústria, de les alçades, les plaques solars o els espais confinats. Un sol proveïdor, un sol equip de coordinació.", es: "No son servicios aislados. Los añadimos al plan de limpieza recurrente de nuestros clientes: si limpiamos las oficinas, nos ocupamos también de los cristales; si trabajamos en la industria, de las alturas, las placas solares o los espacios confinados. Un solo proveedor, un solo equipo de coordinación." }}
       entries={ENTRIES}
     />
   ),

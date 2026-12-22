@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
 
 const DATA: ServicePageData = {
-  kicker: { ca: "Serveis tècnics · Garatges i aparcaments", es: "Servicios técnicos · Garajes y aparcamientos" },
+  kicker: { ca: "Servei complementari · Garatges i aparcaments", es: "Servicio complementario · Garajes y aparcamientos" },
   title: { ca: "Garatges i soterranis nets, sense tancar l'accés.", es: "Garajes y sótanos limpios, sin cerrar el acceso." },
   intro: {
     ca: "Netegem aparcaments soterranis, garatges comunitaris, rampes i trasters amb fregadores i hidropressió. Treballem per zones i a l'horari que menys molesti, perquè els vehicles puguin continuar entrant i sortint.",

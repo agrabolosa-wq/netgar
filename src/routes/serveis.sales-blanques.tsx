@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
 
 const DATA: ServicePageData = {
-  kicker: { ca: "Serveis tècnics · Sales blanques", es: "Servicios técnicos · Salas blancas" },
+  kicker: { ca: "Servei complementari · Sales blanques", es: "Servicio complementario · Salas blancas" },
   title: { ca: "Sales blanques amb protocol, evidència i validació.", es: "Salas blancas con protocolo, evidencia y validación." },
   intro: {
     ca: "Netegem entorns controlats d'indústria farmacèutica, veterinària, cosmètica i laboratoris seguint els teus procediments: personal format en vestimenta i circulació, material dedicat per zona i registres preparats per a qualsevol auditoria.",

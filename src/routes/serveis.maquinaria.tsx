@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, type ServicePageData } from "@/components/service-page";
 
 const DATA: ServicePageData = {
-  kicker: { ca: "Serveis tècnics · Maquinària especialitzada", es: "Servicios técnicos · Maquinaria especializada" },
+  kicker: { ca: "Servei complementari · Maquinària especialitzada", es: "Servicio complementario · Maquinaria especializada" },
   title: { ca: "Superfícies grans, resultats que es veuen.", es: "Superficies grandes, resultados que se ven." },
   intro: {
     ca: "Fregadores, hidropressió, aspiració industrial i vapor per a paviments i instal·lacions que una neteja manual no pot resoldre. Triem la màquina segons la superfície i la brutícia, i la fem servir personal format.",

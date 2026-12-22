@@ -1,3 +1,4 @@
+import { ComplementaryNote } from "@/components/complementary-note";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageCta } from "@/components/page-cta";
@@ -70,7 +71,7 @@ export function AlturaPage() {
     <>
       <section className="home-shell grid gap-12 pt-16 pb-14 md:grid-cols-12 md:items-center md:gap-16 md:pt-24 md:pb-20">
         <Reveal className="md:col-span-6">
-          <p className="section-kicker">{ca ? "Serveis tècnics · Treballs en altura" : "Servicios técnicos · Trabajos en altura"}</p>
+          <p className="section-kicker">{ca ? "Servei complementari · Vidres i treballs en altura" : "Servicio complementario · Cristales y trabajos en altura"}</p>
           <h1 className="page-title mt-5">{ca ? "Arribem on no arriba una escala." : "Llegamos donde no llega una escalera."}</h1>
           <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">
             {ca
@@ -95,6 +96,7 @@ export function AlturaPage() {
         </Reveal>
       </section>
 
+      <ComplementaryNote />
       <section className="home-shell">
         <div className="altura-highlights">
           {highlights.map((h, i) => (

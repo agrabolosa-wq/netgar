@@ -24,10 +24,10 @@ const DATA: ResourcePageData = {
       to: "/actualitat/blogs/netgar-30-anys",
     },
     {
-      title: { ca: "Nous serveis tècnics especialitzats", es: "Nuevos servicios técnicos especializados" },
+      title: { ca: "Nous serveis complementaris", es: "Nuevos servicios complementarios" },
       text: {
-        ca: "Ampliem l'oferta amb sales blanques, treballs en alçada, espais confinats i neteja amb maquinària especialitzada.",
-        es: "Ampliamos la oferta con salas blancas, trabajos en altura, espacios confinados y limpieza con maquinaria especializada.",
+        ca: "Ampliem el pla de neteja dels nostres clients amb sales blanques, treballs en alçada, espais confinats i maquinària especialitzada.",
+        es: "Ampliamos el plan de limpieza de nuestros clientes con salas blancas, trabajos en altura, espacios confinados y maquinaria especializada.",
       },
       to: "/serveis",
     },
@@ -68,9 +68,9 @@ export const Route = createFileRoute("/actualitat/noticies")({
   head: () => ({
     meta: [
       { title: "Notícies i novetats de Netgar | Netgar" },
-      { name: "description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
+      { name: "description", content: "Novetats de Netgar: nous serveis complementaris, anàlisi microbiològic, zones de servei i candidatures." },
       { property: "og:title", content: "Notícies i novetats de Netgar | Netgar" },
-      { property: "og:description", content: "Novetats de Netgar: nous serveis tècnics, anàlisi microbiològic, zones de servei i candidatures." },
+      { property: "og:description", content: "Novetats de Netgar: nous serveis complementaris, anàlisi microbiològic, zones de servei i candidatures." },
       { property: "og:url", content: "https://netgar.com/actualitat/noticies" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
