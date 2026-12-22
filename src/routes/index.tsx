@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-const heroImage = "/media/real/netgar-sala-reunions-portada.jpg";
+const heroImage = "/media/real/netgar-sala-reunions-roses.jpg";
 const officeImage = "https://images.pexels.com/photos/7141029/pexels-photo-7141029.jpeg?auto=compress&cs=tinysrgb&w=1600";
 const technicalImage = "/media/real/netgar-passadis-net.jpg";
 const publicImage = "https://images.pexels.com/photos/6345058/pexels-photo-6345058.jpeg?auto=compress&cs=tinysrgb&w=1600";
@@ -142,7 +142,7 @@ function HomePage() {
   return <div className="home-redesign">
     <section className="service-hero-integrated home-hero-integrated">
       <div className="service-hero-integrated-media" style={{ aspectRatio: "16 / 9" }}>
-        <img src={heroImage} alt={ca ? "Sala de reunions blanca i lluminosa de les oficines de Netgar a Olot" : "Sala de reuniones blanca y luminosa de las oficinas de Netgar en Olot"} width={1717} height={1144} fetchPriority="high" />
+        <img src={heroImage} alt={ca ? "Sala de reunions blanca i lluminosa de les oficines de Netgar a Olot" : "Sala de reuniones blanca y luminosa de las oficinas de Netgar en Olot"} width={1405} height={1024} fetchPriority="high" />
       </div>
       <div className="home-shell service-hero-integrated-inner">
         <Reveal className="max-w-xl">

@@ -9,8 +9,8 @@ const DATA: ServicePageData = {
     ca: "No ens quedem en el diagnòstic i la proposta. Formem el personal de neteja, propi o extern, perquè apliqui els plans i els protocols amb criteri: al vostre centre, en el torn real i amb els vostres productes i equips.",
     es: "No nos quedamos en el diagnóstico y la propuesta. Formamos al personal de limpieza, propio o externo, para que aplique los planes y los protocolos con criterio: en vuestro centro, en el turno real y con vuestros productos y equipos.",
   },
-  hero: { src: "/media/real/netgar-sala-reunions-portada.jpg", width: 1717, height: 1144, position: "60% 50%", alt: { ca: "Sala de reunions blanca i lluminosa de les oficines de Netgar", es: "Sala de reuniones blanca y luminosa de las oficinas de Netgar" } },
-  heroVariant: "integrated",
+  hero: { src: "/media/real/netgar-formacio-pissarra.jpg", width: 1200, height: 1800, position: "50% 40%", alt: { ca: "La directora de Netgar explicant procediments a la pissarra durant una sessió de formació", es: "La directora de Netgar explicando procedimientos en la pizarra durante una sesión de formación" } },
+  heroVariant: "split",
   highlights: [
     { value: { ca: "Al vostre centre", es: "En vuestro centro" }, label: { ca: "Sessions pràctiques en el lloc i el torn reals.", es: "Sesiones prácticas en el lugar y el turno reales." } },
     { value: { ca: "Operaris", es: "Operarios" }, label: { ca: "Tècniques, codis de color i ús segur de productes i maquinària.", es: "Técnicas, códigos de color y uso seguro de productos y maquinaria." } },
