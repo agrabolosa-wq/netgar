@@ -50,7 +50,6 @@ const HOME_SERVICES = [
 
 function ServicesExplorer({ ca }: { ca: boolean }) {
   const [active, setActive] = useState(0);
-  const current = HOME_SERVICES[active];
   const groups = [
     { id: "espais", label: ca ? "Per a cada espai" : "Para cada espacio" },
     { id: "tecnics", label: ca ? "Serveis tècnics" : "Servicios técnicos" },
@@ -74,10 +73,6 @@ function ServicesExplorer({ ca }: { ca: boolean }) {
     <div className="services-explorer-panel" aria-hidden="true">
       <div className="services-explorer-media">
         {HOME_SERVICES.map((item, i) => <img key={item.to} src={item.img} alt="" loading={i === 0 ? "eager" : "lazy"} className={i === active ? "is-active" : ""} />)}
-      </div>
-      <div className="services-explorer-caption">
-        <p className="font-display text-2xl font-medium">{ca ? current.ca : current.es}</p>
-        <p className="mt-2 text-muted-foreground">{ca ? current.dca : current.des}</p>
       </div>
     </div>
   </div>;

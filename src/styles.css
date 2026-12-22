@@ -1245,14 +1245,13 @@ main img.motion-item { opacity: 1 !important; transform: none !important; clip-p
 .services-explorer-list a:hover svg, .services-explorer-list a.is-active svg { opacity: 1; transform: translateX(4px); }
 .services-explorer-panel { display: none; }
 @media (min-width: 1024px) {
-  .services-explorer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
-  .services-explorer-list a small { display: none; }
-  .services-explorer-list a.is-active { padding-left: .75rem; }
-  .services-explorer-panel { display: block; position: sticky; top: 7rem; }
-  .services-explorer-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface, #f4f3f8); }
-  .services-explorer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .9s ease, transform 1.6s cubic-bezier(.22,.68,.24,1); }
-  .services-explorer-media img.is-active { opacity: 1; transform: scale(1); }
-  .services-explorer-caption { margin-top: 1.5rem; max-width: 34rem; }
+  .services-explorer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4.5rem; align-items: stretch; }
+  .services-explorer-list a small { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .45s ease, opacity .35s ease, margin .35s ease; }
+  .services-explorer-list a.is-active small { max-height: 4rem; opacity: 1; margin-top: .35rem; }
+  .services-explorer-panel { display: block; position: relative; }
+  .services-explorer-media { position: absolute; inset: 0; overflow: hidden; background: var(--surface, #f4f3f8); }
+  .services-explorer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+  .services-explorer-media img.is-active { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .services-explorer-media img { transition: none; } }
 
