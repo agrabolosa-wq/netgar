@@ -168,16 +168,16 @@ function HomePage() {
     </section>
 
     <section className="home-team-banner">
-      <div className="home-shell">
-        <Reveal className="home-team-banner-copy">
+      <div className="home-shell home-team-grid">
+        <Reveal className="home-team-photo">
+          <img src={teamImage} alt={ca ? "L'equip complet de Netgar, amb les mans enlaire, en una trobada a l'aire lliure per celebrar els 30 anys de l'empresa" : "El equipo completo de Netgar, con las manos en alto, en un encuentro al aire libre para celebrar los 30 años de la empresa"} width={1600} height={1067} loading="lazy" />
+        </Reveal>
+        <Reveal delay={100} className="home-team-banner-copy">
           <p className="section-kicker">{ca ? "L'equip" : "El equipo"}</p>
           <h2>{ca ? "Persones que coneixen cada servei." : "Personas que conocen cada servicio."}</h2>
           <p>{ca ? "Som una empresa familiar amb tres dècades d'ofici i un equip estable que coordina, acompanya i respon amb proximitat." : "Somos una empresa familiar con tres décadas de oficio y un equipo estable que coordina, acompaña y responde con proximidad."}</p>
           <EditorialLink to="/qui-som" ca={ca}>{ca ? "Coneix l'equip i la nostra història" : "Conoce al equipo y nuestra historia"}</EditorialLink>
         </Reveal>
-      </div>
-      <div className="home-team-banner-photo">
-        <img src={teamImage} alt={ca ? "L'equip complet de Netgar, amb les mans enlaire, en una trobada a l'aire lliure per celebrar els 30 anys de l'empresa" : "El equipo completo de Netgar, con las manos en alto, en un encuentro al aire libre para celebrar los 30 años de la empresa"} width={1600} height={1067} loading="lazy" />
       </div>
     </section>
 
