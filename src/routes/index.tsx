@@ -34,46 +34,47 @@ export const Route = createFileRoute("/")({
 
 const PX = (id: string) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const HOME_SERVICES = [
-  { group: "espais", to: "/sectors/industries", img: "/media/real/netgar-altura-brac-ploma.jpg", ca: "Indústria", es: "Industria", dca: "Naus, línies de producció i magatzems, sense aturar l'activitat.", des: "Naves, líneas de producción y almacenes, sin detener la actividad." },
-  { group: "espais", to: "/sectors/oficines", img: PX("2505120"), ca: "Oficines", es: "Oficinas", dca: "Espais de treball, recepcions i zones comunes, nets abans que arribi l'equip.", des: "Espacios de trabajo, recepciones y zonas comunes, limpios antes de que llegue el equipo." },
-  { group: "espais", to: "/sectors/establiments", img: "/media/real/netgar-vidres-aparador.jpg", ca: "Comerços i alimentació", es: "Comercios y alimentación", dca: "Botigues, obradors i espais amb control higiènic.", des: "Tiendas, obradores y espacios con control higiénico." },
-  { group: "espais", to: "/sectors/equipaments-publics", img: PX("10036827"), ca: "Equipaments públics", es: "Equipamientos públicos", dca: "Escoles, centres cívics i instal·lacions municipals.", des: "Escuelas, centros cívicos e instalaciones municipales." },
-  { group: "tecnics", to: "/serveis/sales-blanques", img: "/media/real/netgar-sala-blanca-vidres.jpg", ca: "Sales blanques", es: "Salas blancas", dca: "Entorns controlats amb protocol, analítiques i traçabilitat.", des: "Entornos controlados con protocolo, analíticas y trazabilidad." },
-  { group: "tecnics", to: "/serveis/plaques-solars", img: "/media/real/netgar-plaques-terrat.jpg", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
-  { group: "tecnics", to: "/serveis/treballs-altura", img: "/media/real/netgar-altura-facana-vidre.jpg", ca: "Vidres i treballs en altura", es: "Cristales y trabajos en altura", dca: "Façanes, vidres i murs cortina amb grues i plataformes.", des: "Fachadas, cristales y muros cortina con grúas y plataformas." },
-  { group: "tecnics", to: "/serveis/espais-confinats", img: PX("5532836"), ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits, sitges i arquetes amb personal format i recurs preventiu.", des: "Depósitos, silos y arquetas con personal formado y recurso preventivo." },
-  { group: "tecnics", to: "/serveis/maquinaria", img: "/media/real/netgar-maquinaria-fregadora.jpg", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores, també autònomes, per a grans superfícies.", des: "Fregadoras, también autónomas, para grandes superficies." },
-  { group: "tecnics", to: "/serveis/garatges", img: "/media/real/netgar-garatge-soterrani.jpg", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés als usuaris.", des: "Aparcamientos limpios sin cerrar el acceso a los usuarios." },
-  { group: "consultoria", to: "/consultoria", img: "/media/real/netgar-sala-reunions.jpg", ca: "Consultoria de neteja", es: "Consultoría de limpieza", dca: "Plans, protocols, formació i validació de processos per preparar auditories IFS, BRC o licitacions.", des: "Planes, protocolos, formación y validación de procesos para preparar auditorías IFS, BRC o licitaciones." },
+  { group: "espais", to: "/sectors/industries", wca: "naus industrials", wes: "naves industriales", img: "/media/real/netgar-altura-brac-ploma.jpg", ca: "Indústria", es: "Industria", dca: "Naus, línies de producció i magatzems, sense aturar l'activitat.", des: "Naves, líneas de producción y almacenes, sin detener la actividad." },
+  { group: "espais", to: "/sectors/oficines", wca: "oficines", wes: "oficinas", img: PX("2505120"), ca: "Oficines", es: "Oficinas", dca: "Espais de treball, recepcions i zones comunes, nets abans que arribi l'equip.", des: "Espacios de trabajo, recepciones y zonas comunes, limpios antes de que llegue el equipo." },
+  { group: "espais", to: "/sectors/establiments", wca: "comerços i obradors", wes: "comercios y obradores", img: "/media/real/netgar-vidres-aparador.jpg", ca: "Comerços i alimentació", es: "Comercios y alimentación", dca: "Botigues, obradors i espais amb control higiènic.", des: "Tiendas, obradores y espacios con control higiénico." },
+  { group: "espais", to: "/sectors/equipaments-publics", wca: "escoles i equipaments", wes: "escuelas y equipamientos", img: PX("10036827"), ca: "Equipaments públics", es: "Equipamientos públicos", dca: "Escoles, centres cívics i instal·lacions municipals.", des: "Escuelas, centros cívicos e instalaciones municipales." },
+  { group: "tecnics", to: "/serveis/sales-blanques", wca: "sales blanques", wes: "salas blancas", img: "/media/real/netgar-sala-blanca-vidres.jpg", ca: "Sales blanques", es: "Salas blancas", dca: "Entorns controlats amb protocol, analítiques i traçabilitat.", des: "Entornos controlados con protocolo, analíticas y trazabilidad." },
+  { group: "tecnics", to: "/serveis/plaques-solars", wca: "plaques solars", wes: "placas solares", img: "/media/real/netgar-plaques-terrat.jpg", ca: "Plaques solars", es: "Placas solares", dca: "Neteja que recupera el rendiment dels panells.", des: "Limpieza que recupera el rendimiento de los paneles." },
+  { group: "tecnics", to: "/serveis/treballs-altura", wca: "façanes de vidre", wes: "fachadas de cristal", img: "/media/real/netgar-altura-facana-vidre.jpg", ca: "Vidres i treballs en altura", es: "Cristales y trabajos en altura", dca: "Façanes, vidres i murs cortina amb grues i plataformes.", des: "Fachadas, cristales y muros cortina con grúas y plataformas." },
+  { group: "tecnics", to: "/serveis/espais-confinats", wca: "dipòsits i sitges", wes: "depósitos y silos", img: PX("5532836"), ca: "Espais confinats", es: "Espacios confinados", dca: "Dipòsits, sitges i arquetes amb personal format i recurs preventiu.", des: "Depósitos, silos y arquetas con personal formado y recurso preventivo." },
+  { group: "tecnics", to: "/serveis/maquinaria", wca: "grans superfícies", wes: "grandes superficies", img: "/media/real/netgar-maquinaria-fregadora.jpg", ca: "Maquinària especialitzada", es: "Maquinaria especializada", dca: "Fregadores, també autònomes, per a grans superfícies.", des: "Fregadoras, también autónomas, para grandes superficies." },
+  { group: "tecnics", to: "/serveis/garatges", wca: "aparcaments soterranis", wes: "aparcamientos subterráneos", img: "/media/real/netgar-garatge-soterrani.jpg", ca: "Garatges i soterranis", es: "Garajes y sótanos", dca: "Aparcaments nets sense tancar l'accés als usuaris.", des: "Aparcamientos limpios sin cerrar el acceso a los usuarios." },
+  { group: "consultoria", to: "/consultoria", wca: "processos i protocols", wes: "procesos y protocolos", img: "/media/real/netgar-sala-reunions.jpg", ca: "Consultoria de neteja", es: "Consultoría de limpieza", dca: "Plans, protocols, formació i validació de processos per preparar auditories IFS, BRC o licitacions.", des: "Planes, protocolos, formación y validación de procesos para preparar auditorías IFS, BRC o licitaciones." },
 ] as const;
 
 function ServicesExplorer({ ca }: { ca: boolean }) {
   const [active, setActive] = useState(0);
-  const groups = [
-    { id: "espais", label: ca ? "Per a cada espai" : "Para cada espacio" },
-    { id: "tecnics", label: ca ? "Serveis tècnics" : "Servicios técnicos" },
-    { id: "consultoria", label: ca ? "Consultoria" : "Consultoría" },
-  ] as const;
-  return <div className="services-explorer mt-14">
-    <div className="services-explorer-list">
-      {groups.map((g) => <div key={g.id} className="services-explorer-group">
-        <p className="services-explorer-label">{g.label}</p>
-        <ul>
-          {HOME_SERVICES.map((item, i) => item.group !== g.id ? null : <li key={item.to}>
-            <Link to={item.to} className={i === active ? "is-active" : ""} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
-              <span>{ca ? item.ca : item.es}</span>
-              <ArrowRight aria-hidden="true" />
-              <small>{ca ? item.dca : item.des}</small>
-            </Link>
-          </li>)}
-        </ul>
-      </div>)}
-    </div>
-    <div className="services-explorer-panel" aria-hidden="true">
-      <div className="services-explorer-media">
-        {HOME_SERVICES.map((item, i) => <img key={item.to} src={item.img} alt="" loading={i === 0 ? "eager" : "lazy"} className={i === active ? "is-active" : ""} />)}
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActive((v) => (v + 1) % HOME_SERVICES.length), 3800);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+  const item = HOME_SERVICES[active];
+  return <div className="solutions-rotator" onMouseLeave={() => setPaused(false)}>
+    <div className="solutions-rotator-stage">
+      <div className="solutions-rotator-copy">
+        <p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p>
+        <h2 className="solutions-rotator-title">
+          {ca ? "Cuidem" : "Cuidamos"}
+          <span key={active} className="solutions-rotator-word">{ca ? item.wca : item.wes}.</span>
+        </h2>
+        <p key={`d${active}`} className="solutions-rotator-desc">{ca ? item.dca : item.des}</p>
+        <Link to={item.to} className="home-text-link mt-8">{ca ? `Veure ${item.ca.toLowerCase()}` : `Ver ${item.es.toLowerCase()}`}<ArrowRight aria-hidden="true" /></Link>
+        <div className="solutions-rotator-progress" aria-hidden="true"><span key={`p${active}`} className={paused ? "is-paused" : ""} /></div>
+      </div>
+      <div className="solutions-rotator-media" aria-hidden="true">
+        {HOME_SERVICES.map((s, i) => <img key={s.to} src={s.img} alt="" loading={i === 0 ? "eager" : "lazy"} className={i === active ? "is-active" : ""} />)}
       </div>
     </div>
+    <nav className="solutions-rotator-chips" aria-label={ca ? "Solucions" : "Soluciones"}>
+      {HOME_SERVICES.map((s, i) => <Link key={s.to} to={s.to} className={i === active ? "is-active" : ""} onMouseEnter={() => { setActive(i); setPaused(true); }} onFocus={() => { setActive(i); setPaused(true); }}>{ca ? s.ca : s.es}</Link>)}
+    </nav>
   </div>;
 }
 
@@ -175,7 +176,6 @@ function HomePage() {
 
     <section className="home-services-list py-20 md:py-28">
       <div className="home-shell">
-        <Reveal><p className="section-kicker">{ca ? "Solucions" : "Soluciones"}</p><h2 className="section-title mt-5 max-w-4xl">{ca ? "Tot el que necessita un espai per funcionar bé." : "Todo lo que necesita un espacio para funcionar bien."}</h2></Reveal>
         <ServicesExplorer ca={ca} />
         <div className="mt-12"><EditorialLink to="/solucions" ca={ca}>{ca ? "Veure totes les solucions" : "Ver todas las soluciones"}</EditorialLink></div>
       </div>
